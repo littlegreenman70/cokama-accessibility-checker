@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       iWorks.ie Accessibility Checker
- * Plugin URI:        https://www.iworks.ie
- * Description:       Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, no upsells, nothing sent to third parties.
+ * Plugin URI:        https://iworks.ie/wp-tools/accessibility-checker/
+ * Description:       Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, nothing locked, nothing sent to third parties.
  * Version:           1.2.19
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
- * Author URI:        https://www.iworks.ie
+ * Author URI:        https://iworks.ie/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       iworksie-accessibility-checker
