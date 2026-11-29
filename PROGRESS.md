@@ -20,3 +20,6 @@
 - Plural forms for report/issues/scan-finished strings; helpers + unit tests for count-of-1. `wp-i18n` for JS.
 - Lint/analyse/unit/integration/build/Plugin Check re-run; zip refreshed in ~/Downloads.
 
+
+## 2026-11-29 Check page fix (pre-1.2.18)
+- [x] Url::for_scan www twin + path + scheme-less; inline field errors; admin/home mismatch notice; 30s iframe timeout; unit + AJAX tests

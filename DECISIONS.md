@@ -29,3 +29,8 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 ### 2026-11-28 plurals / final pass
 - Plural forms for report/issues/scan-finished strings; helpers + unit tests for count-of-1. `wp-i18n` for JS.
 
+
+### 2026-11-29 Check page / www twin (1.2.18)
+- `Url::for_scan()` rewrites the www / non-www twin onto the home host, accepts bare paths and scheme-less hosts, and refuses other hosts/ports/credentials/schemes. Saved and scanned URLs always use the home host so the iframe stays same-origin.
+- Check-one-page refusals show as an inline `notice-error` under the field (with `aria-invalid` / focus), not only in the distant status line.
+- Iframe wait cut to 30s with a plain-English message when WordPress Address and Site Address differ.

@@ -156,9 +156,11 @@ final class Frontend {
 			return;
 		}
 		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
-		$url  = Url::normalize( set_url_scheme( 'http://' . $host . $uri ) );
-		if ( ! Url::is_same_site( $url ) ) {
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
+		$uri  = is_string( $uri ) ? $uri : '/';
+		// Rewrite www twin (and strip plugin args) onto the home host so the scan iframe is same-origin.
+		$url = Url::for_scan( set_url_scheme( 'http://' . $host . $uri ) );
+		if ( '' === $url ) {
 			return;
 		}
 		$bar->add_node(

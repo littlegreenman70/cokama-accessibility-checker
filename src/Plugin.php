@@ -163,7 +163,7 @@ final class Plugin {
 				'bestPractice' => $settings['best_practice'],
 				'autoScan'     => self::auto_scan_request(),
 				'hasQueue'     => null !== $queue && (int) $queue['position'] < count( $queue['items'] ),
-				'pageTimeout'  => 45000,
+				'pageTimeout'  => 30000,
 				'strings'      => array(
 					'building'      => __( 'Collecting pages to check…', 'iworksie-accessibility-checker' ),
 					/* translators: 1: current page number, 2: total pages, 3: page title */
@@ -185,6 +185,7 @@ final class Plugin {
 					'confirmClear'  => __( 'Delete all scan results? Dismissed items are kept.', 'iworksie-accessibility-checker' ),
 					'working'       => __( 'Working…', 'iworksie-accessibility-checker' ),
 					'reasonMissing' => __( 'Choose a reason.', 'iworksie-accessibility-checker' ),
+					'iframeTimeout' => __( 'The page did not load in the checker within 30 seconds. If your WordPress Address and Site Address use different hosts, make them the same in Settings → General, then try again.', 'iworksie-accessibility-checker' ),
 				),
 			)
 		);
@@ -201,9 +202,11 @@ final class Plugin {
 			return null;
 		}
 		$nonce = sanitize_text_field( wp_unslash( $_GET['_iwieac'] ) );
-		$url   = esc_url_raw( wp_unslash( $_GET['scan_url'] ) );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Url::for_scan() validates and rewrites onto the home host.
+		$url = wp_unslash( $_GET['scan_url'] );
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		if ( ! wp_verify_nonce( $nonce, 'iwieac_scan_url' ) || ! current_user_can( self::capability() ) || ! Url::is_same_site( $url ) ) {
+		$url = Url::for_scan( is_string( $url ) ? $url : '' );
+		if ( ! wp_verify_nonce( $nonce, 'iwieac_scan_url' ) || ! current_user_can( self::capability() ) || '' === $url ) {
 			return null;
 		}
 		return UrlCollector::describe( $url );

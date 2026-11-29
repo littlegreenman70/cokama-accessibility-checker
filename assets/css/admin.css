@@ -305,3 +305,13 @@
 .iwt-page [hidden] {
 	display: none !important;
 }
+
+/* Inline error under Check one page field. */
+.iwieac-field-error {
+	display: block;
+	margin: 8px 0 0;
+	padding: 8px 12px;
+}
+.iwieac-field-error[hidden] {
+	display: none !important;
+}

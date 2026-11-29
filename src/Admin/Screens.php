@@ -325,14 +325,28 @@ final class Screens {
 		echo '<button type="button" class="button" data-iwieac-stop hidden>' . esc_html__( 'Stop', 'iworksie-accessibility-checker' ) . '</button>';
 		echo '</p></form>';
 
-		// Single page form.
+		if ( ! Url::admin_matches_home() ) {
+			echo '<div class="notice notice-warning inline"><p>';
+			echo esc_html(
+				sprintf(
+					/* translators: 1: WordPress Address (admin), 2: Site Address (home) */
+					__( 'This site\'s WordPress Address (%1$s) and Site Address (%2$s) use different hosts or schemes. The checker opens each page in a same-origin frame, so it cannot run until both addresses use the same host. In Settings → General, set WordPress Address and Site Address to the same host (for example both with www, or both without), then try again.', 'iworksie-accessibility-checker' ),
+					admin_url( '/' ),
+					home_url( '/' )
+				)
+			);
+			echo '</p></div>';
+		}
+
+		// Single page form. type=text so a path such as /contact/ is accepted (type=url rejects it).
 		$auto = Plugin::auto_scan_request();
 		echo '<form class="iwieac-panel" id="iwieac-one-form" data-iwieac-one-form>';
 		echo '<h2>' . esc_html__( 'Check one page', 'iworksie-accessibility-checker' ) . '</h2>';
 		echo '<p><label for="iwieac-one-url">' . esc_html__( 'Page address', 'iworksie-accessibility-checker' ) . '</label><br>';
-		echo '<input type="url" id="iwieac-one-url" name="url" class="large-text" required placeholder="' . esc_attr( home_url( '/' ) ) . '" value="' . esc_attr( null !== $auto ? $auto['url'] : '' ) . '"></p>';
+		echo '<input type="text" id="iwieac-one-url" name="url" class="large-text" required placeholder="' . esc_attr( home_url( '/' ) ) . '" value="' . esc_attr( null !== $auto ? $auto['url'] : '' ) . '" aria-describedby="iwieac-one-url-error">';
+		echo '<span id="iwieac-one-url-error" class="notice notice-error inline iwieac-field-error" hidden role="alert"></span></p>';
 		echo '<p><button type="submit" class="button button-primary" data-iwieac-one>' . esc_html__( 'Check page', 'iworksie-accessibility-checker' ) . '</button></p>';
-		echo '<p class="description">' . esc_html__( 'Tip: every post and page also has a "Check accessibility" link in its row actions and in the admin bar when you view it.', 'iworksie-accessibility-checker' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'A full address, a path such as /contact/, or this site\'s www / non-www twin all work. Tip: every post and page also has a "Check accessibility" link in its row actions and in the admin bar when you view it.', 'iworksie-accessibility-checker' ) . '</p>';
 		echo '</form>';
 
 		echo '</div>';

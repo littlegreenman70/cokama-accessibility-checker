@@ -21,7 +21,7 @@ final class ScanErrors {
 	public static function message( $code ) {
 		switch ( $code ) {
 			case 'timeout':
-				return __( 'The page took longer than 45 seconds to load, so it was skipped. Try checking it on its own.', 'iworksie-accessibility-checker' );
+				return __( 'The page took longer than 30 seconds to load, so it was skipped. If WordPress Address and Site Address use different hosts, make them the same in Settings → General, then try again.', 'iworksie-accessibility-checker' );
 			case 'frame_blocked':
 				return __( 'The page could not be opened inside the checker. A security plugin or server header (X-Frame-Options: DENY or a Content-Security-Policy frame-ancestors rule) blocks it. Allow same-origin framing (SAMEORIGIN) and try again.', 'iworksie-accessibility-checker' );
 			case 'other_site':

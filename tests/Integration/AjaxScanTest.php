@@ -235,6 +235,28 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 		$this->assertSame( $id, $json['data']['id'] );
 
 		$_POST['url'] = 'https://elsewhere.example/page/';
-		$this->assertFalse( $this->ajax( 'check_url' )['success'] );
+		$refused      = $this->ajax( 'check_url' );
+		$this->assertFalse( $refused['success'] );
+		$this->assertSame( 'url', $refused['data']['field'] );
+	}
+
+	public function test_check_url_accepts_www_twin_and_path() {
+		$this->_setRole( 'administrator' );
+		$home = home_url( '/' );
+		$host = wp_parse_url( $home, PHP_URL_HOST );
+		$this->assertNotEmpty( $host );
+
+		$twin           = 0 === strpos( strtolower( (string) $host ), 'www.' )
+			? substr( (string) $host, 4 )
+			: 'www.' . $host;
+		$_POST['url']   = ( wp_parse_url( $home, PHP_URL_SCHEME ) ?: 'https' ) . '://' . $twin . '/';
+		$json           = $this->ajax( 'check_url' );
+		$this->assertTrue( $json['success'] );
+		$this->assertSame( $home, trailingslashit( $json['data']['url'] ) );
+
+		$_POST['url'] = '/';
+		$json         = $this->ajax( 'check_url' );
+		$this->assertTrue( $json['success'] );
+		$this->assertSame( $home, trailingslashit( $json['data']['url'] ) );
 	}
 }

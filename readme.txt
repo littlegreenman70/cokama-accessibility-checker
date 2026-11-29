@@ -63,7 +63,7 @@ No. Nothing runs for visitors. The scan only happens while an administrator has 
 
 = Why does a page say it "could not be checked"? =
 
-Usually a security plugin or server header stops the page from loading inside the admin (X-Frame-Options: DENY or a Content-Security-Policy frame-ancestors rule). Allowing same-origin framing (SAMEORIGIN) fixes it. Pages that redirect to another domain, or take more than 45 seconds to load, are also skipped with an explanation.
+Usually a security plugin or server header stops the page from loading inside the admin (X-Frame-Options: DENY or a Content-Security-Policy frame-ancestors rule). Allowing same-origin framing (SAMEORIGIN) fixes it. Pages that redirect to another domain, or take more than 30 seconds to load, are also skipped with an explanation.
 
 = Does a clean scan mean my site is compliant with the EAA or WCAG? =
 

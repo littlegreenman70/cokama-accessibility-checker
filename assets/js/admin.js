@@ -233,8 +233,9 @@
 			});
 
 			timer = window.setTimeout(function () {
-				finish({ error: 'timeout' });
-			}, cfg.pageTimeout || 45000);
+				// Prefer the plain-English iframe message for single-page UX; full scans still store the timeout code.
+				finish({ error: 'timeout', message: S.iframeTimeout || '' });
+			}, cfg.pageTimeout || 30000);
 
 			if (stage) {
 				stage.innerHTML = '';
@@ -420,14 +421,46 @@
 		}
 	}
 
+	/**
+	 * Show an inline error under the Check one page field and move focus there.
+	 *
+	 * @param {string} message Error text.
+	 */
+	function showUrlFieldError(message) {
+		var input = document.getElementById('iwieac-one-url');
+		var err = document.getElementById('iwieac-one-url-error');
+		if (!input || !err) {
+			return;
+		}
+		err.textContent = message || '';
+		err.hidden = !message;
+		if (message) {
+			input.setAttribute('aria-invalid', 'true');
+			input.setAttribute('aria-describedby', 'iwieac-one-url-error');
+			input.focus();
+		} else {
+			input.removeAttribute('aria-invalid');
+		}
+	}
+
+	/**
+	 * Clear the inline field error when the person edits the address.
+	 */
+	function clearUrlFieldError() {
+		showUrlFieldError('');
+	}
+
 	function scanSingle(url, after) {
+		clearUrlFieldError();
 		setRunning(true);
 		setProgress(0, 1, S.working);
 		return post('check_url', { url: url }).then(function (json) {
 			if (!json || !json.success) {
+				var msg = (json && json.data && json.data.message) || S.failed;
 				setRunning(false);
-				setProgress(0, 1, (json && json.data && json.data.message) || S.failed);
-				announce((json && json.data && json.data.message) || S.failed);
+				setProgress(0, 1, msg);
+				announce(msg);
+				showUrlFieldError(msg);
 				return null;
 			}
 			var item = json.data;
@@ -522,6 +555,11 @@
 
 		var one = document.querySelector('[data-iwieac-one-form]');
 		if (one) {
+			var oneInput = one.querySelector('input[name="url"]');
+			if (oneInput) {
+				oneInput.addEventListener('input', clearUrlFieldError);
+				oneInput.addEventListener('change', clearUrlFieldError);
+			}
 			one.addEventListener('submit', function (event) {
 				event.preventDefault();
 				if (running) {

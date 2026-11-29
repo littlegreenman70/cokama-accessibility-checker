@@ -75,12 +75,15 @@ final class Ajax {
 	/**
 	 * Read a POST URL without sanitize_text_field (which strips %-encoded characters).
 	 *
+	 * Returns the raw trimmed string so Url::for_scan() can accept paths and
+	 * scheme-less hosts. Do not pass this through esc_url_raw() first.
+	 *
 	 * @param string $key Key.
 	 * @return string
 	 */
 	private static function post_url( $key ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce; esc_url_raw() sanitises.
-		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? esc_url_raw( trim( wp_unslash( $_POST[ $key ] ) ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce; Url::for_scan() validates and sanitises.
+		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( wp_unslash( $_POST[ $key ] ) ) : '';
 	}
 
 	/**
@@ -140,12 +143,13 @@ final class Ajax {
 	 */
 	public function check_url() {
 		$this->guard();
-		$url = self::post_url( 'url' );
-		if ( '' === $url || ! Url::is_same_site( $url ) ) {
+		$url = Url::for_scan( self::post_url( 'url' ) );
+		if ( '' === $url ) {
 			wp_send_json_error(
 				array(
 					/* translators: %s: site address */
 					'message' => sprintf( __( 'Enter the address of a page on this site (%s).', 'iworksie-accessibility-checker' ), home_url( '/' ) ),
+					'field'   => 'url',
 				)
 			);
 		}
@@ -159,8 +163,8 @@ final class Ajax {
 	 */
 	public function save_result() {
 		$this->guard();
-		$url = Url::normalize( self::post_url( 'url' ) );
-		if ( '' === $url || ! Url::is_same_site( $url ) ) {
+		$url = Url::for_scan( self::post_url( 'url' ) );
+		if ( '' === $url ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid page address.', 'iworksie-accessibility-checker' ) ) );
 		}
 		$page  = array(
