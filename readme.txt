@@ -4,7 +4,7 @@ Tags: accessibility, wcag, a11y, ada, european accessibility act
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.18
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,8 +99,9 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 
 == Changelog ==
 
-= 1.2.18 =
+= 1.2.19 =
 
+* "Check one page" now starts filled with this site's home address, so the first scan needs one click instead of a blank field.
 * Check one page accepts the www / non-www twin of the site address, bare paths, and addresses without a scheme.
 * Refused addresses show an error under the Page address field instead of only in the distant status line.
 * Clear notice when WordPress Address and Site Address use different hosts; iframe wait is 30 seconds.

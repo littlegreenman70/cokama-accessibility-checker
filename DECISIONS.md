@@ -39,3 +39,7 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 - Version set to 1.2.18 across header, constant, Stable tag, pot and changelog (Cormac's chosen submission version).
 - Main plugin file and uninstall.php keep the ABSPATH direct-access guard. PSR-4 class files under src/ do not: exiting when ABSPATH is undefined breaks Composer autoload and Brain Monkey unit tests before WordPress loads. CatcherBase.php (SMTP) keeps its existing guard because it is a non-class bootstrap-style file.
 - Lint (WPCS + PHPCompatibilityWP 7.4) and PHPStan clean. Security sweep found no new issues beyond previously documented base64/unserialize/innerHTML uses.
+
+### 2026-11-29 prefill / 1.2.19
+- Check one page now starts with `home_url( '/' )` in the field, unless a row-action or admin-bar check passed a specific page URL.
+- Version set to 1.2.19 across header, constant, Stable tag, pot and changelog for this release pass.

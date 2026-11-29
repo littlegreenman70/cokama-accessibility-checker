@@ -343,7 +343,7 @@ final class Screens {
 		echo '<form class="iwieac-panel" id="iwieac-one-form" data-iwieac-one-form>';
 		echo '<h2>' . esc_html__( 'Check one page', 'iworksie-accessibility-checker' ) . '</h2>';
 		echo '<p><label for="iwieac-one-url">' . esc_html__( 'Page address', 'iworksie-accessibility-checker' ) . '</label><br>';
-		echo '<input type="text" id="iwieac-one-url" name="url" class="large-text" required placeholder="' . esc_attr( home_url( '/' ) ) . '" value="' . esc_attr( null !== $auto ? $auto['url'] : '' ) . '" aria-describedby="iwieac-one-url-error">';
+		echo '<input type="text" id="iwieac-one-url" name="url" class="large-text" required placeholder="' . esc_attr( home_url( '/' ) ) . '" value="' . esc_attr( null !== $auto ? $auto['url'] : home_url( '/' ) ) . '" aria-describedby="iwieac-one-url-error">';
 		echo '<span id="iwieac-one-url-error" class="notice notice-error inline iwieac-field-error" hidden role="alert"></span></p>';
 		echo '<p><button type="submit" class="button button-primary" data-iwieac-one>' . esc_html__( 'Check page', 'iworksie-accessibility-checker' ) . '</button></p>';
 		echo '<p class="description">' . esc_html__( 'A full address, a path such as /contact/, or this site\'s www / non-www twin all work. Tip: every post and page also has a "Check accessibility" link in its row actions and in the admin bar when you view it.', 'iworksie-accessibility-checker' ) . '</p>';
