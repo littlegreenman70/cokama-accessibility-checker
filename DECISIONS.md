@@ -43,3 +43,5 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 ### 2026-11-29 prefill / 1.2.19
 - Check one page now starts with `home_url( '/' )` in the field, unless a row-action or admin-bar check passed a specific page URL.
 - Version set to 1.2.19 across header, constant, Stable tag, pot and changelog for this release pass.
+
+| 2026-11-29 | Pass `site_page_url` and `service_line` into tools-core 1.2.0 footer. | Links each plugin screen to its live iworks.ie /wp-tools/ page with UTM. |

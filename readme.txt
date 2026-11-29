@@ -8,7 +8,7 @@ Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, no upsells.
+Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, Nothing locked, no Pro version.
 
 == Description ==
 
@@ -100,6 +100,7 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 == Changelog ==
 
 = 1.2.19 =
+* Footer links to the free plugin pages on iworks.ie.
 
 * "Check one page" now starts filled with this site's home address, so the first scan needs one click instead of a blank field.
 * Check one page accepts the www / non-www twin of the site address, bare paths, and addresses without a scheme.
@@ -107,3 +108,5 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 * Clear notice when WordPress Address and Site Address use different hosts; iframe wait is 30 seconds.
 * Fix count-aware plural strings in the report, issues list and scan-finished message.
 * First release.
+
+More free plugins and help from iWorks: https://iworks.ie/wp-tools/

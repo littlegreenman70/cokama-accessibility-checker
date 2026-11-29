@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T14:07:37+00:00\n"
+"POT-Creation-Date: 2026-11-29T16:14:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-accessibility-checker\n"
@@ -60,7 +60,7 @@ msgid "Your session has expired. Reload the page and try again."
 msgstr ""
 
 #: src/Admin/Ajax.php:60
-#: src/Plugin.php:245
+#: src/Plugin.php:247
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
@@ -88,7 +88,7 @@ msgid "Invalid request."
 msgstr ""
 
 #: src/Admin/Ajax.php:240
-#: src/Plugin.php:187
+#: src/Plugin.php:189
 msgid "Choose a reason."
 msgstr ""
 
@@ -377,7 +377,7 @@ msgid "With problems"
 msgstr ""
 
 #: src/Admin/Screens.php:408
-#: src/Plugin.php:181
+#: src/Plugin.php:183
 msgid "Could not be checked"
 msgstr ""
 
@@ -725,12 +725,12 @@ msgid "Highlights come from the last scan. Rescan after making changes."
 msgstr ""
 
 #: src/Frontend/Frontend.php:170
-#: src/Plugin.php:233
+#: src/Plugin.php:235
 msgid "Check accessibility"
 msgstr ""
 
 #: src/Plugin.php:95
-#: src/Plugin.php:108
+#: src/Plugin.php:110
 msgid "Accessibility Checker"
 msgstr ""
 
@@ -742,73 +742,77 @@ msgstr ""
 msgid "Checks the real pages your visitors see. No overlay, nothing sent to third parties."
 msgstr ""
 
-#: src/Plugin.php:109
+#: src/Plugin.php:104
+msgid "Want these issues fixed for you? iWorks can look after it on a yearly plan →"
+msgstr ""
+
+#: src/Plugin.php:111
 msgid "Accessibility"
 msgstr ""
 
-#: src/Plugin.php:168
+#: src/Plugin.php:170
 msgid "Collecting pages to check…"
 msgstr ""
 
 #. translators: 1: current page number, 2: total pages, 3: page title
-#: src/Plugin.php:170
+#: src/Plugin.php:172
 #, php-format
 msgid "Checking %1$d of %2$d: %3$s"
 msgstr ""
 
 #. translators: %s: page title
-#: src/Plugin.php:172
+#: src/Plugin.php:174
 #, php-format
 msgid "Checking %s…"
 msgstr ""
 
 #. translators: %d: number of pages
-#: src/Plugin.php:174
+#: src/Plugin.php:176
 #, php-format
 msgid "Finished. %d page checked."
 msgstr ""
 
 #. translators: %d: number of pages
-#: src/Plugin.php:176
+#: src/Plugin.php:178
 #, php-format
 msgid "Finished. %d pages checked."
 msgstr ""
 
-#: src/Plugin.php:177
+#: src/Plugin.php:179
 msgid "Finished."
 msgstr ""
 
-#: src/Plugin.php:178
+#: src/Plugin.php:180
 msgid "Stopped. Results so far are saved and you can resume later."
 msgstr ""
 
 #. translators: 1: number of problem elements, 2: number of needs-review items
-#: src/Plugin.php:180
+#: src/Plugin.php:182
 #, php-format
 msgid "Problems: %1$d · Needs review: %2$d"
 msgstr ""
 
-#: src/Plugin.php:182
+#: src/Plugin.php:184
 msgid "View details"
 msgstr ""
 
-#: src/Plugin.php:183
+#: src/Plugin.php:185
 msgid "Something went wrong. Please reload the page and try again."
 msgstr ""
 
-#: src/Plugin.php:184
+#: src/Plugin.php:186
 msgid "A scan is running. Leaving this page will pause it."
 msgstr ""
 
-#: src/Plugin.php:185
+#: src/Plugin.php:187
 msgid "Delete all scan results? Dismissed items are kept."
 msgstr ""
 
-#: src/Plugin.php:186
+#: src/Plugin.php:188
 msgid "Working…"
 msgstr ""
 
-#: src/Plugin.php:188
+#: src/Plugin.php:190
 msgid "The page did not load in the checker within 30 seconds. If your WordPress Address and Site Address use different hosts, make them the same in Settings → General, then try again."
 msgstr ""
 
