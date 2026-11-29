@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie Accessibility Checker
  * Plugin URI:        https://www.iworks.ie
  * Description:       Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, no upsells, nothing sent to third parties.
- * Version:           1.0.0
+ * Version:           1.2.18
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIEAC_VERSION', '1.0.0' );
+define( 'IWIEAC_VERSION', '1.2.18' );
 define( 'IWIEAC_FILE', __FILE__ );
 define( 'IWIEAC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIEAC_URL', plugin_dir_url( __FILE__ ) );

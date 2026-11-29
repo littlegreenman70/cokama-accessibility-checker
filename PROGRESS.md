@@ -23,3 +23,6 @@
 
 ## 2026-11-29 Check page fix (pre-1.2.18)
 - [x] Url::for_scan www twin + path + scheme-less; inline field errors; admin/home mismatch notice; 30s iframe timeout; unit + AJAX tests
+
+## 2026-11-29 version 1.2.18
+- [x] Bumped Version header, constant, Stable tag, pot, changelog to 1.2.18

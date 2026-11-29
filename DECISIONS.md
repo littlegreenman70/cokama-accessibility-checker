@@ -34,3 +34,8 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 - `Url::for_scan()` rewrites the www / non-www twin onto the home host, accepts bare paths and scheme-less hosts, and refuses other hosts/ports/credentials/schemes. Saved and scanned URLs always use the home host so the iframe stays same-origin.
 - Check-one-page refusals show as an inline `notice-error` under the field (with `aria-invalid` / focus), not only in the distant status line.
 - Iframe wait cut to 30s with a plain-English message when WordPress Address and Site Address differ.
+
+### 2026-11-29 pre-submission / 1.2.18
+- Version set to 1.2.18 across header, constant, Stable tag, pot and changelog (Cormac's chosen submission version).
+- Main plugin file and uninstall.php keep the ABSPATH direct-access guard. PSR-4 class files under src/ do not: exiting when ABSPATH is undefined breaks Composer autoload and Brain Monkey unit tests before WordPress loads. CatcherBase.php (SMTP) keeps its existing guard because it is a non-class bootstrap-style file.
+- Lint (WPCS + PHPCompatibilityWP 7.4) and PHPStan clean. Security sweep found no new issues beyond previously documented base64/unserialize/innerHTML uses.

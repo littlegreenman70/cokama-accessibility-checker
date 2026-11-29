@@ -4,7 +4,7 @@ Tags: accessibility, wcag, a11y, ada, european accessibility act
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.2.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,10 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 
 == Changelog ==
 
-= 1.0.0 =
+= 1.2.18 =
+
+* Check one page accepts the www / non-www twin of the site address, bare paths, and addresses without a scheme.
+* Refused addresses show an error under the Page address field instead of only in the distant status line.
+* Clear notice when WordPress Address and Site Address use different hosts; iframe wait is 30 seconds.
 * Fix count-aware plural strings in the report, issues list and scan-finished message.
 * First release.

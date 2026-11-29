@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iWorks.ie Accessibility Checker 1.0.0\n"
+"Project-Id-Version: iWorks.ie Accessibility Checker 1.2.18\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-accessibility-checker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T17:50:28+00:00\n"
+"POT-Creation-Date: 2026-11-29T11:02:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-accessibility-checker\n"
@@ -60,47 +60,47 @@ msgid "Your session has expired. Reload the page and try again."
 msgstr ""
 
 #: src/Admin/Ajax.php:60
-#: src/Plugin.php:242
+#: src/Plugin.php:245
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: src/Admin/Ajax.php:110
+#: src/Admin/Ajax.php:113
 msgid "Nothing to scan. Choose at least one kind of content."
 msgstr ""
 
 #. translators: %s: site address
-#: src/Admin/Ajax.php:148
+#: src/Admin/Ajax.php:151
 #, php-format
 msgid "Enter the address of a page on this site (%s)."
 msgstr ""
 
-#: src/Admin/Ajax.php:164
+#: src/Admin/Ajax.php:168
 msgid "Invalid page address."
 msgstr ""
 
-#: src/Admin/Ajax.php:195
+#: src/Admin/Ajax.php:199
 msgid "The result could not be saved."
 msgstr ""
 
-#: src/Admin/Ajax.php:226
-#: src/Admin/Ajax.php:231
+#: src/Admin/Ajax.php:230
+#: src/Admin/Ajax.php:235
 msgid "Invalid request."
 msgstr ""
 
-#: src/Admin/Ajax.php:236
+#: src/Admin/Ajax.php:240
 #: src/Plugin.php:187
 msgid "Choose a reason."
 msgstr ""
 
-#: src/Admin/Ajax.php:239
+#: src/Admin/Ajax.php:243
 msgid "Dismissed."
 msgstr ""
 
-#: src/Admin/Ajax.php:251
+#: src/Admin/Ajax.php:255
 msgid "That item was already restored."
 msgstr ""
 
-#: src/Admin/Ajax.php:254
+#: src/Admin/Ajax.php:258
 msgid "Restored."
 msgstr ""
 
@@ -118,7 +118,7 @@ msgstr ""
 
 #: src/Admin/Screens.php:124
 #: src/Admin/Screens.php:240
-#: src/Admin/Screens.php:762
+#: src/Admin/Screens.php:776
 msgid "Pages"
 msgstr ""
 
@@ -150,9 +150,9 @@ msgid "The scan opens each page in your browser and tests it with axe-core, the 
 msgstr ""
 
 #: src/Admin/Screens.php:182
-#: src/Admin/Screens.php:387
-#: src/Admin/Screens.php:677
-#: src/Admin/Screens.php:746
+#: src/Admin/Screens.php:401
+#: src/Admin/Screens.php:691
+#: src/Admin/Screens.php:760
 msgid "Start a scan"
 msgstr ""
 
@@ -161,21 +161,21 @@ msgid "A full-site scan was not finished. Open the Scan tab to resume it."
 msgstr ""
 
 #: src/Admin/Screens.php:195
-#: src/Admin/Screens.php:512
+#: src/Admin/Screens.php:526
 msgid "Automated score"
 msgstr ""
 
 #: src/Admin/Screens.php:198
-#: src/Admin/Screens.php:407
+#: src/Admin/Screens.php:421
 #: src/Support/ReportBuilder.php:133
 msgid "Pages checked"
 msgstr ""
 
 #. translators: %d: number of issue types
 #: src/Admin/Screens.php:200
-#: src/Admin/Screens.php:410
-#: src/Admin/Screens.php:509
-#: src/Admin/Screens.php:533
+#: src/Admin/Screens.php:424
+#: src/Admin/Screens.php:523
+#: src/Admin/Screens.php:547
 #: src/Support/ReportBuilder.php:144
 msgid "Problems"
 msgstr ""
@@ -191,9 +191,9 @@ msgstr[1] ""
 
 #. translators: %d: number of issue types
 #: src/Admin/Screens.php:202
-#: src/Admin/Screens.php:411
-#: src/Admin/Screens.php:510
-#: src/Admin/Screens.php:533
+#: src/Admin/Screens.php:425
+#: src/Admin/Screens.php:524
+#: src/Admin/Screens.php:547
 #: src/Frontend/Frontend.php:128
 #: src/Support/ReportBuilder.php:104
 #: src/Support/ReportBuilder.php:145
@@ -230,7 +230,7 @@ msgid "Top problems to fix"
 msgstr ""
 
 #: src/Admin/Screens.php:237
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:820
 msgid "Issue"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgid "Full-site scan"
 msgstr ""
 
 #: src/Admin/Screens.php:303
-#: src/Admin/Screens.php:852
+#: src/Admin/Screens.php:866
 msgid "What to check"
 msgstr ""
 
@@ -328,226 +328,232 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
-#: src/Admin/Screens.php:331
+#. translators: 1: WordPress Address (admin), 2: Site Address (home)
+#: src/Admin/Screens.php:333
+#, php-format
+msgid "This site's WordPress Address (%1$s) and Site Address (%2$s) use different hosts or schemes. The checker opens each page in a same-origin frame, so it cannot run until both addresses use the same host. In Settings → General, set WordPress Address and Site Address to the same host (for example both with www, or both without), then try again."
+msgstr ""
+
+#: src/Admin/Screens.php:344
 msgid "Check one page"
 msgstr ""
 
-#: src/Admin/Screens.php:332
+#: src/Admin/Screens.php:345
 msgid "Page address"
 msgstr ""
 
-#: src/Admin/Screens.php:334
+#: src/Admin/Screens.php:348
 msgid "Check page"
 msgstr ""
 
-#: src/Admin/Screens.php:335
-msgid "Tip: every post and page also has a \"Check accessibility\" link in its row actions and in the admin bar when you view it."
+#: src/Admin/Screens.php:349
+msgid "A full address, a path such as /contact/, or this site's www / non-www twin all work. Tip: every post and page also has a \"Check accessibility\" link in its row actions and in the admin bar when you view it."
 msgstr ""
 
-#: src/Admin/Screens.php:343
-#: src/Admin/Screens.php:498
+#: src/Admin/Screens.php:357
+#: src/Admin/Screens.php:512
 msgid "Scan progress"
 msgstr ""
 
-#: src/Admin/Screens.php:350
+#: src/Admin/Screens.php:364
 msgid "Pages checked in this run"
 msgstr ""
 
-#: src/Admin/Screens.php:358
+#: src/Admin/Screens.php:372
 msgid "Delete all scan results"
 msgstr ""
 
-#: src/Admin/Screens.php:387
-#: src/Admin/Screens.php:677
+#: src/Admin/Screens.php:401
+#: src/Admin/Screens.php:691
 msgid "No pages checked yet."
 msgstr ""
 
-#: src/Admin/Screens.php:392
+#: src/Admin/Screens.php:406
 msgid "All"
 msgstr ""
 
-#: src/Admin/Screens.php:393
+#: src/Admin/Screens.php:407
 msgid "With problems"
 msgstr ""
 
-#: src/Admin/Screens.php:394
+#: src/Admin/Screens.php:408
 #: src/Plugin.php:181
 msgid "Could not be checked"
 msgstr ""
 
-#: src/Admin/Screens.php:409
+#: src/Admin/Screens.php:423
 msgid "Page"
 msgstr ""
 
-#: src/Admin/Screens.php:412
+#: src/Admin/Screens.php:426
 msgid "Score"
 msgstr ""
 
-#: src/Admin/Screens.php:413
+#: src/Admin/Screens.php:427
 msgid "Checked"
 msgstr ""
 
-#: src/Admin/Screens.php:416
+#: src/Admin/Screens.php:430
 msgid "No pages match this filter."
 msgstr ""
 
-#: src/Admin/Screens.php:457
+#: src/Admin/Screens.php:471
 msgid "« Previous"
 msgstr ""
 
-#: src/Admin/Screens.php:458
+#: src/Admin/Screens.php:472
 msgid "Next »"
 msgstr ""
 
-#: src/Admin/Screens.php:462
+#: src/Admin/Screens.php:476
 msgid "Pages list navigation"
 msgstr ""
 
-#: src/Admin/Screens.php:475
+#: src/Admin/Screens.php:489
 msgid "← All pages"
 msgstr ""
 
-#: src/Admin/Screens.php:477
+#: src/Admin/Screens.php:491
 msgid "That page is not in the results any more. It may have been cleared."
 msgstr ""
 
-#: src/Admin/Screens.php:483
-#: src/Admin/Screens.php:493
-#: src/Admin/Screens.php:608
-#: src/Admin/Screens.php:857
+#: src/Admin/Screens.php:497
+#: src/Admin/Screens.php:507
+#: src/Admin/Screens.php:622
+#: src/Admin/Screens.php:871
 msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %s: time ago
-#: src/Admin/Screens.php:485
+#: src/Admin/Screens.php:499
 #, php-format
 msgid "Checked %s"
 msgstr ""
 
-#: src/Admin/Screens.php:491
+#: src/Admin/Screens.php:505
 msgid "Check again"
 msgstr ""
 
-#: src/Admin/Screens.php:493
+#: src/Admin/Screens.php:507
 msgid "Show issues on the page"
 msgstr ""
 
-#: src/Admin/Screens.php:516
+#: src/Admin/Screens.php:530
 msgid "No automated problems on this page."
 msgstr ""
 
-#: src/Admin/Screens.php:535
+#: src/Admin/Screens.php:549
 msgid "The engine could not decide these automatically (for example text over a background image). Look at each one; dismiss it if it is fine."
 msgstr ""
 
 #. translators: %d: number of elements
-#: src/Admin/Screens.php:568
+#: src/Admin/Screens.php:582
 #, php-format
 msgid "%d element"
 msgid_plural "%d elements"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens.php:570
+#: src/Admin/Screens.php:584
 msgid "All dismissed"
 msgstr ""
 
-#: src/Admin/Screens.php:577
+#: src/Admin/Screens.php:591
 msgid "Elements on this page"
 msgstr ""
 
-#: src/Admin/Screens.php:594
-#: src/Admin/Screens.php:815
+#: src/Admin/Screens.php:608
+#: src/Admin/Screens.php:829
 msgid "Unknown user"
 msgstr ""
 
 #. translators: 1: reason, 2: user name, 3: time ago
-#: src/Admin/Screens.php:600
+#: src/Admin/Screens.php:614
 #, php-format
 msgid "Dismissed: %1$s (by %2$s, %3$s ago)"
 msgstr ""
 
-#: src/Admin/Screens.php:604
-#: src/Admin/Screens.php:833
+#: src/Admin/Screens.php:618
+#: src/Admin/Screens.php:847
 msgid "Restore"
 msgstr ""
 
-#: src/Admin/Screens.php:608
+#: src/Admin/Screens.php:622
 msgid "Show on page"
 msgstr ""
 
 #. translators: %d: number of elements not listed
-#: src/Admin/Screens.php:620
+#: src/Admin/Screens.php:634
 #, php-format
 msgid "%d more element is not listed. Fix the ones above and check again."
 msgid_plural "%d more elements are not listed. Fix the ones above and check again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens.php:643
+#: src/Admin/Screens.php:657
 msgid "Ignore this issue on every page…"
 msgstr ""
 
-#: src/Admin/Screens.php:643
+#: src/Admin/Screens.php:657
 msgid "Dismiss…"
 msgstr ""
 
-#: src/Admin/Screens.php:648
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:662
+#: src/Admin/Screens.php:820
 msgid "Reason"
 msgstr ""
 
-#: src/Admin/Screens.php:649
+#: src/Admin/Screens.php:663
 msgid "Choose…"
 msgstr ""
 
-#: src/Admin/Screens.php:655
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:669
+#: src/Admin/Screens.php:820
 msgid "Where"
 msgstr ""
 
-#: src/Admin/Screens.php:656
+#: src/Admin/Screens.php:670
 msgid "Only on this page"
 msgstr ""
 
-#: src/Admin/Screens.php:657
+#: src/Admin/Screens.php:671
 msgid "On every page (for headers, footers and other shared parts)"
 msgstr ""
 
-#: src/Admin/Screens.php:662
+#: src/Admin/Screens.php:676
 msgid "Note (optional)"
 msgstr ""
 
-#: src/Admin/Screens.php:664
+#: src/Admin/Screens.php:678
 msgid "Dismiss"
 msgstr ""
 
-#: src/Admin/Screens.php:679
+#: src/Admin/Screens.php:693
 msgid "No open issues on the pages checked."
 msgstr ""
 
-#: src/Admin/Screens.php:684
+#: src/Admin/Screens.php:698
 msgid "Each issue type is listed once with the pages it affects. Fixing a theme or plugin template often fixes many pages at once."
 msgstr ""
 
 #. translators: %d: number of issue types
-#: src/Admin/Screens.php:700
+#: src/Admin/Screens.php:714
 #, php-format
 msgid "Problems (%d)"
 msgstr ""
 
 #. translators: %d: number of issue types
-#: src/Admin/Screens.php:700
+#: src/Admin/Screens.php:714
 #, php-format
 msgid "Needs review (%d)"
 msgstr ""
 
-#: src/Admin/Screens.php:714
+#: src/Admin/Screens.php:728
 msgid "Affected pages"
 msgstr ""
 
 #. translators: %d: number of elements
-#: src/Admin/Screens.php:718
+#: src/Admin/Screens.php:732
 #, php-format
 msgid "(%d element)"
 msgid_plural "(%d elements)"
@@ -555,107 +561,107 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of pages
-#: src/Admin/Screens.php:726
+#: src/Admin/Screens.php:740
 #, php-format
 msgid "…and %d more page. The Pages tab lists them all."
 msgid_plural "…and %d more pages. The Pages tab lists them all."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/Screens.php:746
+#: src/Admin/Screens.php:760
 msgid "Run a scan first; the report is built from its results."
 msgstr ""
 
-#: src/Admin/Screens.php:753
+#: src/Admin/Screens.php:767
 msgid "Results mapped to WCAG 2.2 Level AA and EN 301 549 (the European standard used for the European Accessibility Act and the Web Accessibility Directive). Share it with your developer or keep it as evidence of ongoing work."
 msgstr ""
 
-#: src/Admin/Screens.php:755
-#: src/Admin/Screens.php:756
+#: src/Admin/Screens.php:769
+#: src/Admin/Screens.php:770
 msgid "WCAG 2.2 AA at a glance"
 msgstr ""
 
-#: src/Admin/Screens.php:758
+#: src/Admin/Screens.php:772
 msgid "Success criterion"
 msgstr ""
 
-#: src/Admin/Screens.php:759
+#: src/Admin/Screens.php:773
 #: src/Support/ReportBuilder.php:176
 msgid "Level"
 msgstr ""
 
-#: src/Admin/Screens.php:761
+#: src/Admin/Screens.php:775
 #: src/Support/ReportBuilder.php:176
 msgid "Result"
 msgstr ""
 
-#: src/Admin/Screens.php:769
+#: src/Admin/Screens.php:783
 #: src/Support/ReportBuilder.php:185
 msgid "WCAG 2.2 only"
 msgstr ""
 
-#: src/Admin/Screens.php:779
+#: src/Admin/Screens.php:793
 msgid "Full report"
 msgstr ""
 
-#: src/Admin/Screens.php:786
+#: src/Admin/Screens.php:800
 msgid "Need a full audit?"
 msgstr ""
 
-#: src/Admin/Screens.php:787
+#: src/Admin/Screens.php:801
 msgid "A manual audit covers what automated tools cannot: keyboard use, screen readers, captions and forms. iWorks can audit, fix and write your accessibility statement."
 msgstr ""
 
-#: src/Admin/Screens.php:788
+#: src/Admin/Screens.php:802
 msgid "Talk to iWorks →"
 msgstr ""
 
-#: src/Admin/Screens.php:799
+#: src/Admin/Screens.php:813
 msgid "Nothing dismissed. When you mark an issue as not a problem, it is listed here with the reason, who did it and when, so the decision can be reviewed later."
 msgstr ""
 
-#: src/Admin/Screens.php:804
+#: src/Admin/Screens.php:818
 msgid "Dismissed items"
 msgstr ""
 
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:820
 msgid "Element"
 msgstr ""
 
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:820
 msgid "By"
 msgstr ""
 
-#: src/Admin/Screens.php:806
+#: src/Admin/Screens.php:820
 msgid "When"
 msgstr ""
 
-#: src/Admin/Screens.php:807
+#: src/Admin/Screens.php:821
 msgid "Actions"
 msgstr ""
 
-#: src/Admin/Screens.php:817
+#: src/Admin/Screens.php:831
 msgid "Every page"
 msgstr ""
 
-#: src/Admin/Screens.php:820
+#: src/Admin/Screens.php:834
 msgid "(page no longer in results)"
 msgstr ""
 
-#: src/Admin/Screens.php:824
+#: src/Admin/Screens.php:838
 msgid "All elements"
 msgstr ""
 
-#: src/Admin/Screens.php:857
+#: src/Admin/Screens.php:871
 msgid "Technical guidance (Deque University)"
 msgstr ""
 
-#: src/Admin/Screens.php:872
+#: src/Admin/Screens.php:886
 msgid "Best practice"
 msgstr ""
 
 #. translators: %s: human time difference
-#: src/Admin/Screens.php:1009
+#: src/Admin/Screens.php:1023
 #, php-format
 msgid "%s ago"
 msgstr ""
@@ -718,8 +724,8 @@ msgstr ""
 msgid "Highlights come from the last scan. Rescan after making changes."
 msgstr ""
 
-#: src/Frontend/Frontend.php:167
-#: src/Plugin.php:230
+#: src/Frontend/Frontend.php:170
+#: src/Plugin.php:233
 msgid "Check accessibility"
 msgstr ""
 
@@ -802,8 +808,12 @@ msgstr ""
 msgid "Working…"
 msgstr ""
 
+#: src/Plugin.php:188
+msgid "The page did not load in the checker within 30 seconds. If your WordPress Address and Site Address use different hosts, make them the same in Settings → General, then try again."
+msgstr ""
+
 #: src/Scan/ScanErrors.php:24
-msgid "The page took longer than 45 seconds to load, so it was skipped. Try checking it on its own."
+msgid "The page took longer than 30 seconds to load, so it was skipped. If WordPress Address and Site Address use different hosts, make them the same in Settings → General, then try again."
 msgstr ""
 
 #: src/Scan/ScanErrors.php:26
