@@ -89,17 +89,17 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file' => IWIEAC_FILE,
-				'slug'        => self::PAGE_SLUG,
-				'prefix'      => 'iwieac',
-				'name'        => __( 'Accessibility Checker', 'iworksie-accessibility-checker' ),
-				'version'     => IWIEAC_VERSION,
-				'text_domain' => 'iworksie-accessibility-checker',
-				'capability'  => self::capability(),
-				'wporg_url'   => 'https://wordpress.org/plugins/iworksie-accessibility-checker/',
-				'description' => __( 'Full-site accessibility scan with axe-core, plain-English fixes and a WCAG 2.2 AA / EN 301 549 report.', 'iworksie-accessibility-checker' ),
-				'icon'        => 'dashicons-universal-access-alt',
-				'tagline'     => __( 'Checks the real pages your visitors see. No overlay, nothing sent to third parties.', 'iworksie-accessibility-checker' ),
+				'plugin_file'   => IWIEAC_FILE,
+				'slug'          => self::PAGE_SLUG,
+				'prefix'        => 'iwieac',
+				'name'          => __( 'Accessibility Checker', 'iworksie-accessibility-checker' ),
+				'version'       => IWIEAC_VERSION,
+				'text_domain'   => 'iworksie-accessibility-checker',
+				'capability'    => self::capability(),
+				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-accessibility-checker/',
+				'description'   => __( 'Full-site accessibility scan with axe-core, plain-English fixes and a WCAG 2.2 AA / EN 301 549 report.', 'iworksie-accessibility-checker' ),
+				'icon'          => 'dashicons-universal-access-alt',
+				'tagline'       => __( 'Checks the real pages your visitors see. No overlay, nothing sent to third parties.', 'iworksie-accessibility-checker' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/accessibility-checker/',
 				'service_line'  => __( 'Want these issues fixed for you? iWorks can look after it on a yearly plan →', 'iworksie-accessibility-checker' ),
 			)
