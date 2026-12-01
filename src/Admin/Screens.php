@@ -799,7 +799,7 @@ final class Screens {
 
 		echo '<div class="cokama-ac-cta"><p><strong>' . esc_html__( 'Need a full audit?', 'cokama-accessibility-checker' ) . '</strong> ';
 		echo esc_html__( 'A manual audit covers what automated tools cannot: keyboard use, screen readers, captions and forms. iWorks Ireland can audit, fix and write your accessibility statement.', 'cokama-accessibility-checker' ) . ' ';
-		echo '<a href="' . esc_url( 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=cokama-accessibility-checker&utm_campaign=audit' ) . '" rel="noopener noreferrer">' . esc_html__( 'Talk to iWorks →', 'cokama-accessibility-checker' ) . '</a></p></div>';
+		echo '<a href="' . esc_url( 'https://www.iworks.ie/?utm_source=wp-plugin&utm_medium=cokama-accessibility-checker&utm_campaign=audit' ) . '" rel="noopener noreferrer">' . esc_html__( 'Talk to iWorks Ireland →', 'cokama-accessibility-checker' ) . '</a></p></div>';
 	}
 
 	/**
