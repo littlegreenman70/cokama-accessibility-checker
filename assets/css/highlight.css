@@ -1,17 +1,17 @@
-/* iWorks.ie Accessibility Checker: front-end highlighter (admins only). */
-.iwieac-hl {
+/* Cokama Accessibility Checker: front-end highlighter (admins only). */
+.cokama-ac-hl {
 	outline: 3px dashed #b32d2e !important;
 	outline-offset: 2px !important;
 }
-.iwieac-hl--review {
+.cokama-ac-hl--review {
 	outline-color: #2271b1 !important;
 }
-.iwieac-hl--current {
+.cokama-ac-hl--current {
 	outline-style: solid !important;
 	outline-width: 4px !important;
 	box-shadow: 0 0 0 8px rgba(179, 45, 46, 0.25) !important;
 }
-.iwieac-hl-panel {
+.cokama-ac-hl-panel {
 	position: fixed;
 	right: 16px;
 	bottom: 16px;
@@ -28,15 +28,15 @@
 	font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 	text-align: left;
 }
-.iwieac-hl-panel p {
+.cokama-ac-hl-panel p {
 	margin: 0 0 8px;
 	font-size: 14px;
 	color: #1d2327;
 }
-.iwieac-hl-panel__title {
+.cokama-ac-hl-panel__title {
 	font-weight: 600;
 }
-.iwieac-hl-panel__code {
+.cokama-ac-hl-panel__code {
 	display: block;
 	margin: 0 0 8px;
 	padding: 4px 6px;
@@ -45,18 +45,18 @@
 	font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	word-break: break-all;
 }
-.iwieac-hl-panel__note {
+.cokama-ac-hl-panel__note {
 	color: #50575e !important;
 	font-size: 13px !important;
 }
-.iwieac-hl-panel__nav {
+.cokama-ac-hl-panel__nav {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
 	align-items: center;
 	margin: 0 !important;
 }
-.iwieac-hl-panel button {
+.cokama-ac-hl-panel button {
 	min-height: 32px;
 	padding: 4px 10px;
 	background: #f6f7f7;
@@ -66,12 +66,12 @@
 	font: inherit;
 	cursor: pointer;
 }
-.iwieac-hl-panel button:focus-visible,
-.iwieac-hl-panel a:focus-visible {
+.cokama-ac-hl-panel button:focus-visible,
+.cokama-ac-hl-panel a:focus-visible {
 	outline: 2px solid #2271b1;
 	outline-offset: 2px;
 }
-.iwieac-hl-panel a {
+.cokama-ac-hl-panel a {
 	color: #2271b1;
 	text-decoration: underline;
 }

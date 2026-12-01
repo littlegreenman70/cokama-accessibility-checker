@@ -1,5 +1,5 @@
 /**
- * iWorks.ie Accessibility Checker: "Show on page" highlighter.
+ * Cokama Accessibility Checker: "Show on page" highlighter.
  *
  * Loaded only for a logged-in administrator with a valid nonce. Outlines the elements
  * from the last scan and offers a small keyboard-friendly panel to step through them.
@@ -7,7 +7,7 @@
 (function () {
 	'use strict';
 
-	var cfg = window.iwieacHighlight;
+	var cfg = window.cokama_acHighlight;
 	if (!cfg) {
 		return;
 	}
@@ -58,24 +58,24 @@
 				var node = find(target);
 				entries.push({ item: item, target: target, node: node });
 				if (node) {
-					node.classList.add('iwieac-hl');
-					node.classList.add(item.kind === 'violation' ? 'iwieac-hl--problem' : 'iwieac-hl--review');
+					node.classList.add('cokama-ac-hl');
+					node.classList.add(item.kind === 'violation' ? 'cokama-ac-hl--problem' : 'cokama-ac-hl--review');
 				}
 			});
 		});
 
-		var panel = el('div', 'iwieac-hl-panel');
-		panel.id = 'iwieac-highlight-panel';
+		var panel = el('div', 'cokama-ac-hl-panel');
+		panel.id = 'cokama-ac-highlight-panel';
 		panel.setAttribute('role', 'region');
 		panel.setAttribute('aria-label', S.panelTitle);
 
-		var title = el('p', 'iwieac-hl-panel__title', S.panelTitle);
-		var position = el('p', 'iwieac-hl-panel__position');
+		var title = el('p', 'cokama-ac-hl-panel__title', S.panelTitle);
+		var position = el('p', 'cokama-ac-hl-panel__position');
 		position.setAttribute('aria-live', 'polite');
-		var issue = el('p', 'iwieac-hl-panel__issue');
-		var code = el('code', 'iwieac-hl-panel__code');
-		var note = el('p', 'iwieac-hl-panel__note');
-		var nav = el('p', 'iwieac-hl-panel__nav');
+		var issue = el('p', 'cokama-ac-hl-panel__issue');
+		var code = el('code', 'cokama-ac-hl-panel__code');
+		var note = el('p', 'cokama-ac-hl-panel__note');
+		var nav = el('p', 'cokama-ac-hl-panel__nav');
 		var prev = el('button', '', S.prev);
 		var next = el('button', '', S.next);
 		var close = el('button', '', S.close);
@@ -104,7 +104,7 @@
 				return;
 			}
 			if (current >= 0 && entries[current].node) {
-				entries[current].node.classList.remove('iwieac-hl--current');
+				entries[current].node.classList.remove('cokama-ac-hl--current');
 			}
 			current = (index + entries.length) % entries.length;
 			var entry = entries[current];
@@ -112,7 +112,7 @@
 			issue.textContent = (entry.item.kind === 'violation' ? S.problem : S.review) + ' · ' + entry.item.impact + ': ' + entry.item.title;
 			code.textContent = entry.target;
 			if (entry.node) {
-				entry.node.classList.add('iwieac-hl--current');
+				entry.node.classList.add('cokama-ac-hl--current');
 				entry.node.scrollIntoView({ block: 'center', behavior: 'smooth' });
 				note.textContent = S.changedNote;
 			} else {
@@ -129,7 +129,7 @@
 		close.addEventListener('click', function () {
 			entries.forEach(function (entry) {
 				if (entry.node) {
-					entry.node.classList.remove('iwieac-hl', 'iwieac-hl--problem', 'iwieac-hl--review', 'iwieac-hl--current');
+					entry.node.classList.remove('cokama-ac-hl', 'cokama-ac-hl--problem', 'cokama-ac-hl--review', 'cokama-ac-hl--current');
 				}
 			});
 			panel.parentNode.removeChild(panel);

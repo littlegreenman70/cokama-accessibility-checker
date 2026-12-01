@@ -2,10 +2,10 @@
 /**
  * Validates the trimmed axe-core results posted from the admin's browser.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Scan;
+namespace Cokama\AccessibilityChecker\Scan;
 
 /**
  * Turns untrusted JSON into a strict, size-limited structure.

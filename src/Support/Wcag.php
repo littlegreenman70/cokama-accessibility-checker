@@ -2,10 +2,10 @@
 /**
  * WCAG 2.2 success criteria catalogue and EN 301 549 mapping.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Support;
+namespace Cokama\AccessibilityChecker\Support;
 
 /**
  * Maps axe-core tags to WCAG success criteria and EN 301 549 clauses.
@@ -204,15 +204,15 @@ final class Wcag {
 	public static function impact_label( $impact ) {
 		switch ( $impact ) {
 			case 'critical':
-				return __( 'Critical', 'iworksie-accessibility-checker' );
+				return __( 'Critical', 'cokama-accessibility-checker' );
 			case 'serious':
-				return __( 'Serious', 'iworksie-accessibility-checker' );
+				return __( 'Serious', 'cokama-accessibility-checker' );
 			case 'moderate':
-				return __( 'Moderate', 'iworksie-accessibility-checker' );
+				return __( 'Moderate', 'cokama-accessibility-checker' );
 			case 'minor':
-				return __( 'Minor', 'iworksie-accessibility-checker' );
+				return __( 'Minor', 'cokama-accessibility-checker' );
 			default:
-				return __( 'Unknown', 'iworksie-accessibility-checker' );
+				return __( 'Unknown', 'cokama-accessibility-checker' );
 		}
 	}
 }

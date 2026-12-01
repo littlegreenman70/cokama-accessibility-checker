@@ -38,3 +38,9 @@
 ## 1.2.19 phpcs (2026-11-30 Europe/Dublin)
 
 - PHP 8.3 quality: aligned Core::boot array arrows after site_page_url was added.
+
+## v1.2.20 Cokama rename (2026-12-01 Europe/Dublin)
+
+- Renamed to Cokama Accessibility Checker (`cokama-accessibility-checker`, `COKAMA_AC_`, `cokama_ac_`).
+- Shared core 1.3.0 (`cokama/tools-core`).
+- Path helpers use WordPress directory APIs. Output escaped late.

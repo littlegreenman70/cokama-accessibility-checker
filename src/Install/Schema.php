@@ -2,10 +2,10 @@
 /**
  * Database tables for scan results and dismissals.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Install;
+namespace Cokama\AccessibilityChecker\Install;
 
 /**
  * Creates and upgrades the plugin's three tables (per site on multisite).
@@ -20,7 +20,7 @@ final class Schema {
 	/**
 	 * Option holding the installed schema version.
 	 */
-	const VERSION_OPTION = 'iwieac_db_version';
+	const VERSION_OPTION = 'cokama_ac_db_version';
 
 	/**
 	 * Activation hook.
@@ -66,9 +66,9 @@ final class Schema {
 	public static function tables() {
 		global $wpdb;
 		return array(
-			'pages'      => $wpdb->prefix . 'iwieac_pages',
-			'issues'     => $wpdb->prefix . 'iwieac_issues',
-			'dismissals' => $wpdb->prefix . 'iwieac_dismissals',
+			'pages'      => $wpdb->prefix . 'cokama_ac_pages',
+			'issues'     => $wpdb->prefix . 'cokama_ac_issues',
+			'dismissals' => $wpdb->prefix . 'cokama_ac_dismissals',
 		);
 	}
 

@@ -2,16 +2,16 @@
 /**
  * URL helper tests.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use IWorksIE\AccessibilityChecker\Support\Url;
+use Cokama\AccessibilityChecker\Support\Url;
 
 /**
- * @covers \IWorksIE\AccessibilityChecker\Support\Url
+ * @covers \Cokama\AccessibilityChecker\Support\Url
  */
 final class UrlTest extends TestCase {
 
@@ -103,7 +103,7 @@ final class UrlTest extends TestCase {
 				return $parts[0] . ( $query ? '?' . http_build_query( $query ) : '' );
 			}
 		);
-		$this->assertSame( 'https://example.test/a/?x=1', Url::normalize( 'https://example.test/a/?x=1&iwieac_scan=abc#top' ) );
+		$this->assertSame( 'https://example.test/a/?x=1', Url::normalize( 'https://example.test/a/?x=1&cokama_ac_scan=abc#top' ) );
 		$this->assertSame( 'https://example.test/a/', Url::normalize( ' https://example.test/a/#frag ' ) );
 	}
 

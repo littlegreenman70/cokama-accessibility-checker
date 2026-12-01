@@ -2,10 +2,10 @@
 /**
  * URL helpers: normalising, same-site checks, hashing.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Support;
+namespace Cokama\AccessibilityChecker\Support;
 
 /**
  * Static URL helpers.
@@ -17,7 +17,7 @@ final class Url {
 	 *
 	 * @var array<int,string>
 	 */
-	const OWN_ARGS = array( 'iwieac_scan', 'iwieac_highlight', 'iwieac_rule', '_iwieac' );
+	const OWN_ARGS = array( 'cokama_ac_scan', 'cokama_ac_highlight', 'cokama_ac_rule', '_cokama_ac' );
 
 	/**
 	 * Normalise a URL for storage: drop fragment and the plugin's own query args.

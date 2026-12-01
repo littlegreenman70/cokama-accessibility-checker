@@ -2,18 +2,18 @@
 /**
  * Report criteria status tests.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
 use Brain\Monkey\Functions;
-use IWorksIE\AccessibilityChecker\Support\ReportBuilder;
-use IWorksIE\AccessibilityChecker\Support\RuleGuide;
+use Cokama\AccessibilityChecker\Support\ReportBuilder;
+use Cokama\AccessibilityChecker\Support\RuleGuide;
 
 /**
- * @covers \IWorksIE\AccessibilityChecker\Support\ReportBuilder
- * @covers \IWorksIE\AccessibilityChecker\Support\RuleGuide
+ * @covers \Cokama\AccessibilityChecker\Support\ReportBuilder
+ * @covers \Cokama\AccessibilityChecker\Support\RuleGuide
  */
 final class ReportCriteriaTest extends TestCase {
 

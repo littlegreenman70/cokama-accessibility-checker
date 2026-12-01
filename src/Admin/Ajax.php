@@ -2,20 +2,20 @@
 /**
  * AJAX endpoints for scanning and dismissals.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Admin;
+namespace Cokama\AccessibilityChecker\Admin;
 
-use IWorksIE\AccessibilityChecker\Data\Dismissals;
-use IWorksIE\AccessibilityChecker\Data\Store;
-use IWorksIE\AccessibilityChecker\Plugin;
-use IWorksIE\AccessibilityChecker\Scan\PayloadSanitizer;
-use IWorksIE\AccessibilityChecker\Scan\Queue;
-use IWorksIE\AccessibilityChecker\Scan\ScanErrors;
-use IWorksIE\AccessibilityChecker\Scan\UrlCollector;
-use IWorksIE\AccessibilityChecker\Support\Settings;
-use IWorksIE\AccessibilityChecker\Support\Url;
+use Cokama\AccessibilityChecker\Data\Dismissals;
+use Cokama\AccessibilityChecker\Data\Store;
+use Cokama\AccessibilityChecker\Plugin;
+use Cokama\AccessibilityChecker\Scan\PayloadSanitizer;
+use Cokama\AccessibilityChecker\Scan\Queue;
+use Cokama\AccessibilityChecker\Scan\ScanErrors;
+use Cokama\AccessibilityChecker\Scan\UrlCollector;
+use Cokama\AccessibilityChecker\Support\Settings;
+use Cokama\AccessibilityChecker\Support\Url;
 
 /**
  * Every handler checks the nonce and capability first.
@@ -25,7 +25,7 @@ final class Ajax {
 	/**
 	 * Nonce action shared by all admin AJAX calls.
 	 */
-	const NONCE = 'iwieac_admin';
+	const NONCE = 'cokama_ac_admin';
 
 	/**
 	 * Register handlers.
@@ -43,7 +43,7 @@ final class Ajax {
 			'restore',
 		);
 		foreach ( $actions as $action ) {
-			add_action( 'wp_ajax_iwieac_' . $action, array( $this, $action ) );
+			add_action( 'wp_ajax_cokama_ac_' . $action, array( $this, $action ) );
 		}
 	}
 
@@ -54,10 +54,10 @@ final class Ajax {
 	 */
 	private function guard() {
 		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Your session has expired. Reload the page and try again.', 'iworksie-accessibility-checker' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Your session has expired. Reload the page and try again.', 'cokama-accessibility-checker' ) ), 403 );
 		}
 		if ( ! current_user_can( Plugin::capability() ) ) {
-			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'iworksie-accessibility-checker' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'cokama-accessibility-checker' ) ), 403 );
 		}
 	}
 
@@ -110,7 +110,7 @@ final class Ajax {
 
 		$items = UrlCollector::collect( $sources, $max );
 		if ( empty( $items ) ) {
-			wp_send_json_error( array( 'message' => __( 'Nothing to scan. Choose at least one kind of content.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Nothing to scan. Choose at least one kind of content.', 'cokama-accessibility-checker' ) ) );
 		}
 		wp_send_json_success( Queue::view( Queue::create( $items, $best_practice ) ) );
 	}
@@ -148,7 +148,7 @@ final class Ajax {
 			wp_send_json_error(
 				array(
 					/* translators: %s: site address */
-					'message' => sprintf( __( 'Enter the address of a page on this site (%s).', 'iworksie-accessibility-checker' ), home_url( '/' ) ),
+					'message' => sprintf( __( 'Enter the address of a page on this site (%s).', 'cokama-accessibility-checker' ), home_url( '/' ) ),
 					'field'   => 'url',
 				)
 			);
@@ -165,7 +165,7 @@ final class Ajax {
 		$this->guard();
 		$url = Url::for_scan( self::post_url( 'url' ) );
 		if ( '' === $url ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid page address.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid page address.', 'cokama-accessibility-checker' ) ) );
 		}
 		$page  = array(
 			'url'         => $url,
@@ -196,7 +196,7 @@ final class Ajax {
 
 		$row = $page_id ? Store::get_page( $page_id ) : null;
 		if ( null === $row ) {
-			wp_send_json_error( array( 'message' => __( 'The result could not be saved.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'The result could not be saved.', 'cokama-accessibility-checker' ) ) );
 		}
 		wp_send_json_success(
 			array(
@@ -227,20 +227,20 @@ final class Ajax {
 		$page_id = absint( self::post_string( 'page_id' ) );
 
 		if ( ! preg_match( '/^[a-z0-9][a-z0-9-]{0,99}$/', $rule_id ) || '' === $target || strlen( $target ) > 512 ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'cokama-accessibility-checker' ) ) );
 		}
 		if ( 'all' === $scope ) {
 			$page_id = 0;
 		} elseif ( 0 === $page_id || null === Store::get_page( $page_id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Invalid request.', 'cokama-accessibility-checker' ) ) );
 		}
 		$note = function_exists( 'mb_substr' ) ? mb_substr( $note, 0, 490 ) : substr( $note, 0, 490 );
 
 		if ( ! Dismissals::add( $rule_id, $target, $page_id, $reason, $note ) ) {
-			wp_send_json_error( array( 'message' => __( 'Choose a reason.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Choose a reason.', 'cokama-accessibility-checker' ) ) );
 		}
 		Store::reapply_dismissals( $rule_id, $page_id );
-		wp_send_json_success( array( 'message' => __( 'Dismissed.', 'iworksie-accessibility-checker' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Dismissed.', 'cokama-accessibility-checker' ) ) );
 	}
 
 	/**
@@ -252,9 +252,9 @@ final class Ajax {
 		$this->guard();
 		$row = Dismissals::remove( absint( self::post_string( 'id' ) ) );
 		if ( null === $row ) {
-			wp_send_json_error( array( 'message' => __( 'That item was already restored.', 'iworksie-accessibility-checker' ) ) );
+			wp_send_json_error( array( 'message' => __( 'That item was already restored.', 'cokama-accessibility-checker' ) ) );
 		}
 		Store::reapply_dismissals( (string) $row['rule_id'], (int) $row['page_id'] );
-		wp_send_json_success( array( 'message' => __( 'Restored.', 'iworksie-accessibility-checker' ) ) );
+		wp_send_json_success( array( 'message' => __( 'Restored.', 'cokama-accessibility-checker' ) ) );
 	}
 }

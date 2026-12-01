@@ -2,15 +2,15 @@
 /**
  * Dismissal matching tests.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
-use IWorksIE\AccessibilityChecker\Data\Dismissals;
+use Cokama\AccessibilityChecker\Data\Dismissals;
 
 /**
- * @covers \IWorksIE\AccessibilityChecker\Data\Dismissals
+ * @covers \Cokama\AccessibilityChecker\Data\Dismissals
  */
 final class DismissalsTest extends TestCase {
 

@@ -2,14 +2,14 @@
 /**
  * AJAX scan endpoints, storage, dismissals and auth.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Integration;
+namespace Cokama\AccessibilityChecker\Tests\Integration;
 
-use IWorksIE\AccessibilityChecker\Data\Store;
-use IWorksIE\AccessibilityChecker\Install\Schema;
-use IWorksIE\AccessibilityChecker\Scan\Queue;
+use Cokama\AccessibilityChecker\Data\Store;
+use Cokama\AccessibilityChecker\Install\Schema;
+use Cokama\AccessibilityChecker\Scan\Queue;
 use WP_Ajax_UnitTestCase;
 
 /**
@@ -26,7 +26,7 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 		Store::clear_all();
 		Queue::clear();
 		global $wpdb;
-		$wpdb->query( "DELETE FROM {$wpdb->prefix}iwieac_dismissals" ); // phpcs:ignore
+		$wpdb->query( "DELETE FROM {$wpdb->prefix}cokama_ac_dismissals" ); // phpcs:ignore
 	}
 
 	/**
@@ -36,11 +36,11 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 	 * @return array<string,mixed>
 	 */
 	private function ajax( $action ) {
-		$_POST['nonce'] = isset( $_POST['nonce'] ) ? $_POST['nonce'] : wp_create_nonce( 'iwieac_admin' );
+		$_POST['nonce'] = isset( $_POST['nonce'] ) ? $_POST['nonce'] : wp_create_nonce( 'cokama_ac_admin' );
 		// WordPress slashes request data (wp_magic_quotes); mimic it so wp_unslash() behaves as in production.
 		$_POST = wp_slash( $_POST );
 		try {
-			$this->_handleAjax( 'iwieac_' . $action );
+			$this->_handleAjax( 'cokama_ac_' . $action );
 		} catch ( \WPAjaxDieContinueException $e ) {
 			unset( $e );
 		} catch ( \WPAjaxDieStopException $e ) {
@@ -116,7 +116,7 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 		$json             = $this->ajax( 'save_result' );
 		$this->assertFalse( $json['success'] );
 
-		$_POST['url']         = home_url( '/sample-page/?iwieac_scan=abc#x' );
+		$_POST['url']         = home_url( '/sample-page/?cokama_ac_scan=abc#x' );
 		$_POST['label']       = 'Sample <b>page</b>';
 		$_POST['object_type'] = 'page';
 		$_POST['object_id']   = '2';
@@ -175,7 +175,7 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 		$this->assertSame( 1, $other['problems'] );
 
 		global $wpdb;
-		$id = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}iwieac_dismissals LIMIT 1" ); // phpcs:ignore
+		$id = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}cokama_ac_dismissals LIMIT 1" ); // phpcs:ignore
 		$_POST['id'] = (string) $id;
 		$this->assertTrue( $this->ajax( 'restore' )['success'] );
 		$this->assertSame( 2, (int) Store::get_page( $page_id )['problem_nodes'] );

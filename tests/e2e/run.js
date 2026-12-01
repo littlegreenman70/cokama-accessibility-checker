@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const base = process.argv[2];
 const label = process.argv[3];
 const path = require('path');
-const out = process.env.E2E_OUT || path.join(require('os').tmpdir(), 'iwieac-e2e-' + label);
+const out = process.env.E2E_OUT || path.join(require('os').tmpdir(), 'cokama-ac-e2e-' + label);
 require('fs').mkdirSync(out, { recursive: true });
 const results = [];
 function check(name, ok, extra) {
@@ -25,39 +25,39 @@ function check(name, ok, extra) {
   await page.click('#wp-submit');
   await page.waitForURL(/wp-admin/);
 
-  const adminPage = base + '/wp-admin/admin.php?page=iworksie-accessibility-checker';
+  const adminPage = base + '/wp-admin/admin.php?page=cokama-accessibility-checker';
   await page.goto(adminPage);
   check('overview empty state', await page.locator('text=Check your whole site for accessibility problems').isVisible());
-  check('menu under iWorks Tools', (await page.locator('#adminmenu a[href*="iworksie-accessibility-checker"]').count()) > 0);
+  check('menu under Cokama Tools', (await page.locator('#adminmenu a[href*="cokama-accessibility-checker"]').count()) > 0);
   await page.screenshot({ path: out + '/1-overview-empty.png', fullPage: true });
 
   // Full scan.
   await page.goto(adminPage + '&tab=scan');
-  check('resume hidden before any scan', !(await page.locator('[data-iwieac-resume]').isVisible()));
-  await page.click('[data-iwieac-start]');
-  await page.waitForSelector('[data-iwieac-message]:has-text("Finished")', { timeout: 240000 });
-  const msg = await page.textContent('[data-iwieac-message]');
+  check('resume hidden before any scan', !(await page.locator('[data-cokama-ac-resume]').isVisible()));
+  await page.click('[data-cokama-ac-start]');
+  await page.waitForSelector('[data-cokama-ac-message]:has-text("Finished")', { timeout: 240000 });
+  const msg = await page.textContent('[data-cokama-ac-message]');
   check('full scan finished', /Finished\. \d+ pages checked/.test(msg), msg);
-  const logCount = await page.locator('[data-iwieac-log] li').count();
+  const logCount = await page.locator('[data-cokama-ac-log] li').count();
   check('log has entries', logCount >= 8, 'entries=' + logCount);
-  const errorsInLog = await page.locator('[data-iwieac-log] li.has-error').allTextContents();
+  const errorsInLog = await page.locator('[data-cokama-ac-log] li.has-error').allTextContents();
   check('no scan errors', errorsInLog.length === 0, errorsInLog.join(' | '));
-  check('stop + resume hidden after finish', !(await page.locator('[data-iwieac-stop]').isVisible()) && !(await page.locator('[data-iwieac-resume]').isVisible()));
+  check('stop + resume hidden after finish', !(await page.locator('[data-cokama-ac-stop]').isVisible()) && !(await page.locator('[data-cokama-ac-resume]').isVisible()));
   await page.screenshot({ path: out + '/2-scan-finished.png', fullPage: true });
 
   // Overview.
   await page.goto(adminPage);
   const tiles = await page.locator('.iwt-stat-tile__value').allTextContents();
   check('overview tiles', tiles.length === 3, tiles.join(','));
-  check('top problems table', (await page.locator('.iwieac-table tbody tr').count()) >= 3);
+  check('top problems table', (await page.locator('.cokama-ac-table tbody tr').count()) >= 3);
   await page.screenshot({ path: out + '/3-overview.png', fullPage: true });
 
   // Pages list → Broken Page detail.
   await page.goto(adminPage + '&tab=pages');
-  const topTwo = (await page.locator('.iwieac-pages tbody tr').nth(0).textContent()) + (await page.locator('.iwieac-pages tbody tr').nth(1).textContent());
+  const topTwo = (await page.locator('.cokama-ac-pages tbody tr').nth(0).textContent()) + (await page.locator('.cokama-ac-pages tbody tr').nth(1).textContent());
   check('broken page sorted to the top (search results may tie)', topTwo.includes('Broken Page'));
   await page.click('a.row-title:has-text("Broken Page")');
-  await page.waitForSelector('.iwieac-page-head');
+  await page.waitForSelector('.cokama-ac-page-head');
   const titles = await page.locator('.iwt-result__title').allTextContents();
   const expect = ['Images are missing alternative text', 'Links have no text', 'ARIA attributes have invalid values', 'Buttons have no accessible name'];
   expect.forEach((t) => check('detail shows: ' + t, titles.includes(t), titles.join(' / ')));
@@ -72,7 +72,7 @@ function check(name, ok, extra) {
   await first.locator('summary:has-text("Dismiss")').first().click();
   await first.locator('select[name="reason"]').first().selectOption('confirmed');
   await first.locator('input[name="note"]').first().fill('Checked by hand');
-  await Promise.all([page.waitForNavigation(), first.locator('form[data-iwieac-dismiss] button[type="submit"]').first().click()]);
+  await Promise.all([page.waitForNavigation(), first.locator('form[data-cokama-ac-dismiss] button[type="submit"]').first().click()]);
   const problemsAfter = await page.locator('.iwt-stat-tile__value').first().textContent();
   check('dismiss reduces problems', parseInt(problemsAfter, 10) === parseInt(problemsBefore, 10) - 1, problemsBefore + ' -> ' + problemsAfter);
 
@@ -81,11 +81,11 @@ function check(name, ok, extra) {
   const hl = await ctx.newPage();
   hl.on('pageerror', (e) => consoleErrors.push('hl pageerror: ' + e.message));
   await hl.goto(hlHref);
-  await hl.waitForSelector('#iwieac-highlight-panel');
-  const outlined = await hl.locator('.iwieac-hl').count();
+  await hl.waitForSelector('#cokama-ac-highlight-panel');
+  const outlined = await hl.locator('.cokama-ac-hl').count();
   check('highlighter outlines elements', outlined >= 3, 'outlined=' + outlined);
-  await hl.click('#iwieac-highlight-panel button:has-text("Next")');
-  check('highlighter position text', /Element 2 of/.test(await hl.textContent('.iwieac-hl-panel__position')));
+  await hl.click('#cokama-ac-highlight-panel button:has-text("Next")');
+  check('highlighter position text', /Element 2 of/.test(await hl.textContent('.cokama-ac-hl-panel__position')));
   await hl.screenshot({ path: out + '/5-highlighter.png' });
   await hl.close();
 
@@ -96,7 +96,7 @@ function check(name, ok, extra) {
 
   // Report.
   await page.goto(adminPage + '&tab=report');
-  const report = await page.textContent('#iwieac-report-source');
+  const report = await page.textContent('#cokama-ac-report-source');
   check('report has 1.1.1 failing with EN clause', report.includes('| 1.1.1 Non-text Content | A | 9.1.1.1 | Fails |'));
   check('report marks 2.2-only criteria', report.includes('WCAG 2.2 only'));
   check('report has manual checklist + CTA', report.includes('Manual checks to do next') && report.includes('https://www.iworks.ie'));
@@ -108,35 +108,35 @@ function check(name, ok, extra) {
   // Dismissed + restore.
   await page.goto(adminPage + '&tab=dismissed');
   check('dismissed lists item', (await page.locator('table tbody tr').count()) === 1);
-  await Promise.all([page.waitForNavigation(), page.click('[data-iwieac-restore]')]);
+  await Promise.all([page.waitForNavigation(), page.click('[data-cokama-ac-restore]')]);
   check('restore empties list', await page.locator('text=Nothing dismissed').isVisible());
 
   // Row action → single check.
   await page.goto(base + '/wp-admin/edit.php?post_type=page');
-  const rowLink = page.locator('.row-actions .iwieac_check a').first();
+  const rowLink = page.locator('.row-actions .cokama_ac_check a').first();
   check('row action present', (await rowLink.count()) > 0);
   await page.goto(await rowLink.getAttribute('href'));
-  await page.waitForSelector('[data-iwieac-message]:has-text("Finished.")', { timeout: 60000 });
-  check('single check from row action', (await page.locator('[data-iwieac-log] li').count()) === 1);
+  await page.waitForSelector('[data-cokama-ac-message]:has-text("Finished.")', { timeout: 60000 });
+  check('single check from row action', (await page.locator('[data-cokama-ac-log] li').count()) === 1);
 
   // Admin bar link on the front end, and scan mode hides admin bar.
   await page.goto(base + '/good-page/');
-  check('admin bar link on front end', (await page.locator('#wp-admin-bar-iwieac-check a').count()) === 1);
-  await page.goto(base + '/good-page/?iwieac_scan=forged');
+  check('admin bar link on front end', (await page.locator('#wp-admin-bar-cokama-ac-check a').count()) === 1);
+  await page.goto(base + '/good-page/?cokama_ac_scan=forged');
   check('forged scan nonce keeps admin bar', (await page.locator('#wpadminbar').count()) === 1);
 
   // Resume: start a scan, stop it, resume it.
   await page.goto(adminPage + '&tab=scan');
-  await page.click('[data-iwieac-start]');
-  await page.waitForSelector('[data-iwieac-log] li', { timeout: 60000 });
-  await page.click('[data-iwieac-stop]');
-  await page.waitForSelector('[data-iwieac-message]:has-text("Stopped")', { timeout: 60000 });
+  await page.click('[data-cokama-ac-start]');
+  await page.waitForSelector('[data-cokama-ac-log] li', { timeout: 60000 });
+  await page.click('[data-cokama-ac-stop]');
+  await page.waitForSelector('[data-cokama-ac-message]:has-text("Stopped")', { timeout: 60000 });
   await page.reload();
-  const resumeVisible = await page.locator('[data-iwieac-resume]').isVisible();
-  check('resume offered after stop + reload', resumeVisible, await page.locator('[data-iwieac-resume]').textContent());
+  const resumeVisible = await page.locator('[data-cokama-ac-resume]').isVisible();
+  check('resume offered after stop + reload', resumeVisible, await page.locator('[data-cokama-ac-resume]').textContent());
   if (resumeVisible) {
-    await page.click('[data-iwieac-resume]');
-    await page.waitForSelector('[data-iwieac-message]:has-text("Finished")', { timeout: 240000 });
+    await page.click('[data-cokama-ac-resume]');
+    await page.waitForSelector('[data-cokama-ac-message]:has-text("Finished")', { timeout: 240000 });
     check('resume completes', true);
   }
 
@@ -161,7 +161,7 @@ function check(name, ok, extra) {
     });
     check('own admin UI passes axe: ' + tab, v.length === 0, v.join(' | '));
   }
-  const detailHref = base + '/wp-admin/admin.php?page=iworksie-accessibility-checker&tab=pages&view=1';
+  const detailHref = base + '/wp-admin/admin.php?page=cokama-accessibility-checker&tab=pages&view=1';
   await page.goto(detailHref);
   await page.evaluate(() => { document.querySelectorAll('.iwt-result__toggle').forEach((b) => b.click()); document.querySelectorAll('details').forEach((d) => { d.open = true; }); });
   await page.addScriptTag({ content: axeSrc });

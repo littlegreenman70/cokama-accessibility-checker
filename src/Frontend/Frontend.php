@@ -2,18 +2,18 @@
 /**
  * Front-end pieces: scan mode, the "show on page" highlighter, and the admin bar link.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Frontend;
+namespace Cokama\AccessibilityChecker\Frontend;
 
-use IWorksIE\AccessibilityChecker\Admin\Screens;
-use IWorksIE\AccessibilityChecker\Data\Dismissals;
-use IWorksIE\AccessibilityChecker\Data\Store;
-use IWorksIE\AccessibilityChecker\Plugin;
-use IWorksIE\AccessibilityChecker\Support\RuleGuide;
-use IWorksIE\AccessibilityChecker\Support\Url;
-use IWorksIE\AccessibilityChecker\Support\Wcag;
+use Cokama\AccessibilityChecker\Admin\Screens;
+use Cokama\AccessibilityChecker\Data\Dismissals;
+use Cokama\AccessibilityChecker\Data\Store;
+use Cokama\AccessibilityChecker\Plugin;
+use Cokama\AccessibilityChecker\Support\RuleGuide;
+use Cokama\AccessibilityChecker\Support\Url;
+use Cokama\AccessibilityChecker\Support\Wcag;
 
 /**
  * Nothing here runs for visitors: every feature needs a logged-in admin and a nonce.
@@ -49,10 +49,10 @@ final class Frontend {
 		}
 		$this->scan_mode = false;
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the value IS the nonce.
-		if ( isset( $_GET['iwieac_scan'] ) && is_string( $_GET['iwieac_scan'] ) ) {
+		if ( isset( $_GET['cokama_ac_scan'] ) && is_string( $_GET['cokama_ac_scan'] ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$nonce           = sanitize_text_field( wp_unslash( $_GET['iwieac_scan'] ) );
-			$this->scan_mode = (bool) wp_verify_nonce( $nonce, 'iwieac_scan' ) && current_user_can( Plugin::capability() );
+			$nonce           = sanitize_text_field( wp_unslash( $_GET['cokama_ac_scan'] ) );
+			$this->scan_mode = (bool) wp_verify_nonce( $nonce, 'cokama_ac_scan' ) && current_user_can( Plugin::capability() );
 		}
 		return $this->scan_mode;
 	}
@@ -74,14 +74,14 @@ final class Frontend {
 	 */
 	public function maybe_enqueue_highlighter() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- nonce verified below.
-		if ( ! isset( $_GET['iwieac_highlight'], $_GET['_iwieac'] ) || ! is_string( $_GET['_iwieac'] ) ) {
+		if ( ! isset( $_GET['cokama_ac_highlight'], $_GET['_cokama_ac'] ) || ! is_string( $_GET['_cokama_ac'] ) ) {
 			return;
 		}
-		$nonce   = sanitize_text_field( wp_unslash( $_GET['_iwieac'] ) );
-		$page_id = absint( $_GET['iwieac_highlight'] );
-		$rule    = isset( $_GET['iwieac_rule'] ) && is_string( $_GET['iwieac_rule'] ) ? sanitize_key( wp_unslash( $_GET['iwieac_rule'] ) ) : '';
+		$nonce   = sanitize_text_field( wp_unslash( $_GET['_cokama_ac'] ) );
+		$page_id = absint( $_GET['cokama_ac_highlight'] );
+		$rule    = isset( $_GET['cokama_ac_rule'] ) && is_string( $_GET['cokama_ac_rule'] ) ? sanitize_key( wp_unslash( $_GET['cokama_ac_rule'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		if ( ! wp_verify_nonce( $nonce, 'iwieac_highlight' ) || ! current_user_can( Plugin::capability() ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'cokama_ac_highlight' ) || ! current_user_can( Plugin::capability() ) ) {
 			return;
 		}
 		$page = Store::get_page( $page_id );
@@ -114,27 +114,27 @@ final class Frontend {
 			);
 		}
 
-		wp_enqueue_style( 'iwieac-highlight', IWIEAC_URL . 'assets/css/highlight.css', array(), IWIEAC_VERSION );
-		wp_enqueue_script( 'iwieac-highlight', IWIEAC_URL . 'assets/js/highlight.js', array(), IWIEAC_VERSION, true );
+		wp_enqueue_style( 'cokama-ac-highlight', COKAMA_AC_URL . 'assets/css/highlight.css', array(), COKAMA_AC_VERSION );
+		wp_enqueue_script( 'cokama-ac-highlight', COKAMA_AC_URL . 'assets/js/highlight.js', array(), COKAMA_AC_VERSION, true );
 		wp_localize_script(
-			'iwieac-highlight',
-			'iwieacHighlight',
+			'cokama-ac-highlight',
+			'cokama_acHighlight',
 			array(
 				'items'   => $items,
 				'backUrl' => Screens::page_url( $page_id ),
 				'strings' => array(
-					'panelTitle'  => __( 'Accessibility issues on this page', 'iworksie-accessibility-checker' ),
-					'problem'     => __( 'Problem', 'iworksie-accessibility-checker' ),
-					'review'      => __( 'Needs review', 'iworksie-accessibility-checker' ),
-					'prev'        => __( 'Previous', 'iworksie-accessibility-checker' ),
-					'next'        => __( 'Next', 'iworksie-accessibility-checker' ),
-					'close'       => __( 'Hide highlights', 'iworksie-accessibility-checker' ),
-					'back'        => __( 'Back to results', 'iworksie-accessibility-checker' ),
+					'panelTitle'  => __( 'Accessibility issues on this page', 'cokama-accessibility-checker' ),
+					'problem'     => __( 'Problem', 'cokama-accessibility-checker' ),
+					'review'      => __( 'Needs review', 'cokama-accessibility-checker' ),
+					'prev'        => __( 'Previous', 'cokama-accessibility-checker' ),
+					'next'        => __( 'Next', 'cokama-accessibility-checker' ),
+					'close'       => __( 'Hide highlights', 'cokama-accessibility-checker' ),
+					'back'        => __( 'Back to results', 'cokama-accessibility-checker' ),
 					/* translators: 1: current element number, 2: total elements */
-					'position'    => __( 'Element %1$d of %2$d', 'iworksie-accessibility-checker' ),
-					'notFound'    => __( 'This element was not found on the page now. It may have been fixed, or it only appears after an interaction (for example inside a menu or pop-up).', 'iworksie-accessibility-checker' ),
-					'none'        => __( 'No open issues to show on this page.', 'iworksie-accessibility-checker' ),
-					'changedNote' => __( 'Highlights come from the last scan. Rescan after making changes.', 'iworksie-accessibility-checker' ),
+					'position'    => __( 'Element %1$d of %2$d', 'cokama-accessibility-checker' ),
+					'notFound'    => __( 'This element was not found on the page now. It may have been fixed, or it only appears after an interaction (for example inside a menu or pop-up).', 'cokama-accessibility-checker' ),
+					'none'        => __( 'No open issues to show on this page.', 'cokama-accessibility-checker' ),
+					'changedNote' => __( 'Highlights come from the last scan. Rescan after making changes.', 'cokama-accessibility-checker' ),
 				),
 			)
 		);
@@ -152,7 +152,7 @@ final class Frontend {
 		 *
 		 * @param bool $show Default true.
 		 */
-		if ( is_admin() || ! current_user_can( Plugin::capability() ) || ! apply_filters( 'iwieac_show_admin_bar_link', true ) ) {
+		if ( is_admin() || ! current_user_can( Plugin::capability() ) || ! apply_filters( 'cokama_ac_show_admin_bar_link', true ) ) {
 			return;
 		}
 		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
@@ -166,8 +166,8 @@ final class Frontend {
 		}
 		$bar->add_node(
 			array(
-				'id'    => 'iwieac-check',
-				'title' => esc_html__( 'Check accessibility', 'iworksie-accessibility-checker' ),
+				'id'    => 'cokama-ac-check',
+				'title' => esc_html__( 'Check accessibility', 'cokama-accessibility-checker' ),
 				'href'  => Screens::scan_url( $url ),
 			)
 		);

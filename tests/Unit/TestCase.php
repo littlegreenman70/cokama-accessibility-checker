@@ -2,10 +2,10 @@
 /**
  * Base unit test case with Brain Monkey and common WordPress stubs.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;

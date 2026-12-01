@@ -2,15 +2,15 @@
 /**
  * WCAG mapping tests.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
-use IWorksIE\AccessibilityChecker\Support\Wcag;
+use Cokama\AccessibilityChecker\Support\Wcag;
 
 /**
- * @covers \IWorksIE\AccessibilityChecker\Support\Wcag
+ * @covers \Cokama\AccessibilityChecker\Support\Wcag
  */
 final class WcagTest extends TestCase {
 

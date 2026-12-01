@@ -2,14 +2,14 @@
 /**
  * Scan results storage: pages, issues and rule metadata.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Data;
+namespace Cokama\AccessibilityChecker\Data;
 
-use IWorksIE\AccessibilityChecker\Install\Schema;
-use IWorksIE\AccessibilityChecker\Support\Url;
-use IWorksIE\AccessibilityChecker\Support\Wcag;
+use Cokama\AccessibilityChecker\Install\Schema;
+use Cokama\AccessibilityChecker\Support\Url;
+use Cokama\AccessibilityChecker\Support\Wcag;
 
 /**
  * Reads and writes the pages and issues tables.
@@ -19,7 +19,7 @@ final class Store {
 	/**
 	 * Option holding rule metadata (help text, tags, link) keyed by rule id.
 	 */
-	const RULES_OPTION = 'iwieac_rules';
+	const RULES_OPTION = 'cokama_ac_rules';
 
 	/**
 	 * Save a successful scan for one page.

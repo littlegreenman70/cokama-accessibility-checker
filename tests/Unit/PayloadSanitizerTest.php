@@ -2,15 +2,15 @@
 /**
  * Payload sanitiser tests.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Tests\Unit;
+namespace Cokama\AccessibilityChecker\Tests\Unit;
 
-use IWorksIE\AccessibilityChecker\Scan\PayloadSanitizer;
+use Cokama\AccessibilityChecker\Scan\PayloadSanitizer;
 
 /**
- * @covers \IWorksIE\AccessibilityChecker\Scan\PayloadSanitizer
+ * @covers \Cokama\AccessibilityChecker\Scan\PayloadSanitizer
  */
 final class PayloadSanitizerTest extends TestCase {
 

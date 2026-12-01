@@ -2,10 +2,10 @@
 /**
  * Full-site scan queue, stored so an interrupted scan can be resumed.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Scan;
+namespace Cokama\AccessibilityChecker\Scan;
 
 /**
  * Option-backed queue: list of URLs and the position reached.
@@ -15,7 +15,7 @@ final class Queue {
 	/**
 	 * Option name (not autoloaded).
 	 */
-	const OPTION = 'iwieac_queue';
+	const OPTION = 'cokama_ac_queue';
 
 	/**
 	 * Start a new queue.

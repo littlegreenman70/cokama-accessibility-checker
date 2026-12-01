@@ -2,12 +2,12 @@
 /**
  * Dismissed elements ("not a problem") with reason and audit trail.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Data;
+namespace Cokama\AccessibilityChecker\Data;
 
-use IWorksIE\AccessibilityChecker\Install\Schema;
+use Cokama\AccessibilityChecker\Install\Schema;
 
 /**
  * CRUD and matching for dismissals.
@@ -26,10 +26,10 @@ final class Dismissals {
 	 */
 	public static function reasons() {
 		return array(
-			'false_positive' => __( 'False positive: not actually a problem', 'iworksie-accessibility-checker' ),
-			'confirmed'      => __( 'Checked by a person and accessible', 'iworksie-accessibility-checker' ),
-			'third_party'    => __( 'Third-party content we cannot change', 'iworksie-accessibility-checker' ),
-			'not_relevant'   => __( 'Not relevant to this site', 'iworksie-accessibility-checker' ),
+			'false_positive' => __( 'False positive: not actually a problem', 'cokama-accessibility-checker' ),
+			'confirmed'      => __( 'Checked by a person and accessible', 'cokama-accessibility-checker' ),
+			'third_party'    => __( 'Third-party content we cannot change', 'cokama-accessibility-checker' ),
+			'not_relevant'   => __( 'Not relevant to this site', 'cokama-accessibility-checker' ),
 		);
 	}
 

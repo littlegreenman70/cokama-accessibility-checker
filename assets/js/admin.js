@@ -1,5 +1,5 @@
 /**
- * iWorks.ie Accessibility Checker: in-browser scanner and admin interactions.
+ * Cokama Accessibility Checker: in-browser scanner and admin interactions.
  *
  * Each page is loaded in a same-origin iframe, axe-core is injected into it, and a
  * trimmed copy of the results is posted back to WordPress. Nothing leaves the site.
@@ -7,7 +7,7 @@
 (function () {
 	'use strict';
 
-	var cfg = window.iwieacAdmin;
+	var cfg = window.cokama_acAdmin;
 	if (!cfg) {
 		return;
 	}
@@ -26,14 +26,14 @@
 
 	function plural(singular, pluralForm, count) {
 		if (window.wp && wp.i18n && typeof wp.i18n._n === 'function') {
-			return wp.i18n.sprintf(wp.i18n._n(singular, pluralForm, count, 'iworksie-accessibility-checker'), count);
+			return wp.i18n.sprintf(wp.i18n._n(singular, pluralForm, count, 'cokama-accessibility-checker'), count);
 		}
 		return format(count === 1 ? singular : pluralForm, count);
 	}
 
 	function post(action, data) {
 		var body = new FormData();
-		body.append('action', 'iwieac_' + action);
+		body.append('action', 'cokama_ac_' + action);
 		body.append('nonce', cfg.nonce);
 		Object.keys(data || {}).forEach(function (key) {
 			var value = data[key];
@@ -132,7 +132,7 @@
 
 	function scanItem(item, bestPractice) {
 		return new Promise(function (resolve) {
-			var stage = document.querySelector('[data-iwieac-stage]');
+			var stage = document.querySelector('[data-cokama-ac-stage]');
 			var frame = document.createElement('iframe');
 			var finished = false;
 			var started = false;
@@ -160,7 +160,7 @@
 				try {
 					win.axe
 						.run(
-							{ exclude: [['#wpadminbar'], ['#iwieac-highlight-panel']] },
+							{ exclude: [['#wpadminbar'], ['#cokama-ac-highlight-panel']] },
 							{
 								runOnly: { type: 'tag', values: tags },
 								resultTypes: ['violations', 'incomplete'],
@@ -180,7 +180,7 @@
 				return doc;
 			}
 
-			frame.className = 'iwieac-frame';
+			frame.className = 'cokama-ac-frame';
 			frame.setAttribute('title', item.label || item.url);
 			frame.setAttribute('tabindex', '-1');
 			frame.setAttribute('aria-hidden', 'true');
@@ -241,11 +241,11 @@
 				stage.innerHTML = '';
 				stage.appendChild(frame);
 			} else {
-				frame.className += ' iwieac-frame--offscreen';
+				frame.className += ' cokama-ac-frame--offscreen';
 				document.body.appendChild(frame);
 			}
 			started = true;
-			frame.src = addArg(item.url, 'iwieac_scan', cfg.scanNonce);
+			frame.src = addArg(item.url, 'cokama_ac_scan', cfg.scanNonce);
 		});
 	}
 
@@ -270,7 +270,7 @@
 	 * ------------------------------------------------------------------- */
 
 	function runEl() {
-		return document.querySelector('[data-iwieac-run]');
+		return document.querySelector('[data-cokama-ac-run]');
 	}
 
 	function setProgress(done, total, message) {
@@ -282,7 +282,7 @@
 		var track = run.querySelector('[role="progressbar"]');
 		var bar = run.querySelector('.iwt-progress__bar');
 		var pctEl = run.querySelector('.iwt-progress__pct');
-		var msg = run.querySelector('[data-iwieac-message]');
+		var msg = run.querySelector('[data-cokama-ac-message]');
 		if (track) {
 			track.setAttribute('aria-valuenow', String(pct));
 		}
@@ -298,7 +298,7 @@
 	}
 
 	function announce(text) {
-		var el = document.querySelector('[data-iwieac-announce]');
+		var el = document.querySelector('[data-cokama-ac-announce]');
 		if (el) {
 			el.textContent = '';
 			window.setTimeout(function () {
@@ -308,7 +308,7 @@
 	}
 
 	function logResult(item, json) {
-		var log = document.querySelector('[data-iwieac-log]');
+		var log = document.querySelector('[data-cokama-ac-log]');
 		if (!log) {
 			return;
 		}
@@ -320,7 +320,7 @@
 		}
 		li.appendChild(title);
 		var meta = document.createElement('span');
-		meta.className = 'iwieac-log__meta';
+		meta.className = 'cokama-ac-log__meta';
 		if (json && json.success && json.data.status === 'ok') {
 			meta.textContent = ' ' + format(S.resultLine, json.data.problems, json.data.review);
 			li.className = json.data.problems > 0 ? 'has-problems' : 'is-clean';
@@ -337,10 +337,10 @@
 
 	function setRunning(state) {
 		running = state;
-		document.querySelectorAll('[data-iwieac-start],[data-iwieac-one],[data-iwieac-resume],[data-iwieac-rescan]').forEach(function (btn) {
+		document.querySelectorAll('[data-cokama-ac-start],[data-cokama-ac-one],[data-cokama-ac-resume],[data-cokama-ac-rescan]').forEach(function (btn) {
 			btn.disabled = state;
 		});
-		var stop = document.querySelector('[data-iwieac-stop]');
+		var stop = document.querySelector('[data-cokama-ac-stop]');
 		if (stop) {
 			stop.hidden = !state;
 			stop.disabled = false;
@@ -349,7 +349,7 @@
 		if (run && state) {
 			run.hidden = false;
 		}
-		var stage = document.querySelector('[data-iwieac-stage]');
+		var stage = document.querySelector('[data-cokama-ac-stage]');
 		if (stage) {
 			stage.hidden = !state;
 		}
@@ -385,7 +385,7 @@
 				var doneMsg = plural(S.doneSingular || 'Finished. %d page checked.', S.donePlural || 'Finished. %d pages checked.', total);
 				setProgress(total, total, doneMsg);
 				announce(doneMsg);
-				var resume = document.querySelector('[data-iwieac-resume]');
+				var resume = document.querySelector('[data-cokama-ac-resume]');
 				if (resume) {
 					resume.hidden = true;
 				}
@@ -415,7 +415,7 @@
 	}
 
 	function showResume(done, total) {
-		var resume = document.querySelector('[data-iwieac-resume]');
+		var resume = document.querySelector('[data-cokama-ac-resume]');
 		if (resume && done < total) {
 			resume.hidden = false;
 		}
@@ -427,8 +427,8 @@
 	 * @param {string} message Error text.
 	 */
 	function showUrlFieldError(message) {
-		var input = document.getElementById('iwieac-one-url');
-		var err = document.getElementById('iwieac-one-url-error');
+		var input = document.getElementById('cokama-ac-one-url');
+		var err = document.getElementById('cokama-ac-one-url-error');
 		if (!input || !err) {
 			return;
 		}
@@ -436,7 +436,7 @@
 		err.hidden = !message;
 		if (message) {
 			input.setAttribute('aria-invalid', 'true');
-			input.setAttribute('aria-describedby', 'iwieac-one-url-error');
+			input.setAttribute('aria-describedby', 'cokama-ac-one-url-error');
 			input.focus();
 		} else {
 			input.removeAttribute('aria-invalid');
@@ -466,7 +466,7 @@
 			var item = json.data;
 			setProgress(0, 1, format(S.scanningOne, item.label || item.url));
 			var bestPractice = !!cfg.bestPractice;
-			var box = document.querySelector('[data-iwieac-full-form] input[name="best_practice"]');
+			var box = document.querySelector('[data-cokama-ac-full-form] input[name="best_practice"]');
 			if (box) {
 				bestPractice = box.checked;
 			}
@@ -495,7 +495,7 @@
 	 * ------------------------------------------------------------------- */
 
 	function bindScan() {
-		var full = document.querySelector('[data-iwieac-full-form]');
+		var full = document.querySelector('[data-cokama-ac-full-form]');
 		if (full) {
 			full.addEventListener('submit', function (event) {
 				event.preventDefault();
@@ -520,7 +520,7 @@
 						announce((json && json.data && json.data.message) || S.failed);
 						return;
 					}
-					var log = document.querySelector('[data-iwieac-log]');
+					var log = document.querySelector('[data-cokama-ac-log]');
 					if (log) {
 						log.innerHTML = '';
 					}
@@ -529,7 +529,7 @@
 			});
 		}
 
-		var resume = document.querySelector('[data-iwieac-resume]');
+		var resume = document.querySelector('[data-cokama-ac-resume]');
 		if (resume) {
 			resume.addEventListener('click', function () {
 				if (running) {
@@ -545,7 +545,7 @@
 			});
 		}
 
-		var stop = document.querySelector('[data-iwieac-stop]');
+		var stop = document.querySelector('[data-cokama-ac-stop]');
 		if (stop) {
 			stop.addEventListener('click', function () {
 				stopRequested = true;
@@ -553,7 +553,7 @@
 			});
 		}
 
-		var one = document.querySelector('[data-iwieac-one-form]');
+		var one = document.querySelector('[data-cokama-ac-one-form]');
 		if (one) {
 			var oneInput = one.querySelector('input[name="url"]');
 			if (oneInput) {
@@ -572,12 +572,12 @@
 			});
 		}
 
-		document.querySelectorAll('[data-iwieac-rescan]').forEach(function (btn) {
+		document.querySelectorAll('[data-cokama-ac-rescan]').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				if (running) {
 					return;
 				}
-				scanSingle(btn.getAttribute('data-iwieac-rescan'), function (saved) {
+				scanSingle(btn.getAttribute('data-cokama-ac-rescan'), function (saved) {
 					if (saved && saved.success) {
 						window.location.reload();
 					}
@@ -589,7 +589,7 @@
 			scanSingle(cfg.autoScan.url);
 		}
 
-		var clear = document.querySelector('[data-iwieac-clear]');
+		var clear = document.querySelector('[data-cokama-ac-clear]');
 		if (clear) {
 			clear.addEventListener('submit', function (event) {
 				// eslint-disable-next-line no-alert
@@ -601,10 +601,10 @@
 	}
 
 	function bindDismiss() {
-		document.querySelectorAll('[data-iwieac-dismiss]').forEach(function (form) {
+		document.querySelectorAll('[data-cokama-ac-dismiss]').forEach(function (form) {
 			form.addEventListener('submit', function (event) {
 				event.preventDefault();
-				var status = form.querySelector('.iwieac-dismiss__status');
+				var status = form.querySelector('.cokama-ac-dismiss__status');
 				var data = {};
 				new FormData(form).forEach(function (value, key) {
 					data[key] = value;
@@ -637,10 +637,10 @@
 			});
 		});
 
-		document.querySelectorAll('[data-iwieac-restore]').forEach(function (btn) {
+		document.querySelectorAll('[data-cokama-ac-restore]').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				btn.disabled = true;
-				post('restore', { id: btn.getAttribute('data-iwieac-restore') }).then(function () {
+				post('restore', { id: btn.getAttribute('data-cokama-ac-restore') }).then(function () {
 					window.location.reload();
 				});
 			});

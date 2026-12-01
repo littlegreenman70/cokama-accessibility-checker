@@ -2,12 +2,12 @@
 /**
  * Builds the list of URLs for a full-site scan from WordPress itself.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Scan;
+namespace Cokama\AccessibilityChecker\Scan;
 
-use IWorksIE\AccessibilityChecker\Support\Url;
+use Cokama\AccessibilityChecker\Support\Url;
 
 /**
  * Collects home, template samples and published content of the chosen post types.
@@ -84,7 +84,7 @@ final class UrlCollector {
 		};
 
 		if ( in_array( 'home', $sources, true ) ) {
-			$add( home_url( '/' ), __( 'Home page', 'iworksie-accessibility-checker' ), 'home', 0 );
+			$add( home_url( '/' ), __( 'Home page', 'cokama-accessibility-checker' ), 'home', 0 );
 			$posts_page = (int) get_option( 'page_for_posts' );
 			if ( 'page' === get_option( 'show_on_front' ) && $posts_page > 0 ) {
 				$add( get_permalink( $posts_page ), get_the_title( $posts_page ), 'page', $posts_page );
@@ -148,7 +148,7 @@ final class UrlCollector {
 			if ( $link ) {
 				$out[] = array(
 					/* translators: %s: post type name, e.g. Products */
-					'label' => sprintf( __( 'Archive: %s', 'iworksie-accessibility-checker' ), $type->labels->name ),
+					'label' => sprintf( __( 'Archive: %s', 'cokama-accessibility-checker' ), $type->labels->name ),
 					'url'   => $link,
 					'type'  => 'archive',
 					'id'    => 0,
@@ -176,7 +176,7 @@ final class UrlCollector {
 			if ( is_string( $link ) ) {
 				$out[] = array(
 					/* translators: 1: taxonomy name, e.g. Categories, 2: term name */
-					'label' => sprintf( __( '%1$s: %2$s', 'iworksie-accessibility-checker' ), $tax->labels->singular_name, $terms[0]->name ),
+					'label' => sprintf( __( '%1$s: %2$s', 'cokama-accessibility-checker' ), $tax->labels->singular_name, $terms[0]->name ),
 					'url'   => $link,
 					'type'  => 'term',
 					'id'    => (int) $terms[0]->term_id,
@@ -195,7 +195,7 @@ final class UrlCollector {
 		if ( ! empty( $latest ) ) {
 			$author = (int) $latest[0]->post_author;
 			$out[]  = array(
-				'label' => __( 'Author archive', 'iworksie-accessibility-checker' ),
+				'label' => __( 'Author archive', 'cokama-accessibility-checker' ),
 				'url'   => get_author_posts_url( $author ),
 				'type'  => 'author',
 				'id'    => $author,
@@ -203,14 +203,14 @@ final class UrlCollector {
 		}
 
 		$out[] = array(
-			'label' => __( 'Search results', 'iworksie-accessibility-checker' ),
+			'label' => __( 'Search results', 'cokama-accessibility-checker' ),
 			'url'   => add_query_arg( 's', 'a', home_url( '/' ) ),
 			'type'  => 'search',
 			'id'    => 0,
 		);
 		$out[] = array(
-			'label' => __( 'Page not found (404)', 'iworksie-accessibility-checker' ),
-			'url'   => home_url( '/iwieac-page-not-found-check/' ),
+			'label' => __( 'Page not found (404)', 'cokama-accessibility-checker' ),
+			'url'   => home_url( '/cokama-ac-page-not-found-check/' ),
 			'type'  => '404',
 			'id'    => 0,
 		);
@@ -239,7 +239,7 @@ final class UrlCollector {
 		if ( untrailingslashit( $url ) === untrailingslashit( home_url( '/' ) ) ) {
 			return array(
 				'url'   => $url,
-				'label' => __( 'Home page', 'iworksie-accessibility-checker' ),
+				'label' => __( 'Home page', 'cokama-accessibility-checker' ),
 				'type'  => 'home',
 				'id'    => 0,
 			);

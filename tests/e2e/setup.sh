@@ -2,7 +2,7 @@
 # Prepare a throwaway WordPress site with broken and clean test pages for tests/e2e/run.js.
 # usage: setup.sh <wpdir-name> <port> <dbname>
 # Env: WP (wp-cli binary), WP_CORE_DIR (dir holding clean WordPress copies), SITES_DIR, DB_CONTAINER.
-# Run `composer build` first so build/iworksie-accessibility-checker.zip exists.
+# Run `composer build` first so build/cokama-accessibility-checker.zip exists.
 set -e
 PLUGIN_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 WP=${WP:-wp}
@@ -19,8 +19,8 @@ define( 'WP_DEBUG_DISPLAY', false );
 PHP
 $WP --allow-root core install --url=http://localhost:$PORT --title="A11y Test Site" --admin_user=admin --admin_password=admin --admin_email=admin@example.org --skip-email --quiet
 $WP --allow-root rewrite structure '/%postname%/' --quiet
-rm -rf wp-content/plugins/iworksie-accessibility-checker
-unzip -q $PLUGIN_DIR/build/iworksie-accessibility-checker.zip -d wp-content/plugins/
+rm -rf wp-content/plugins/cokama-accessibility-checker
+unzip -q $PLUGIN_DIR/build/cokama-accessibility-checker.zip -d wp-content/plugins/
 cat > $SITES/bad.html <<'HTML'
 <!-- wp:heading {"level":4} --><h4>Skipped heading level</h4><!-- /wp:heading -->
 <!-- wp:html -->
@@ -34,6 +34,6 @@ HTML
 $WP --allow-root post create $SITES/bad.html --post_type=page --post_status=publish --post_title="Broken Page" --quiet
 $WP --allow-root post create --post_type=page --post_status=publish --post_title="Good Page" --post_content='<!-- wp:paragraph --><p>This page is fine. It has <a href="/">a clear link</a>.</p><!-- /wp:paragraph -->' --quiet
 for i in 1 2 3; do $WP --allow-root post create --post_status=publish --post_title="News item $i" --post_content="<!-- wp:paragraph --><p>Story $i.</p><!-- /wp:paragraph -->" --quiet; done
-$WP --allow-root plugin activate iworksie-accessibility-checker
+$WP --allow-root plugin activate cokama-accessibility-checker
 rm -f $SITES/$1-debug.log
 echo "site $1 ready on $PORT"

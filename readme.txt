@@ -1,10 +1,10 @@
-=== iWorks.ie Accessibility Checker ===
+=== Cokama Accessibility Checker ===
 Contributors: littlegreenman
 Tags: accessibility, wcag, a11y, ada, european accessibility act
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Free full-site accessibility checker built on axe-core. Plain-English fixes and 
 
 == Description ==
 
-iWorks.ie Accessibility Checker scans your whole site for accessibility problems, explains each one in plain English, and gives you a report mapped to WCAG 2.2 Level AA and EN 301 549, the European standard behind the European Accessibility Act (EAA) and the Web Accessibility Directive.
+Cokama Accessibility Checker scans your whole site for accessibility problems, explains each one in plain English, and gives you a report mapped to WCAG 2.2 Level AA and EN 301 549, the European standard behind the European Accessibility Act (EAA) and the Web Accessibility Directive.
 
 **Everything is free.** Full-site scans, every post type (pages, posts, WooCommerce products, custom post types), archives and templates. Nothing is locked behind a Pro version, because there is no Pro version.
 
@@ -41,13 +41,13 @@ The scan runs in your own browser. Each page is opened out of sight in the admin
 
 No data leaves your site. The scan runs in your browser against your own pages, axe-core is bundled with the plugin (no CDN), there is no tracking, no account and no external API.
 
-Need a full manual audit, fixes or an accessibility statement? iWorks can help: https://www.iworks.ie
+Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://www.iworks.ie
 
 == Installation ==
 
-1. Upload the `iworksie-accessibility-checker` folder to `/wp-content/plugins/`, or install it from Plugins → Add New.
+1. Upload the `cokama-accessibility-checker` folder to `/wp-content/plugins/`, or install it from Plugins → Add New.
 2. Activate the plugin.
-3. Open **iWorks Tools → Accessibility** and start a scan.
+3. Open **Cokama Tools → Accessibility** and start a scan.
 
 Keep the tab open while a full scan runs. Each page takes a few seconds. If you close it, use Resume to carry on where it stopped.
 
@@ -99,6 +99,9 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama Accessibility Checker. Improved file path handling and output escaping.
+
 = 1.2.19 =
 * Footer links to the free plugin pages on iworks.ie.
 
@@ -109,4 +112,4 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 * Fix count-aware plural strings in the report, issues list and scan-finished message.
 * First release.
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/

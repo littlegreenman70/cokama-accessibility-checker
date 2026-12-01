@@ -2,12 +2,12 @@
 /**
  * Remembered scan settings.
  *
- * @package IWorksIE\AccessibilityChecker
+ * @package Cokama\AccessibilityChecker
  */
 
-namespace IWorksIE\AccessibilityChecker\Support;
+namespace Cokama\AccessibilityChecker\Support;
 
-use IWorksIE\AccessibilityChecker\Scan\UrlCollector;
+use Cokama\AccessibilityChecker\Scan\UrlCollector;
 
 /**
  * Small option wrapper.
@@ -17,7 +17,7 @@ final class Settings {
 	/**
 	 * Option name.
 	 */
-	const OPTION = 'iwieac_settings';
+	const OPTION = 'cokama_ac_settings';
 
 	/**
 	 * Current settings merged with defaults.

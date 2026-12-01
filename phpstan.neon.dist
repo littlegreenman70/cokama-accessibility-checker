@@ -5,7 +5,7 @@ parameters:
 	level: 6
 	treatPhpDocTypesAsCertain: false
 	paths:
-		- iworksie-accessibility-checker.php
+		- cokama-accessibility-checker.php
 		- uninstall.php
 		- src
 	bootstrapFiles:
