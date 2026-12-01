@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T10:09:18+00:00\n"
+"POT-Creation-Date: 2026-12-01T10:33:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-accessibility-checker\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: cokama-accessibility-checker.php
-msgid "https://iworks.ie/wp-tools/accessibility-checker/"
+msgid "https://cokama.com/tools/accessibility-checker/"
 msgstr ""
 
 #. Description of the plugin
@@ -36,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: cokama-accessibility-checker.php
-msgid "https://iworks.ie/"
+msgid "https://cokama.com/"
 msgstr ""
 
 #. translators: 1: required PHP version, 2: current PHP version
@@ -1050,7 +1050,7 @@ msgid "Publish an accessibility statement with a way for visitors to report prob
 msgstr ""
 
 #: src/Support/ReportBuilder.php:267
-msgid "Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://www.iworks.ie"
+msgid "Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://cokama.com/contact-us"
 msgstr ""
 
 #: src/Support/RuleGuide.php:37

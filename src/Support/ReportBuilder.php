@@ -264,7 +264,7 @@ final class ReportBuilder {
 		$lines[] = '- ' . __( 'Check that alt text is meaningful, videos have accurate captions, and form errors are explained in text.', 'cokama-accessibility-checker' );
 		$lines[] = '- ' . __( 'Publish an accessibility statement with a way for visitors to report problems (required for public sector sites and expected under the European Accessibility Act).', 'cokama-accessibility-checker' );
 		$lines[] = '';
-		$lines[] = __( 'Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://www.iworks.ie', 'cokama-accessibility-checker' );
+		$lines[] = __( 'Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://cokama.com/contact-us', 'cokama-accessibility-checker' );
 		$lines[] = '';
 
 		return implode( "\n", $lines );

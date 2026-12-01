@@ -107,7 +107,7 @@ final class PluginTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( '| 2.4.4 Link Purpose (In Context) | A | 9.2.4.4 | Fails | 1 |', $md );
 		$this->assertStringContainsString( '| 2.5.8 Target Size (Minimum) | AA | WCAG 2.2 only | No automated failures |', $md );
 		$this->assertStringContainsString( 'Links have no text', $md );
-		$this->assertStringContainsString( 'https://www.iworks.ie', $md );
+		$this->assertStringContainsString( 'https://cokama.com/contact-us', $md );
 	}
 
 	public function test_uninstall_removes_tables_and_options() {

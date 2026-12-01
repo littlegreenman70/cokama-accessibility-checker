@@ -99,7 +99,7 @@ function check(name, ok, extra) {
   const report = await page.textContent('#cokama-ac-report-source');
   check('report has 1.1.1 failing with EN clause', report.includes('| 1.1.1 Non-text Content | A | 9.1.1.1 | Fails |'));
   check('report marks 2.2-only criteria', report.includes('WCAG 2.2 only'));
-  check('report has manual checklist + CTA', report.includes('Manual checks to do next') && report.includes('https://www.iworks.ie'));
+  check('report has manual checklist + CTA', report.includes('Manual checks to do next') && report.includes('https://cokama.com/contact-us'));
   const dl = await page.locator('[data-iwt-download-report]').getAttribute('href');
   const resp = await page.request.get(dl);
   check('report download works', resp.ok() && (await resp.text()).startsWith('# Accessibility report'), String(resp.status()));

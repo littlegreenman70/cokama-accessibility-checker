@@ -100,7 +100,7 @@ final class Plugin {
 				'description'   => __( 'Full-site accessibility scan with axe-core, plain-English fixes and a WCAG 2.2 AA / EN 301 549 report.', 'cokama-accessibility-checker' ),
 				'icon'          => 'dashicons-universal-access-alt',
 				'tagline'       => __( 'Checks the real pages your visitors see. No overlay, nothing sent to third parties.', 'cokama-accessibility-checker' ),
-				'site_page_url' => 'https://iworks.ie/wp-tools/accessibility-checker/',
+				'site_page_url' => 'https://cokama.com/tools/accessibility-checker/',
 				'service_line'  => __( 'Want these issues fixed for you? iWorks Ireland can look after it on a yearly plan →', 'cokama-accessibility-checker' ),
 			)
 		);

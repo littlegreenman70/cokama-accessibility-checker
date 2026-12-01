@@ -41,7 +41,7 @@ The scan runs in your own browser. Each page is opened out of sight in the admin
 
 No data leaves your site. The scan runs in your browser against your own pages, axe-core is bundled with the plugin (no CDN), there is no tracking, no account and no external API.
 
-Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://www.iworks.ie
+Need a full manual audit, fixes or an accessibility statement? iWorks Ireland can help: https://cokama.com/contact-us
 
 == Installation ==
 
@@ -101,9 +101,10 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 
 = 1.2.20 =
 * Renamed to Cokama Accessibility Checker. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
-* Footer links to the free plugin pages on iworks.ie.
+* Footer links to the free plugin pages on cokama.com.
 
 * "Check one page" now starts filled with this site's home address, so the first scan needs one click instead of a blank field.
 * Check one page accepts the www / non-www twin of the site address, bare paths, and addresses without a scheme.
@@ -112,4 +113,4 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 * Fix count-aware plural strings in the report, issues list and scan-finished message.
 * First release.
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/

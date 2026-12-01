@@ -48,7 +48,7 @@ final class Url {
 	 * Turn user or link input into a same-origin scan URL on the home host.
 	 *
 	 * Accepts a full URL, a path such as `/contact/`, a host without a scheme such as
-	 * `iworks.ie/contact/`, and the www / non-www twin of the home host. Anything else
+	 * `cokama.com/contact/`, and the www / non-www twin of the home host. Anything else
 	 * (other hosts, other ports, credentials, non-http schemes) returns an empty string.
 	 * The scan iframe is same-origin, so the returned URL always uses the home host.
 	 *
@@ -70,7 +70,7 @@ final class Url {
 		if ( 0 === strpos( $raw, '/' ) && 0 !== strpos( $raw, '//' ) ) {
 			$raw = untrailingslashit( $home_url ) . $raw;
 		} elseif ( ! preg_match( '#^[a-z][a-z0-9+.-]*:#i', $raw ) ) {
-			// No scheme: "iworks.ie/contact/" or "www.iworks.ie". Prefer the home scheme.
+			// No scheme: "cokama.com/contact/" or "www.cokama.com". Prefer the home scheme.
 			$home_scheme = wp_parse_url( $home_url, PHP_URL_SCHEME );
 			$scheme      = is_string( $home_scheme ) && '' !== $home_scheme ? $home_scheme : 'https';
 			$raw         = $scheme . '://' . ltrim( $raw, '/' );

@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama Accessibility Checker
- * Plugin URI:        https://iworks.ie/wp-tools/accessibility-checker/
+ * Plugin URI:        https://cokama.com/tools/accessibility-checker/
  * Description:       Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, nothing locked, nothing sent to third parties.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-accessibility-checker
