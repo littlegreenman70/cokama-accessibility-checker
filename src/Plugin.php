@@ -150,8 +150,8 @@ final class Plugin {
 		$settings = Settings::get();
 		$queue    = Queue::get();
 
-		wp_enqueue_style( 'cokama-ac-admin', COKAMA_AC_URL . 'assets/css/admin.css', array( 'cokama-ac-iwt-core' ), COKAMA_AC_VERSION );
-		wp_enqueue_script( 'cokama-ac-admin', COKAMA_AC_URL . 'assets/js/admin.js', array( 'cokama-ac-iwt-core', 'wp-i18n' ), COKAMA_AC_VERSION, true );
+		wp_enqueue_style( 'cokama-ac-admin', COKAMA_AC_URL . 'assets/css/admin.css', array( 'cokama_ac-iwt-core' ), COKAMA_AC_VERSION );
+		wp_enqueue_script( 'cokama-ac-admin', COKAMA_AC_URL . 'assets/js/admin.js', array( 'cokama_ac-iwt-core', 'wp-i18n' ), COKAMA_AC_VERSION, true );
 		wp_set_script_translations( 'cokama-ac-admin', 'cokama-accessibility-checker' );
 		wp_localize_script(
 			'cokama-ac-admin',
