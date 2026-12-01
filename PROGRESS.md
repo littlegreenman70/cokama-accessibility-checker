@@ -44,3 +44,7 @@
 - Renamed to Cokama Accessibility Checker (`cokama-accessibility-checker`, `COKAMA_AC_`, `cokama_ac_`).
 - Shared core 1.3.0 (`cokama/tools-core`).
 - Path helpers use WordPress directory APIs. Output escaped late.
+
+## 2026-12-01 (Prompt 15 follow-up)
+
+- Require tagged `cokama/tools-core` ^1.3 so CI can resolve the renamed core on GitHub main.
