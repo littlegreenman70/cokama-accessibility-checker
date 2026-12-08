@@ -48,9 +48,8 @@ final class Frontend {
 			return $this->scan_mode;
 		}
 		$this->scan_mode = false;
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- the value IS the nonce.
 		if ( isset( $_GET['cokama_ac_scan'] ) && is_string( $_GET['cokama_ac_scan'] ) ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
 			$nonce           = sanitize_text_field( wp_unslash( $_GET['cokama_ac_scan'] ) );
 			$this->scan_mode = (bool) wp_verify_nonce( $nonce, 'cokama_ac_scan' ) && current_user_can( Plugin::capability() );
 		}
@@ -73,14 +72,12 @@ final class Frontend {
 	 * @return void
 	 */
 	public function maybe_enqueue_highlighter() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- nonce verified below.
 		if ( ! isset( $_GET['cokama_ac_highlight'], $_GET['_cokama_ac'] ) || ! is_string( $_GET['_cokama_ac'] ) ) {
 			return;
 		}
 		$nonce   = sanitize_text_field( wp_unslash( $_GET['_cokama_ac'] ) );
 		$page_id = absint( $_GET['cokama_ac_highlight'] );
 		$rule    = isset( $_GET['cokama_ac_rule'] ) && is_string( $_GET['cokama_ac_rule'] ) ? sanitize_key( wp_unslash( $_GET['cokama_ac_rule'] ) ) : '';
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ( ! wp_verify_nonce( $nonce, 'cokama_ac_highlight' ) || ! current_user_can( Plugin::capability() ) ) {
 			return;
 		}
@@ -156,9 +153,8 @@ final class Frontend {
 			return;
 		}
 		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Url::for_scan() validates host/path and rewrites onto home_url().
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
-		$uri = is_string( $uri ) ? $uri : '/';
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+		$uri  = is_string( $uri ) ? $uri : '/';
 		// Rewrite www twin (and strip plugin args) onto the home host so the scan iframe is same-origin.
 		$url = Url::for_scan( set_url_scheme( 'http://' . $host . $uri ) );
 		if ( '' === $url ) {

@@ -141,8 +141,11 @@ final class Screens {
 						$this->render_scan();
 						break;
 					case 'pages':
-						// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter.
-						$view = isset( $_GET['view'] ) ? absint( $_GET['view'] ) : 0;
+						$view = 0;
+						if ( isset( $_GET['view'], $_GET['_wpnonce'] )
+							&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_ac_view' ) ) {
+							$view = absint( $_GET['view'] );
+						}
 						if ( $view > 0 ) {
 							$this->render_page_detail( $view );
 						} else {
@@ -287,9 +290,9 @@ final class Screens {
 		$selected = null === $settings['sources'] ? array_merge( array( 'home', 'templates' ), array_keys( $types ) ) : $settings['sources'];
 		$queue    = Queue::get();
 		$resume   = null !== $queue && (int) $queue['position'] < count( $queue['items'] );
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag after redirect.
-		if ( isset( $_GET['cokama_ac_cleared'] ) ) {
+		if ( isset( $_GET['cokama_ac_cleared'], $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_ac_cleared' )
+			&& '1' === sanitize_text_field( wp_unslash( (string) $_GET['cokama_ac_cleared'] ) ) ) {
 			echo wp_kses( UI::notice( 'success', __( 'All scan results were deleted.', 'cokama-accessibility-checker' ) ), UI::allowed_html() );
 		}
 
@@ -380,12 +383,17 @@ final class Screens {
 	 * @return void
 	 */
 	private function render_pages() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only list filters.
-		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'problems';
-		$order   = isset( $_GET['order'] ) && 'asc' === $_GET['order'] ? 'asc' : 'desc';
-		$status  = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
-		$paged   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		$orderby = 'problems';
+		$order   = 'desc';
+		$status  = '';
+		$paged   = 1;
+		if ( isset( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_ac_pages' ) ) {
+			$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'problems';
+			$order   = isset( $_GET['order'] ) && 'asc' === sanitize_key( wp_unslash( (string) $_GET['order'] ) ) ? 'asc' : 'desc';
+			$status  = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
+			$paged   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		}
 
 		$result = Store::list_pages(
 			array(

@@ -4,7 +4,7 @@ Tags: accessibility, wcag, a11y, ada, european accessibility act
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Cokama Accessibility Checker scans your whole site for accessibility problems, e
 
 = How it works =
 
-The scan runs in your own browser. Each page is opened out of sight in the admin and tested with [axe-core](https://github.com/dequelabs/axe-core), the open-source engine from Deque that accessibility professionals use. Because it tests the real rendered page, it sees your theme, page builder, plugins and JavaScript exactly as visitors do, which a server-side scan can miss.
+The scan runs in your own browser. Each page is opened out of sight in the admin and tested with [axe-core](https://github.com/dequelabs/axe-core), the open-source engine from Deque that accessibility professionals use. Because it tests the real rendered page, it sees your theme, page builder, plugins and JavaScript exactly as visitors do.
 
 = What you get =
 
@@ -99,7 +99,8 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Accessibility Checker. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 

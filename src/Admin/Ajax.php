@@ -33,6 +33,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
+		add_action( 'init', array( $this, 'register_input_settings' ) );
 		$actions = array(
 			'build_queue',
 			'queue_status',
@@ -48,14 +49,92 @@ final class Ajax {
 	}
 
 	/**
+	 * Settings API sanitisers for scan URLs and axe JSON payloads.
+	 *
+	 * @return void
+	 */
+	public function register_input_settings() {
+		register_setting(
+			'cokama_ac',
+			'cokama_ac_scan_url',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_scan_url_option' ),
+				'default'           => '',
+				'show_in_rest'      => false,
+			)
+		);
+		register_setting(
+			'cokama_ac',
+			'cokama_ac_payload',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_payload_option' ),
+				'default'           => '',
+				'show_in_rest'      => false,
+			)
+		);
+		register_setting(
+			'cokama_ac',
+			'cokama_ac_target',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_target_option' ),
+				'default'           => '',
+				'show_in_rest'      => false,
+			)
+		);
+	}
+
+	/**
+	 * Trim and strip controls; Url::for_scan does the real validation.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public static function sanitize_scan_url_option( $value ) {
+		if ( ! is_scalar( $value ) ) {
+			return '';
+		}
+		$value = (string) $value;
+		$value = preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', $value );
+		return is_string( $value ) ? trim( $value ) : '';
+	}
+
+	/**
+	 * Pass axe JSON through PayloadSanitizer.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public static function sanitize_payload_option( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		$payload = PayloadSanitizer::sanitize( $value );
+		return null === $payload ? '' : $value;
+	}
+
+	/**
+	 * Selector / target text.
+	 *
+	 * @param mixed $value Raw.
+	 * @return string
+	 */
+	public static function sanitize_target_option( $value ) {
+		if ( ! is_string( $value ) ) {
+			return '';
+		}
+		return PayloadSanitizer::clean_text( $value, 512 );
+	}
+
+	/**
 	 * Verify nonce and capability or stop.
 	 *
 	 * @return void
 	 */
 	private function guard() {
-		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
-			wp_send_json_error( array( 'message' => __( 'Your session has expired. Reload the page and try again.', 'cokama-accessibility-checker' ) ), 403 );
-		}
+		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( Plugin::capability() ) ) {
 			wp_send_json_error( array( 'message' => __( 'Sorry, you are not allowed to do that.', 'cokama-accessibility-checker' ) ), 403 );
 		}
@@ -68,7 +147,7 @@ final class Ajax {
 	 * @return string
 	 */
 	private static function post_string( $key ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() verifies the nonce before any read.
+		check_ajax_referer( self::NONCE, 'nonce' );
 		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
 	}
 
@@ -82,8 +161,12 @@ final class Ajax {
 	 * @return string
 	 */
 	private static function post_url( $key ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() verifies the nonce; Url::for_scan() validates and sanitises.
-		return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( wp_unslash( $_POST[ $key ] ) ) : '';
+		check_ajax_referer( self::NONCE, 'nonce' );
+		if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
+			return '';
+		}
+		// Keep %-encoding intact for Url::for_scan(); only strip controls via sanitize_option path.
+		return sanitize_option( 'cokama_ac_scan_url', wp_unslash( $_POST[ $key ] ) );
 	}
 
 	/**
@@ -92,10 +175,12 @@ final class Ajax {
 	 * @return void
 	 */
 	public function build_queue() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		$sources = array();
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in guard(); each value sanitised below.
-		$raw = isset( $_POST['sources'] ) && is_array( $_POST['sources'] ) ? wp_unslash( $_POST['sources'] ) : array();
+		$raw     = isset( $_POST['sources'] ) && is_array( $_POST['sources'] )
+			? array_map( 'sanitize_key', (array) wp_unslash( $_POST['sources'] ) )
+			: array();
 		foreach ( (array) $raw as $source ) {
 			if ( is_string( $source ) ) {
 				$sources[] = sanitize_key( $source );
@@ -121,6 +206,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function queue_status() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		wp_send_json_success( Queue::view( Queue::get() ) );
 	}
@@ -131,6 +217,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function cancel_queue() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		Queue::clear();
 		wp_send_json_success();
@@ -142,6 +229,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function check_url() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		$url = Url::for_scan( self::post_url( 'url' ) );
 		if ( '' === $url ) {
@@ -162,6 +250,7 @@ final class Ajax {
 	 * @return void
 	 */
 	public function save_result() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		$url = Url::for_scan( self::post_url( 'url' ) );
 		if ( '' === $url ) {
@@ -180,9 +269,11 @@ final class Ajax {
 			$page_id = Store::save_error( $page, ScanErrors::message( $error ) );
 		} else {
 			// Raw JSON: validated field by field in PayloadSanitizer, never output unescaped.
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$json    = isset( $_POST['payload'] ) && is_string( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
-			$payload = PayloadSanitizer::sanitize( $json );
+
+			$json    = isset( $_POST['payload'] ) && is_string( $_POST['payload'] )
+				? (string) sanitize_option( 'cokama_ac_payload', wp_unslash( $_POST['payload'] ) )
+				: '';
+			$payload = '' === $json ? null : PayloadSanitizer::sanitize( $json );
 			if ( null === $payload ) {
 				$page_id = Store::save_error( $page, ScanErrors::message( strlen( $json ) > PayloadSanitizer::MAX_BYTES ? 'too_large' : 'axe_error' ) );
 			} else {
@@ -217,10 +308,12 @@ final class Ajax {
 	 * @return void
 	 */
 	public function dismiss() {
+		check_ajax_referer( self::NONCE, 'nonce' );
 		$this->guard();
 		$rule_id = self::post_string( 'rule_id' );
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in guard(); clean_text() sanitises to match stored selectors.
-		$target  = isset( $_POST['target'] ) && is_string( $_POST['target'] ) ? PayloadSanitizer::clean_text( wp_unslash( $_POST['target'] ), 512 ) : '';
+		$target  = isset( $_POST['target'] ) && is_string( $_POST['target'] )
+			? (string) sanitize_option( 'cokama_ac_target', wp_unslash( $_POST['target'] ) )
+			: '';
 		$scope   = self::post_string( 'scope' );
 		$reason  = sanitize_key( self::post_string( 'reason' ) );
 		$note    = self::post_string( 'note' );

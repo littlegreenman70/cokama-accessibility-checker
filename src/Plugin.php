@@ -199,16 +199,18 @@ final class Plugin {
 	 * @return array{url:string,label:string,type:string,id:int}|null
 	 */
 	public static function auto_scan_request() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- verified below.
-		if ( ! isset( $_GET['scan_url'], $_GET['_cokama_ac'] ) || ! is_string( $_GET['scan_url'] ) || ! is_string( $_GET['_cokama_ac'] ) ) {
+		if ( ! isset( $_GET['_cokama_ac'] ) || ! is_string( $_GET['_cokama_ac'] ) ) {
 			return null;
 		}
 		$nonce = sanitize_text_field( wp_unslash( $_GET['_cokama_ac'] ) );
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Url::for_scan() validates and rewrites onto the home host.
-		$url = wp_unslash( $_GET['scan_url'] );
-		// phpcs:enable WordPress.Security.NonceVerification.Recommended
-		$url = Url::for_scan( is_string( $url ) ? $url : '' );
-		if ( ! wp_verify_nonce( $nonce, 'cokama_ac_scan_url' ) || ! current_user_can( self::capability() ) || '' === $url ) {
+		if ( ! wp_verify_nonce( $nonce, 'cokama_ac_scan_url' ) || ! current_user_can( self::capability() ) ) {
+			return null;
+		}
+		if ( ! isset( $_GET['scan_url'] ) || ! is_string( $_GET['scan_url'] ) ) {
+			return null;
+		}
+		$url = Url::for_scan( sanitize_option( 'cokama_ac_scan_url', wp_unslash( $_GET['scan_url'] ) ) );
+		if ( '' === $url ) {
 			return null;
 		}
 		return UrlCollector::describe( $url );
@@ -248,7 +250,7 @@ final class Plugin {
 		}
 		Store::clear_all();
 		Queue::clear();
-		wp_safe_redirect( add_query_arg( 'cokama_ac_cleared', '1', Screens::tab_url( 'scan' ) ) );
+		wp_safe_redirect( wp_nonce_url( add_query_arg( 'cokama_ac_cleared', '1', Screens::tab_url( 'scan' ) ), 'cokama_ac_cleared' ) );
 		exit;
 	}
 }

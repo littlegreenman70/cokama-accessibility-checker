@@ -44,6 +44,6 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 - Check one page now starts with `home_url( '/' )` in the field, unless a row-action or admin-bar check passed a specific page URL.
 - Version set to 1.2.19 across header, constant, Stable tag, pot and changelog for this release pass.
 
-| 2026-12-01 | Rename to Cokama Accessibility Checker 1.2.20 (`cokama-accessibility-checker`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
+| 2026-12-01 | Rename to Cokama Accessibility Checker 1.2.21 (`cokama-accessibility-checker`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Pass `site_page_url` and `service_line` into tools-core 1.2.0 footer. | Links each plugin screen to its live iworks.ie /wp-tools/ page with UTM. |
 | 2026-11-30 | Stay on 1.2.19 after phpcs array-arrow fix | Whitespace only; Plugin Check already clean; no functional change. |
