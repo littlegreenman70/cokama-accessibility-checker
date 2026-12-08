@@ -8,7 +8,7 @@ Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, nothing locked.
+Full-site accessibility checks with axe-core. Plain-English WCAG 2.2 AA fixes. Nothing locked or sent away.
 
 == Description ==
 
