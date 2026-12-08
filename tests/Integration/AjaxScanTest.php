@@ -46,11 +46,15 @@ final class AjaxScanTest extends WP_Ajax_UnitTestCase {
 		} catch ( \WPAjaxDieStopException $e ) {
 			unset( $e );
 		}
-		$json                 = json_decode( $this->_last_response, true );
-		if ( getenv( "IWDBG" ) ) { fwrite( STDERR, $action . ": " . $this->_last_response . "\n" ); }
+		$raw                  = $this->_last_response;
+		$json                 = json_decode( $raw, true );
+		if ( getenv( 'IWDBG' ) ) {
+			fwrite( STDERR, $action . ': ' . $raw . "\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- test debug only.
+		}
 		$this->_last_response = '';
 		$_POST                = array();
-		return is_array( $json ) ? $json : array();
+		// check_ajax_referer() dies with -1 / 0 on a bad nonce; treat that as a failed JSON response.
+		return is_array( $json ) ? $json : array( 'success' => false, 'data' => $raw );
 	}
 
 	/**

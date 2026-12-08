@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T12:34:10+00:00\n"
+"POT-Creation-Date: 2026-12-08T12:52:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cokama-accessibility-checker\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: cokama-accessibility-checker.php
-msgid "Free full-site accessibility checker built on axe-core. Plain-English fixes and a WCAG 2.2 AA / EN 301 549 report. No overlay, nothing locked, nothing sent to third parties."
+msgid "Full-site accessibility checks with axe-core. Plain-English WCAG 2.2 AA fixes. Nothing locked or sent away."
 msgstr ""
 
 #. Author of the plugin
