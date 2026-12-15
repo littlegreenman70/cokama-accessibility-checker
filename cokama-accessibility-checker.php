@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Accessibility Checker
- * Plugin URI:        https://cokama.com/tools/accessibility-checker/
+ * Plugin URI:        https://cokama.com/plugins/accessibility-checker/
  * Description:       Full-site accessibility checks with axe-core. Plain-English WCAG 2.2 AA fixes. Nothing locked or sent away.
  * Version:           1.2.22
  * Requires at least: 6.5

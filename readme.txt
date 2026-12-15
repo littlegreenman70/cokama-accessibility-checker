@@ -122,4 +122,4 @@ Yes. Translations can be improved on translate.wordpress.org.
 * Fix count-aware plural strings in the report, issues list and scan-finished message.
 * First release.
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/
