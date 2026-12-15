@@ -4,7 +4,7 @@ Tags: accessibility, wcag, a11y, ada, european accessibility act
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.21
+Stable tag: 1.2.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,9 @@ Yes. Translations can be improved on translate.wordpress.org.
 * axe-core 4.14.1 by Deque Systems, Mozilla Public License 2.0 (compatible with the GPL). Source: https://github.com/dequelabs/axe-core. The minified file is the unmodified build from the npm package `axe-core`.
 
 == Changelog ==
+
+= 1.2.22 =
+* Version 1.2.22.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.

@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama Accessibility Checker
  * Plugin URI:        https://cokama.com/tools/accessibility-checker/
  * Description:       Full-site accessibility checks with axe-core. Plain-English WCAG 2.2 AA fixes. Nothing locked or sent away.
- * Version:           1.2.21
+ * Version:           1.2.22
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_AC_VERSION', '1.2.21' );
+define( 'COKAMA_AC_VERSION', '1.2.22' );
 define( 'COKAMA_AC_FILE', __FILE__ );
 define( 'COKAMA_AC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_AC_URL', plugin_dir_url( __FILE__ ) );
