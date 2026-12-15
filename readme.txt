@@ -85,6 +85,10 @@ Yes. Each site administrator scans their own site and results are stored per sit
 
 WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and the EAA), plus optional best-practice checks that you can switch off.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Overview with automated score, totals and the top problems to fix.
@@ -100,6 +104,7 @@ WCAG 2.0, 2.1 and 2.2 at Levels A and AA (the level required by EN 301 549 and t
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Accessibility Checker. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

@@ -1,0 +1,2896 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Accessibility Checker 1.2.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-accessibility-checker\n"
+"POT-Creation-Date: 2026-12-15T18:05:57+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: cokama-accessibility-checker\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-accessibility-checker.php
+msgid "Cokama Accessibility Checker"
+msgstr "Cokama Accessibility Checker"
+
+#. Plugin URI of the plugin
+#: cokama-accessibility-checker.php
+msgid "https://cokama.com/tools/accessibility-checker/"
+msgstr "https://cokama.com/tools/accessibility-checker/"
+
+#. Description of the plugin
+#: cokama-accessibility-checker.php
+msgid ""
+"Full-site accessibility checks with axe-core. Plain-English WCAG 2.2 AA "
+"fixes. Nothing locked or sent away."
+msgstr ""
+"Vollständige Website-Zugänglichkeitsprüfungen mit axe-core. Plain-English "
+"WCAG 2.2 AA Fixes. Nichts ist verschlossen oder weggeschickt."
+
+#. Author of the plugin
+#: cokama-accessibility-checker.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-accessibility-checker.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-accessibility-checker.php:47
+#, php-format
+msgid ""
+"Cokama Accessibility Checker requires PHP %1$s or higher. This site is "
+"running PHP %2$s."
+msgstr ""
+"Cokama Accessibility Checker erfordert PHP %1$s oder höher. Auf dieser "
+"Website läuft PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-accessibility-checker.php:60
+#, php-format
+msgid ""
+"Cokama Accessibility Checker requires WordPress %1$s or higher. This site is"
+" running WordPress %2$s."
+msgstr ""
+"Cokama Accessibility Checker erfordert WordPress %1$s oder höher. Auf dieser"
+" Website läuft WordPress %2$s."
+
+#: cokama-accessibility-checker.php:71
+msgid ""
+"Cokama Accessibility Checker is missing its vendor-prefixed library. Run "
+"composer install, or install the release zip from wordpress.org."
+msgstr ""
+"Cokama Accessibility Checker fehlt seine Vendor-präfixierte Bibliothek. "
+"Führen Sie Composer Install oder installieren Sie die Release-Zip von "
+"wordpress.org."
+
+#: cokama-accessibility-checker.php:103
+msgid "Cokama Accessibility Checker could not load its shared tools library."
+msgstr ""
+"Cokama Accessibility Checker konnte seine Shared Tools Library nicht laden."
+
+#: src/Admin/Ajax.php:139 src/Plugin.php:249
+msgid "Sorry, you are not allowed to do that."
+msgstr "Tut mir leid, das ist Ihnen nicht erlaubt."
+
+#: src/Admin/Ajax.php:198
+msgid "Nothing to scan. Choose at least one kind of content."
+msgstr "Nichts zum Scannen. Wählen Sie mindestens eine Art von Inhalten."
+
+#. translators: %s: site address
+#: src/Admin/Ajax.php:239
+#, php-format
+msgid "Enter the address of a page on this site (%s)."
+msgstr "Geben Sie die Adresse einer Seite auf dieser Website ein (%s)."
+
+#: src/Admin/Ajax.php:257
+msgid "Invalid page address."
+msgstr "Ungültige Seitenadresse."
+
+#: src/Admin/Ajax.php:290
+msgid "The result could not be saved."
+msgstr "Das Ergebnis konnte nicht gerettet werden."
+
+#: src/Admin/Ajax.php:323 src/Admin/Ajax.php:328
+msgid "Invalid request."
+msgstr "Ungültiger Antrag."
+
+#: src/Admin/Ajax.php:333 src/Plugin.php:189
+msgid "Choose a reason."
+msgstr "Wählen Sie einen Grund."
+
+#: src/Admin/Ajax.php:336
+msgid "Dismissed."
+msgstr "entlassen."
+
+#: src/Admin/Ajax.php:348
+msgid "That item was already restored."
+msgstr "Dieser Artikel wurde bereits wiederhergestellt."
+
+#: src/Admin/Ajax.php:351
+msgid "Restored."
+msgstr "restauriert."
+
+#: src/Admin/Screens.php:117
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Sie haben keine Berechtigung, auf diese Seite zuzugreifen."
+
+#: src/Admin/Screens.php:122
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Übersicht"
+
+#: src/Admin/Screens.php:123
+msgid "Scan"
+msgstr "Scan"
+
+#: src/Admin/Screens.php:124 src/Admin/Screens.php:243
+#: src/Admin/Screens.php:784
+msgid "Pages"
+msgstr "Seiten"
+
+#: src/Admin/Screens.php:125
+msgid "Issues"
+msgstr "Probleme"
+
+#: src/Admin/Screens.php:126
+msgid "Report"
+msgstr "Bericht"
+
+#. translators: %d: number of dismissed items
+#: src/Admin/Screens.php:128
+#, php-format
+msgid "Dismissed (%d)"
+msgstr "Abgesetzt (%d)"
+
+#. translators: %d: number of dismissed items
+#: src/Admin/Screens.php:128
+msgid "Dismissed"
+msgstr "Ausgeblendet"
+
+#: src/Admin/Screens.php:183
+msgid "Check your whole site for accessibility problems"
+msgstr "Überprüfen Sie Ihre gesamte Website auf Zugänglichkeitsprobleme"
+
+#: src/Admin/Screens.php:184
+msgid ""
+"The scan opens each page in your browser and tests it with axe-core, the "
+"engine used by accessibility professionals. Every post type, every page, "
+"free. Nothing is sent to any third party."
+msgstr ""
+"Der Scan öffnet jede Seite in Ihrem Browser und testet sie mit axe-core, der"
+" Engine, die von Accessibility-Profis verwendet wird. Jeder Posttyp, jede "
+"Seite, kostenlos. Nichts wird an Dritte gesendet."
+
+#: src/Admin/Screens.php:185 src/Admin/Screens.php:409
+#: src/Admin/Screens.php:699 src/Admin/Screens.php:768
+msgid "Start a scan"
+msgstr "Starten Sie einen Scan"
+
+#: src/Admin/Screens.php:192
+msgid "A full-site scan was not finished. Open the Scan tab to resume it."
+msgstr ""
+"Ein Full-Site-Scan wurde nicht abgeschlossen. Öffnen Sie die Registerkarte "
+"Scan, um sie wieder aufzunehmen."
+
+#: src/Admin/Screens.php:198 src/Admin/Screens.php:534
+msgid "Automated score"
+msgstr "Automatisierte Punktzahl"
+
+#: src/Admin/Screens.php:201 src/Admin/Screens.php:429
+#: src/Support/ReportBuilder.php:133
+msgid "Pages checked"
+msgstr "Geprüfte Seiten"
+
+#. translators: %d: number of issue types
+#: src/Admin/Screens.php:203 src/Admin/Screens.php:432
+#: src/Admin/Screens.php:531 src/Admin/Screens.php:555
+#: src/Support/ReportBuilder.php:144
+msgid "Problems"
+msgstr "Probleme"
+
+#. translators: %d: number of issue types
+#: src/Admin/Screens.php:203 src/Admin/Screens.php:205
+#, php-format
+msgid "%d type of issue"
+msgid_plural "%d types of issue"
+msgstr[0] "Art der Emission %d"
+msgstr[1] "%d Arten von Emissionen"
+
+#. translators: %d: number of issue types
+#: src/Admin/Screens.php:205 src/Admin/Screens.php:433
+#: src/Admin/Screens.php:532 src/Admin/Screens.php:555
+#: src/Frontend/Frontend.php:126 src/Support/ReportBuilder.php:104
+#: src/Support/ReportBuilder.php:145
+msgid "Needs review"
+msgstr "Überprüfung des Bedarfs"
+
+#. translators: 1: pages with no problems, 2: pages checked
+#: src/Admin/Screens.php:210
+#, php-format
+msgid "%1$s of %2$s pages have no automated problems."
+msgstr "%1$s von %2$s Seiten haben keine automatisierten Probleme."
+
+#. translators: %s: time ago, e.g. "5 minutes"
+#: src/Admin/Screens.php:213
+#, php-format
+msgid "Last page checked %s ago."
+msgstr "Die letzte Seite hat %s vorhin überprüft."
+
+#. translators: %s: number of pages
+#: src/Admin/Screens.php:217
+#, php-format
+msgid "%s page could not be checked."
+msgid_plural "%s pages could not be checked."
+msgstr[0] "Die %s-Seite konnte nicht überprüft werden."
+msgstr[1] "%s Seiten konnten nicht überprüft werden."
+
+#: src/Admin/Screens.php:235
+msgid ""
+"No automated problems found on the pages checked. Remember that automated "
+"tests find only part of the picture; see the Report tab for the manual "
+"checks to do next."
+msgstr ""
+"Keine automatisierten Probleme auf den überprüften Seiten gefunden. Denken "
+"Sie daran, dass automatisierte Tests nur einen Teil des Bildes finden; siehe"
+" Registerkarte Bericht für die manuellen Überprüfungen als nächstes."
+
+#: src/Admin/Screens.php:237 src/Admin/Screens.php:238
+msgid "Top problems to fix"
+msgstr "Top-Probleme zu beheben"
+
+#: src/Admin/Screens.php:240 src/Admin/Screens.php:828
+msgid "Issue"
+msgstr "Thema"
+
+#: src/Admin/Screens.php:241 src/Support/ReportBuilder.php:214
+msgid "Impact"
+msgstr "Auswirkungen"
+
+#: src/Admin/Screens.php:244
+msgid "Elements"
+msgstr "Elemente"
+
+#: src/Admin/Screens.php:261
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Erneut scannen"
+
+#: src/Admin/Screens.php:262
+msgid "Get the report"
+msgstr "Holen Sie sich den Bericht"
+
+#: src/Admin/Screens.php:273
+msgid "How this checker works"
+msgstr "Wie dieser Checker funktioniert"
+
+#: src/Admin/Screens.php:275
+msgid ""
+"It tests the real rendered pages, including your theme, plugins and "
+"JavaScript, against WCAG 2.2 Level AA."
+msgstr ""
+"Es testet die echten gerenderten Seiten, einschließlich Ihres Themes, "
+"Plugins und JavaScript, gegen WCAG 2.2 Level AA."
+
+#: src/Admin/Screens.php:276
+msgid ""
+"Problems are definite failures. \"Needs review\" items could not be decided "
+"automatically and need a person to look."
+msgstr ""
+"Probleme sind eindeutige Misserfolge. \"Needs Review\" -Items konnten nicht "
+"automatisch entschieden werden und brauchen eine Person, um zu schauen."
+
+#: src/Admin/Screens.php:277
+msgid ""
+"It never changes your site and never adds an \"accessibility overlay\" "
+"widget. Overlays do not make a site compliant; fixing the issues does."
+msgstr ""
+"Es ändert sich nie Ihre Website und fügt nie ein \"Zugänglichkeits-Overlay\""
+" -Widget hinzu. Overlays machen eine Site nicht konform; das Beheben der "
+"Probleme tut es."
+
+#: src/Admin/Screens.php:278
+msgid ""
+"Automated tests find roughly a third of accessibility problems. Use the "
+"report's manual checklist for the rest."
+msgstr ""
+"Automatisierte Tests finden etwa ein Drittel der Zugänglichkeitsprobleme. "
+"Verwenden Sie die manuelle Checkliste des Berichts für den Rest."
+
+#: src/Admin/Screens.php:296
+msgid "All scan results were deleted."
+msgstr "Alle Scan-Ergebnisse wurden gelöscht."
+
+#: src/Admin/Screens.php:299
+msgid ""
+"Scanning happens in this browser tab: each page is opened out of sight and "
+"tested with axe-core. Keep the tab open until it finishes. If you leave, you"
+" can resume later."
+msgstr ""
+"Das Scannen geschieht in diesem Browser-Tab: Jede Seite wird außer "
+"Sichtweite geöffnet und mit axe-core getestet. Halten Sie den Tab offen, bis"
+" er fertig ist. Wenn Sie gehen, können Sie später wieder aufnehmen."
+
+#: src/Admin/Screens.php:305
+msgid "Full-site scan"
+msgstr "Full-Site-Scan"
+
+#: src/Admin/Screens.php:306 src/Admin/Screens.php:874
+msgid "What to check"
+msgstr "Was zu überprüfen ist"
+
+#: src/Admin/Screens.php:307
+msgid "Home page (and blog page)"
+msgstr "Startseite (und Blogseite)"
+
+#: src/Admin/Screens.php:308
+msgid ""
+"One of each template: archives, categories, author, search results, 404 page"
+msgstr ""
+"Eines von jedem Template: Archive, Kategorien, Autor, Suchergebnisse, "
+"404-Seite"
+
+#. translators: 1: post type name, 2: number published
+#: src/Admin/Screens.php:311
+#, php-format
+msgid "%1$s (%2$s published)"
+msgstr "%1$s (%2$s veröffentlicht)"
+
+#: src/Admin/Screens.php:314
+msgid "Maximum pages"
+msgstr "Maximale Seiten"
+
+#: src/Admin/Screens.php:316
+msgid "Newest content first. Each page takes a few seconds."
+msgstr "Neueste Inhalte zuerst. Jede Seite dauert einige Sekunden."
+
+#: src/Admin/Screens.php:317
+msgid "Include best-practice checks (useful, but not WCAG requirements)"
+msgstr "Best-Practice-Prüfungen (nützlich, aber nicht WCAG-Anforderungen)"
+
+#: src/Admin/Screens.php:319
+msgid "Start full scan"
+msgstr "Starten Sie den vollständigen Scan"
+
+#. translators: 1: pages done, 2: total pages
+#: src/Admin/Screens.php:323
+#, php-format
+msgid "Resume (%1$d of %2$d done)"
+msgstr "Lebenslauf (%1$d von %2$d durchgeführt)"
+
+#: src/Admin/Screens.php:328
+msgid "Stop"
+msgstr "Stoppen"
+
+#. translators: 1: WordPress Address (admin), 2: Site Address (home)
+#: src/Admin/Screens.php:336
+#, php-format
+msgid ""
+"This site's WordPress Address (%1$s) and Site Address (%2$s) use different "
+"hosts or schemes. The checker opens each page in a same-origin frame, so it "
+"cannot run until both addresses use the same host. In Settings → General, "
+"set WordPress Address and Site Address to the same host (for example both "
+"with www, or both without), then try again."
+msgstr ""
+"Die WordPress-Adresse dieser Website (%1$s) und die Site-Adresse (%2$s) "
+"verwenden unterschiedliche Hosts oder Schemata. Der Checker öffnet jede "
+"Seite in einem Original-Frame, so dass sie nicht ausgeführt werden kann, bis"
+" beide Adressen den gleichen Host verwenden. Setzen Sie in Einstellungen → "
+"Allgemein die WordPress-Adresse und die Site-Adresse auf denselben Host (z. "
+"B. beide mit www oder beide ohne), und versuchen Sie es erneut."
+
+#: src/Admin/Screens.php:347
+msgid "Check one page"
+msgstr "Überprüfen Sie eine Seite"
+
+#: src/Admin/Screens.php:348
+msgid "Page address"
+msgstr "Seitenanschrift"
+
+#: src/Admin/Screens.php:351
+msgid "Check page"
+msgstr "Kontrollseite"
+
+#: src/Admin/Screens.php:352
+msgid ""
+"A full address, a path such as /contact/, or this site's www / non-www twin "
+"all work. Tip: every post and page also has a \"Check accessibility\" link "
+"in its row actions and in the admin bar when you view it."
+msgstr ""
+"Eine vollständige Adresse, ein Pfad wie /contact/ oder die www / non-www "
+"twin dieser Website funktionieren alle. Tipp: Jeder Beitrag und jede Seite "
+"hat auch einen Link \"Zugänglichkeit überprüfen\" in den Zeilenaktionen und "
+"in der Adminleiste, wenn Sie ihn ansehen."
+
+#: src/Admin/Screens.php:360 src/Admin/Screens.php:520
+msgid "Scan progress"
+msgstr "Scanfortschritt"
+
+#: src/Admin/Screens.php:367
+msgid "Pages checked in this run"
+msgstr "Seiten, die in diesem Durchlauf überprüft wurden"
+
+#: src/Admin/Screens.php:375
+msgid "Delete all scan results"
+msgstr "Löschen Sie alle Scanergebnisse"
+
+#: src/Admin/Screens.php:409 src/Admin/Screens.php:699
+msgid "No pages checked yet."
+msgstr "Noch keine Seiten überprüft."
+
+#: src/Admin/Screens.php:414
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Alle"
+
+#: src/Admin/Screens.php:415
+msgid "With problems"
+msgstr "mit Problemen"
+
+#: src/Admin/Screens.php:416 src/Plugin.php:183
+msgid "Could not be checked"
+msgstr "konnte nicht überprüft werden"
+
+#: src/Admin/Screens.php:431
+msgid "Page"
+msgstr "Seite"
+
+#: src/Admin/Screens.php:434
+msgid "Score"
+msgstr "Punktzahl"
+
+#: src/Admin/Screens.php:435
+msgid "Checked"
+msgstr "Geprüft"
+
+#: src/Admin/Screens.php:438
+msgid "No pages match this filter."
+msgstr "Keine Seiten passen zu diesem Filter."
+
+#: src/Admin/Screens.php:479
+msgid "« Previous"
+msgstr "„Vorherige"
+
+#: src/Admin/Screens.php:480
+msgid "Next »"
+msgstr "Nächster Beitrag"
+
+#: src/Admin/Screens.php:484
+msgid "Pages list navigation"
+msgstr "Seitenlistennavigation"
+
+#: src/Admin/Screens.php:497
+msgid "← All pages"
+msgstr "← Alle Seiten"
+
+#: src/Admin/Screens.php:499
+msgid "That page is not in the results any more. It may have been cleared."
+msgstr ""
+"Diese Seite ist nicht mehr in den Ergebnissen. Vielleicht ist er geklärt "
+"worden."
+
+#: src/Admin/Screens.php:505 src/Admin/Screens.php:515
+#: src/Admin/Screens.php:630 src/Admin/Screens.php:879
+msgid "(opens in a new tab)"
+msgstr "(Öffnet sich in einem neuen Tab)"
+
+#. translators: %s: time ago
+#: src/Admin/Screens.php:507
+#, php-format
+msgid "Checked %s"
+msgstr "Geprüfte %s"
+
+#: src/Admin/Screens.php:513
+msgid "Check again"
+msgstr "Nochmals prüfen"
+
+#: src/Admin/Screens.php:515
+msgid "Show issues on the page"
+msgstr "Probleme auf der Seite anzeigen"
+
+#: src/Admin/Screens.php:538
+msgid "No automated problems on this page."
+msgstr "Keine automatisierten Probleme auf dieser Seite."
+
+#: src/Admin/Screens.php:557
+msgid ""
+"The engine could not decide these automatically (for example text over a "
+"background image). Look at each one; dismiss it if it is fine."
+msgstr ""
+"Die Engine konnte diese nicht automatisch entscheiden (z.B. Text über ein "
+"Hintergrundbild). Sieh dir jeden an; lass es fallen, wenn es in ordnung ist."
+
+#. translators: %d: number of elements
+#: src/Admin/Screens.php:590
+#, php-format
+msgid "%d element"
+msgid_plural "%d elements"
+msgstr[0] "%d element"
+msgstr[1] "%d Elemente"
+
+#: src/Admin/Screens.php:592
+msgid "All dismissed"
+msgstr "Alle entlassen"
+
+#: src/Admin/Screens.php:599
+msgid "Elements on this page"
+msgstr "Elemente auf dieser Seite"
+
+#: src/Admin/Screens.php:616 src/Admin/Screens.php:837
+msgid "Unknown user"
+msgstr "Unbekannter Benutzer"
+
+#. translators: 1: reason, 2: user name, 3: time ago
+#: src/Admin/Screens.php:622
+#, php-format
+msgid "Dismissed: %1$s (by %2$s, %3$s ago)"
+msgstr "Abgewiesen: %1$s (von %2$s, vor %3$s)"
+
+#: src/Admin/Screens.php:626 src/Admin/Screens.php:855
+msgid "Restore"
+msgstr "Wiederherstellung"
+
+#: src/Admin/Screens.php:630
+msgid "Show on page"
+msgstr "Seite anzeigen"
+
+#. translators: %d: number of elements not listed
+#: src/Admin/Screens.php:642
+#, php-format
+msgid "%d more element is not listed. Fix the ones above and check again."
+msgid_plural ""
+"%d more elements are not listed. Fix the ones above and check again."
+msgstr[0] ""
+"%d more Element ist nicht aufgeführt. Beheben Sie die oben genannten und "
+"überprüfen Sie erneut."
+msgstr[1] ""
+"%d weitere Elemente sind nicht aufgeführt. Beheben Sie die oben genannten "
+"und überprüfen Sie erneut."
+
+#: src/Admin/Screens.php:665
+msgid "Ignore this issue on every page…"
+msgstr "Ignorieren Sie dieses Problem auf jeder Seite..."
+
+#: src/Admin/Screens.php:665
+msgid "Dismiss…"
+msgstr "Entlassung..."
+
+#: src/Admin/Screens.php:670 src/Admin/Screens.php:828
+msgid "Reason"
+msgstr "Grund"
+
+#: src/Admin/Screens.php:671
+msgid "Choose…"
+msgstr "Wählen Sie ..."
+
+#: src/Admin/Screens.php:677 src/Admin/Screens.php:828
+msgid "Where"
+msgstr "Wobei"
+
+#: src/Admin/Screens.php:678
+msgid "Only on this page"
+msgstr "Nur auf dieser Seite"
+
+#: src/Admin/Screens.php:679
+msgid "On every page (for headers, footers and other shared parts)"
+msgstr "Auf jeder Seite (für Kopfzeilen, Fußzeilen und andere geteilte Teile)"
+
+#: src/Admin/Screens.php:684
+msgid "Note (optional)"
+msgstr "Anmerkung (fakultativ)"
+
+#: src/Admin/Screens.php:686
+msgid "Dismiss"
+msgstr "Entlassung"
+
+#: src/Admin/Screens.php:701
+msgid "No open issues on the pages checked."
+msgstr "Keine offenen Probleme auf den überprüften Seiten."
+
+#: src/Admin/Screens.php:706
+msgid ""
+"Each issue type is listed once with the pages it affects. Fixing a theme or "
+"plugin template often fixes many pages at once."
+msgstr ""
+"Jeder Problemtyp wird einmal mit den Seiten aufgelistet, auf die er wirkt. "
+"Das Beheben eines Themes oder einer Plugin-Vorlage behebt oft viele Seiten "
+"auf einmal."
+
+#. translators: %d: number of issue types
+#: src/Admin/Screens.php:722
+#, php-format
+msgid "Problems (%d)"
+msgstr "Probleme (%d)"
+
+#. translators: %d: number of issue types
+#: src/Admin/Screens.php:722
+#, php-format
+msgid "Needs review (%d)"
+msgstr "Bedarfsprüfung (%d)"
+
+#: src/Admin/Screens.php:736
+msgid "Affected pages"
+msgstr "Betroffene Seiten"
+
+#. translators: %d: number of elements
+#: src/Admin/Screens.php:740
+#, php-format
+msgid "(%d element)"
+msgid_plural "(%d elements)"
+msgstr[0] "(%d-Element)"
+msgstr[1] "(%d-Elemente)"
+
+#. translators: %d: number of pages
+#: src/Admin/Screens.php:748
+#, php-format
+msgid "…and %d more page. The Pages tab lists them all."
+msgid_plural "…and %d more pages. The Pages tab lists them all."
+msgstr[0] ""
+"...und %d mehr Seite. Die Registerkarte Seiten listet sie alle auf."
+msgstr[1] ""
+"...und %d weitere Seiten. Die Registerkarte Seiten listet sie alle auf."
+
+#: src/Admin/Screens.php:768
+msgid "Run a scan first; the report is built from its results."
+msgstr ""
+"Führen Sie zuerst einen Scan aus; Der Bericht basiert auf seinen "
+"Ergebnissen."
+
+#: src/Admin/Screens.php:775
+msgid ""
+"Results mapped to WCAG 2.2 Level AA and EN 301 549 (the European standard "
+"used for the European Accessibility Act and the Web Accessibility "
+"Directive). Share it with your developer or keep it as evidence of ongoing "
+"work."
+msgstr ""
+"Die Ergebnisse wurden auf WCAG 2.2 Level AA und EN 301 549 (die europäische "
+"Norm, die für den European Accessibility Act und die Web Accessibility "
+"Directive verwendet wird) abgebildet. Teilen Sie es mit Ihrem Entwickler "
+"oder bewahren Sie es als Beweis für laufende Arbeiten auf."
+
+#: src/Admin/Screens.php:777 src/Admin/Screens.php:778
+msgid "WCAG 2.2 AA at a glance"
+msgstr "WCAG 2.2 AA auf einen Blick"
+
+#: src/Admin/Screens.php:780
+msgid "Success criterion"
+msgstr "Erfolgskriterium"
+
+#: src/Admin/Screens.php:781 src/Support/ReportBuilder.php:176
+msgid "Level"
+msgstr "Ebene"
+
+#: src/Admin/Screens.php:783 src/Support/ReportBuilder.php:176
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/Admin/Screens.php:791 src/Support/ReportBuilder.php:185
+msgid "WCAG 2.2 only"
+msgstr "Nur WCAG 2.2"
+
+#: src/Admin/Screens.php:801
+msgid "Full report"
+msgstr "Vollständiger Bericht"
+
+#: src/Admin/Screens.php:808
+msgid "Need a full audit?"
+msgstr "Benötigen Sie ein vollständiges Audit?"
+
+#: src/Admin/Screens.php:809
+msgid ""
+"A manual audit covers what automated tools cannot: keyboard use, screen "
+"readers, captions and forms. iWorks Ireland can audit, fix and write your "
+"accessibility statement."
+msgstr ""
+"Ein manuelles Audit deckt ab, was automatisierte Tools nicht können: "
+"Tastaturnutzung, Bildschirmleser, Bildunterschriften und Formulare. iWorks "
+"Ireland kann Ihre Zugänglichkeitserklärung auditieren, beheben und "
+"schreiben."
+
+#: src/Admin/Screens.php:810
+msgid "Talk to iWorks Ireland →"
+msgstr "Sprich mit iWorks Ireland"
+
+#: src/Admin/Screens.php:821
+msgid ""
+"Nothing dismissed. When you mark an issue as not a problem, it is listed "
+"here with the reason, who did it and when, so the decision can be reviewed "
+"later."
+msgstr ""
+"Nichts abgetan. Wenn Sie ein Problem als kein Problem markieren, wird es "
+"hier mit dem Grund aufgeführt, wer es wann getan hat, so dass die "
+"Entscheidung später überprüft werden kann."
+
+#: src/Admin/Screens.php:826
+msgid "Dismissed items"
+msgstr "Ausgeschiedene Posten"
+
+#: src/Admin/Screens.php:828
+msgid "Element"
+msgstr "Element"
+
+#: src/Admin/Screens.php:828
+msgid "By"
+msgstr "durch"
+
+#: src/Admin/Screens.php:828
+msgid "When"
+msgstr "Wann"
+
+#: src/Admin/Screens.php:829
+msgid "Actions"
+msgstr "Aktionen"
+
+#: src/Admin/Screens.php:839
+msgid "Every page"
+msgstr "Jede Seite"
+
+#: src/Admin/Screens.php:842
+msgid "(page no longer in results)"
+msgstr "(Seite nicht mehr in den Ergebnissen)"
+
+#: src/Admin/Screens.php:846
+msgid "All elements"
+msgstr "Alle Elemente"
+
+#: src/Admin/Screens.php:879
+msgid "Technical guidance (Deque University)"
+msgstr "Technische Anleitung (Deque University)"
+
+#: src/Admin/Screens.php:894
+msgid "Best practice"
+msgstr "Bewährte Praxis"
+
+#. translators: %s: human time difference
+#: src/Admin/Screens.php:1031
+#, php-format
+msgid "%s ago"
+msgstr "%s vor"
+
+#: src/Data/Dismissals.php:29
+msgid "False positive: not actually a problem"
+msgstr "Falsch positiv: eigentlich kein Problem"
+
+#: src/Data/Dismissals.php:30
+msgid "Checked by a person and accessible"
+msgstr "Von einer Person überprüft und zugänglich"
+
+#: src/Data/Dismissals.php:31
+msgid "Third-party content we cannot change"
+msgstr "Inhalte von Drittanbietern, die wir nicht ändern können"
+
+#: src/Data/Dismissals.php:32
+msgid "Not relevant to this site"
+msgstr "Nicht relevant für diese Website"
+
+#: src/Frontend/Frontend.php:124
+msgid "Accessibility issues on this page"
+msgstr "Barrierefreiheitsprobleme auf dieser Seite"
+
+#: src/Frontend/Frontend.php:125
+msgid "Problem"
+msgstr "Problem"
+
+#: src/Frontend/Frontend.php:127
+msgid "Previous"
+msgstr "Zurück"
+
+#: src/Frontend/Frontend.php:128
+msgid "Next"
+msgstr "Weiter"
+
+#: src/Frontend/Frontend.php:129
+msgid "Hide highlights"
+msgstr "Hervorhebungen ausblenden"
+
+#: src/Frontend/Frontend.php:130
+msgid "Back to results"
+msgstr "Zurück zu den Ergebnissen"
+
+#. translators: 1: current element number, 2: total elements
+#: src/Frontend/Frontend.php:132
+#, php-format
+msgid "Element %1$d of %2$d"
+msgstr "Element %1$d von %2$d"
+
+#: src/Frontend/Frontend.php:133
+msgid ""
+"This element was not found on the page now. It may have been fixed, or it "
+"only appears after an interaction (for example inside a menu or pop-up)."
+msgstr ""
+"Dieses Element wurde jetzt nicht auf der Seite gefunden. Es wurde "
+"möglicherweise behoben oder erscheint erst nach einer Interaktion (z. B. in "
+"einem Menü oder Pop-up)."
+
+#: src/Frontend/Frontend.php:134
+msgid "No open issues to show on this page."
+msgstr "Keine offenen Themen auf dieser Seite zu zeigen."
+
+#: src/Frontend/Frontend.php:135
+msgid "Highlights come from the last scan. Rescan after making changes."
+msgstr "Highlights stammen aus dem letzten Scan. Rescannen nach Änderungen."
+
+#: src/Frontend/Frontend.php:167 src/Plugin.php:237
+msgid "Check accessibility"
+msgstr "Kontrolle der Zugänglichkeit"
+
+#: src/Plugin.php:95 src/Plugin.php:110
+msgid "Accessibility Checker"
+msgstr "Zugänglichkeitsprüfung"
+
+#: src/Plugin.php:100
+msgid ""
+"Full-site accessibility scan with axe-core, plain-English fixes and a WCAG "
+"2.2 AA / EN 301 549 report."
+msgstr ""
+"Vollständiger Website-Zugänglichkeitsscan mit Axtkern, einfachen englischen "
+"Fixes und einem WCAG 2.2 AA / EN 301 549 Bericht."
+
+#: src/Plugin.php:102
+msgid ""
+"Checks the real pages your visitors see. No overlay, nothing sent to third "
+"parties."
+msgstr ""
+"Überprüfen Sie die realen Seiten, die Ihre Besucher sehen. Kein Overlay, "
+"nichts an Dritte gesendet."
+
+#: src/Plugin.php:104
+msgid ""
+"Want these issues fixed for you? iWorks Ireland can look after it on a "
+"yearly plan →"
+msgstr ""
+"Möchten Sie, dass diese Probleme für Sie behoben werden? iWorks Ireland kann"
+" sich um einen Jahresplan kümmern →"
+
+#: src/Plugin.php:111
+msgid "Accessibility"
+msgstr "Zugänglichkeit"
+
+#: src/Plugin.php:170
+msgid "Collecting pages to check…"
+msgstr "Seiten sammeln, um zu überprüfen..."
+
+#. translators: 1: current page number, 2: total pages, 3: page title
+#: src/Plugin.php:172
+#, php-format
+msgid "Checking %1$d of %2$d: %3$s"
+msgstr "Überprüfung von %1$d von %2$d: %3$s"
+
+#. translators: %s: page title
+#: src/Plugin.php:174
+#, php-format
+msgid "Checking %s…"
+msgstr "Überprüfung von %s..."
+
+#. translators: %d: number of pages
+#: src/Plugin.php:176 assets/js/admin.js:389
+#, php-format, js-format
+msgid "Finished. %d page checked."
+msgstr "Fertiggestellt. %d Seite geprüft."
+
+#. translators: %d: number of pages
+#: src/Plugin.php:178 assets/js/admin.js:389
+#, php-format, js-format
+msgid "Finished. %d pages checked."
+msgstr "Fertiggestellt. %d Seiten geprüft."
+
+#: src/Plugin.php:179
+msgid "Finished."
+msgstr "Fertiggestellt."
+
+#: src/Plugin.php:180
+msgid "Stopped. Results so far are saved and you can resume later."
+msgstr ""
+"gestoppt. Bisherige Ergebnisse werden gespeichert und Sie können später "
+"wieder aufnehmen."
+
+#. translators: 1: number of problem elements, 2: number of needs-review items
+#: src/Plugin.php:182
+#, php-format
+msgid "Problems: %1$d · Needs review: %2$d"
+msgstr "Probleme: %1$d · Bedarfsprüfung: %2$d"
+
+#: src/Plugin.php:184
+msgid "View details"
+msgstr "Angaben zur Darstellung"
+
+#: src/Plugin.php:185
+msgid "Something went wrong. Please reload the page and try again."
+msgstr ""
+"Irgendetwas ist schief gelaufen. Bitte laden Sie die Seite neu und versuchen"
+" Sie es erneut."
+
+#: src/Plugin.php:186
+msgid "A scan is running. Leaving this page will pause it."
+msgstr "Ein Scan läuft. Wenn Sie diese Seite verlassen, wird sie pausiert."
+
+#: src/Plugin.php:187
+msgid "Delete all scan results? Dismissed items are kept."
+msgstr ""
+"Löschen Sie alle Scan-Ergebnisse? Abgewiesene Gegenstände werden aufbewahrt."
+
+#: src/Plugin.php:188
+msgid "Working…"
+msgstr "Arbeitend..."
+
+#: src/Plugin.php:190
+msgid ""
+"The page did not load in the checker within 30 seconds. If your WordPress "
+"Address and Site Address use different hosts, make them the same in Settings"
+" → General, then try again."
+msgstr ""
+"Die Seite wurde nicht innerhalb von 30 Sekunden in den Checker geladen. Wenn"
+" Ihre WordPress-Adresse und Ihre Site-Adresse unterschiedliche Hosts "
+"verwenden, stellen Sie sie in Einstellungen → Allgemein gleich und versuchen"
+" Sie es erneut."
+
+#: src/Scan/ScanErrors.php:24
+msgid ""
+"The page took longer than 30 seconds to load, so it was skipped. If "
+"WordPress Address and Site Address use different hosts, make them the same "
+"in Settings → General, then try again."
+msgstr ""
+"Das Laden der Seite dauerte länger als 30 Sekunden, so dass sie übersprungen"
+" wurde. Wenn WordPress-Adresse und Site-Adresse unterschiedliche Hosts "
+"verwenden, machen Sie sie in Einstellungen → Allgemein gleich und versuchen "
+"Sie es erneut."
+
+#: src/Scan/ScanErrors.php:26
+msgid ""
+"The page could not be opened inside the checker. A security plugin or server"
+" header (X-Frame-Options: DENY or a Content-Security-Policy frame-ancestors "
+"rule) blocks it. Allow same-origin framing (SAMEORIGIN) and try again."
+msgstr ""
+"Die Seite konnte nicht innerhalb des Checkers geöffnet werden. Ein "
+"Sicherheits-Plugin oder Server-Header (X-Frame-Options: DENY oder eine "
+"Content-Security-Policy Frame-Ancestors-Regel) blockiert es. Erlauben Sie "
+"das Framing mit gleichem Ursprung (SAMEORIGIN) und versuchen Sie es erneut."
+
+#: src/Scan/ScanErrors.php:28
+msgid ""
+"The page redirected to a different address (another domain or http/https), "
+"so it could not be checked from here."
+msgstr ""
+"Die Seite wurde an eine andere Adresse (eine andere Domain oder http/https) "
+"weitergeleitet, so dass sie von hier aus nicht überprüft werden konnte."
+
+#: src/Scan/ScanErrors.php:30
+msgid ""
+"The checker script could not be loaded into the page. A Content-Security-"
+"Policy may be blocking scripts from this plugin."
+msgstr ""
+"Das Checker-Skript konnte nicht in die Seite geladen werden. Eine Content-"
+"Security-Policy blockiert möglicherweise Skripte von diesem Plugin."
+
+#: src/Scan/ScanErrors.php:32
+msgid ""
+"The accessibility engine stopped with an error on this page. This can happen"
+" with very unusual markup; try checking the page again."
+msgstr ""
+"Die Accessibility Engine stoppte mit einem Fehler auf dieser Seite. Dies "
+"kann mit sehr ungewöhnlichem markup passieren; versuchen sie, die seite "
+"erneut zu überprüfen."
+
+#: src/Scan/ScanErrors.php:34
+msgid "The results for this page were too large to save."
+msgstr "Die Ergebnisse für diese Seite waren zu groß, um sie zu speichern."
+
+#: src/Scan/ScanErrors.php:36
+msgid "The page could not be checked."
+msgstr "Die Seite konnte nicht überprüft werden."
+
+#: src/Scan/UrlCollector.php:87 src/Scan/UrlCollector.php:242
+msgid "Home page"
+msgstr "Startseite"
+
+#. translators: %s: post type name, e.g. Products
+#: src/Scan/UrlCollector.php:151
+#, php-format
+msgid "Archive: %s"
+msgstr "Archiv: %s"
+
+#. translators: 1: taxonomy name, e.g. Categories, 2: term name
+#: src/Scan/UrlCollector.php:179
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: src/Scan/UrlCollector.php:198
+msgid "Author archive"
+msgstr "Autorenarchiv"
+
+#: src/Scan/UrlCollector.php:206
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+#: src/Scan/UrlCollector.php:212
+msgid "Page not found (404)"
+msgstr "Seite nicht gefunden (404)"
+
+#. translators: 1: number of elements, 2: number of rules. %3$s is a
+#. translated label such as "Problems".
+#: src/Support/ReportBuilder.php:68
+#, php-format
+msgid "%3$s: %1$d element across %2$d types of issue"
+msgid_plural "%3$s: %1$d elements across %2$d types of issue"
+msgstr[0] "%3$s: %1$d-Element für alle %2$d-Emissionsarten"
+msgstr[1] "%3$s: %1$d-Elemente für alle %2$d-Emissionsarten"
+
+#. translators: 1: number of elements, 2: number of pages
+#: src/Support/ReportBuilder.php:87
+#, php-format
+msgid "%1$s element on %2$s pages"
+msgid_plural "%1$s elements on %2$s pages"
+msgstr[0] "%1$s-Element auf den %2$s-Seiten"
+msgstr[1] "%1$s-Elemente auf den %2$s-Seiten"
+
+#: src/Support/ReportBuilder.php:102
+msgid "Fails"
+msgstr "Fehlschläge"
+
+#: src/Support/ReportBuilder.php:106
+msgid "No automated failures"
+msgstr "Keine automatisierten Ausfälle"
+
+#: src/Support/ReportBuilder.php:108
+msgid "Manual check needed"
+msgstr "Manuelle Kontrolle erforderlich"
+
+#. translators: %s: site name
+#: src/Support/ReportBuilder.php:126
+#, php-format
+msgid "Accessibility report: %s"
+msgstr "Zugänglichkeitsbericht: %s"
+
+#: src/Support/ReportBuilder.php:128
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Standort"
+
+#: src/Support/ReportBuilder.php:129
+msgid "Report date"
+msgstr "Datum des Berichts"
+
+#: src/Support/ReportBuilder.php:131
+msgid "Last page checked"
+msgstr "Letzte Seite geprüft"
+
+#. translators: %d: number of pages
+#: src/Support/ReportBuilder.php:135
+#, php-format
+msgid "%d could not be checked"
+msgid_plural "%d could not be checked"
+msgstr[0] "%d konnte nicht überprüft werden"
+msgstr[1] "%d konnte nicht überprüft werden"
+
+#: src/Support/ReportBuilder.php:138
+msgid "Standard"
+msgstr "Standard"
+
+#: src/Support/ReportBuilder.php:138
+msgid "clause 9 (web content)"
+msgstr "Klausel 9 (Webinhalte)"
+
+#: src/Support/ReportBuilder.php:139
+msgid "Tool"
+msgstr "Werkzeug"
+
+#: src/Support/ReportBuilder.php:142
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#. translators: 1: pages without problems, 2: pages checked
+#: src/Support/ReportBuilder.php:147
+#, php-format
+msgid "Pages with no automated problems: %1$d of %2$d"
+msgstr "Seiten ohne automatisierte Probleme: %1$d von %2$d"
+
+#. translators: %d: number of success criteria
+#: src/Support/ReportBuilder.php:156
+#, php-format
+msgid "WCAG 2.2 AA success criterion with automated failures: %d"
+msgid_plural "WCAG 2.2 AA success criteria with automated failures: %d"
+msgstr[0] "WCAG 2.2 AA Erfolgskriterium bei automatisierten Ausfällen: %d"
+msgstr[1] "WCAG 2.2 Erfolgskriterien bei automatisierten Ausfällen: %d"
+
+#. translators: %d: number of dismissed items
+#: src/Support/ReportBuilder.php:163
+#, php-format
+msgid "Item dismissed by a person (with reasons, listed in the plugin): %d"
+msgid_plural ""
+"Items dismissed by a person (with reasons, listed in the plugin): %d"
+msgstr[0] ""
+"Von einer Person abgelehnter Artikel (mit Gründen, die im Plugin aufgeführt "
+"sind): %d"
+msgstr[1] ""
+"Von einer Person abgelehnte Artikel (mit Gründen, die im Plugin aufgeführt "
+"sind): %d"
+
+#: src/Support/ReportBuilder.php:169
+msgid "What this report can and cannot tell you"
+msgstr "Was dieser Bericht Ihnen sagen kann und was nicht"
+
+#: src/Support/ReportBuilder.php:171
+msgid ""
+"Automated testing finds roughly a third of accessibility problems. It is "
+"reliable for things like missing alternative text, low colour contrast, "
+"missing form labels and broken ARIA, but it cannot judge whether alt text is"
+" meaningful, whether the site works with a keyboard alone, or whether videos"
+" have accurate captions. \"No automated failures\" is not the same as "
+"\"conforms\". A full conformance claim under the European Accessibility Act "
+"needs a manual audit by a person."
+msgstr ""
+"Automatisierte Tests finden etwa ein Drittel der Zugänglichkeitsprobleme. Es"
+" ist zuverlässig für dinge wie fehlenden alternativen text, niedrigen "
+"farbkontrast, fehlende formularbeschriftungen und defekte aria, aber es kann"
+" nicht beurteilen, ob alt-text sinnvoll ist, ob die website mit einer "
+"tastatur allein funktioniert oder ob videos genaue beschriftungen haben. "
+"\"Keine automatisierten Fehler\" ist nicht dasselbe wie \"konform\". Ein "
+"vollständiger Konformitätsanspruch nach dem European Accessibility Act "
+"erfordert eine manuelle Prüfung durch eine Person."
+
+#: src/Support/ReportBuilder.php:174
+msgid "Results by WCAG 2.2 success criterion"
+msgstr "Ergebnisse von WCAG 2.2 Erfolgskriterium"
+
+#: src/Support/ReportBuilder.php:176
+msgid "Criterion"
+msgstr "Kriterium"
+
+#: src/Support/ReportBuilder.php:176
+msgid "Pages affected"
+msgstr "Betroffene Seiten"
+
+#: src/Support/ReportBuilder.php:205
+msgid "Problems found"
+msgstr "Gefundene Probleme"
+
+#: src/Support/ReportBuilder.php:205
+msgid "Needs review by a person"
+msgstr "Bedarfsprüfung durch eine Person"
+
+#: src/Support/ReportBuilder.php:215
+msgid "Best practice (not a WCAG requirement)"
+msgstr "Best Practice (keine WCAG-Anforderung)"
+
+#: src/Support/ReportBuilder.php:217
+msgid "Rule"
+msgstr "Regel"
+
+#: src/Support/ReportBuilder.php:221
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Warum es wichtig ist"
+
+#: src/Support/ReportBuilder.php:224
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "So beheben Sie es"
+
+#. translators: %d: number of further pages
+#: src/Support/ReportBuilder.php:234
+#, php-format
+msgid "…and %d more page"
+msgid_plural "…and %d more pages"
+msgstr[0] "...und %d mehr Seite"
+msgstr[1] "...und %d weitere Seiten"
+
+#: src/Support/ReportBuilder.php:243
+msgid "Pages that could not be checked"
+msgstr "Seiten, die nicht überprüft werden konnten"
+
+#: src/Support/ReportBuilder.php:259
+msgid "Manual checks to do next"
+msgstr "Manuelle Prüfungen für den nächsten Schritt"
+
+#: src/Support/ReportBuilder.php:261
+msgid ""
+"Use the site with only a keyboard (Tab, Shift+Tab, Enter, Space, Esc). Can "
+"you reach and use every link, menu, form and pop-up, and always see where "
+"focus is?"
+msgstr ""
+"Verwenden Sie die Website nur mit einer Tastatur (Tab, Shift + Tab, Enter, "
+"Space, Esc). Können Sie jeden Link, Menü, Formular und Pop-up erreichen und "
+"verwenden und immer sehen, wo der Fokus liegt?"
+
+#: src/Support/ReportBuilder.php:262
+msgid ""
+"Zoom the browser to 200% and 400%. Does everything still fit and work "
+"without scrolling sideways?"
+msgstr ""
+"Zoomen Sie den Browser auf 200% und 400%. Passt und funktioniert alles noch,"
+" ohne seitlich zu scrollen?"
+
+#: src/Support/ReportBuilder.php:263
+msgid ""
+"Try a screen reader (VoiceOver on Mac/iPhone, NVDA on Windows, TalkBack on "
+"Android) on your key pages and forms."
+msgstr ""
+"Probieren Sie einen Bildschirmleser (VoiceOver auf Mac / iPhone, NVDA auf "
+"Windows, TalkBack auf Android) auf Ihren Schlüsselseiten und Formularen aus."
+
+#: src/Support/ReportBuilder.php:264
+msgid ""
+"Check that alt text is meaningful, videos have accurate captions, and form "
+"errors are explained in text."
+msgstr ""
+"Überprüfen Sie, ob Alt-Text sinnvoll ist, Videos genaue Beschriftungen haben"
+" und Formularfehler im Text erklärt werden."
+
+#: src/Support/ReportBuilder.php:265
+msgid ""
+"Publish an accessibility statement with a way for visitors to report "
+"problems (required for public sector sites and expected under the European "
+"Accessibility Act)."
+msgstr ""
+"Veröffentlichen Sie eine Erklärung zur Barrierefreiheit mit einer "
+"Möglichkeit für Besucher, Probleme zu melden (für Websites des öffentlichen "
+"Sektors erforderlich und nach dem European Accessibility Act erwartet)."
+
+#: src/Support/ReportBuilder.php:267
+msgid ""
+"Need a full manual audit, fixes or an accessibility statement? iWorks "
+"Ireland can help: https://cokama.com/contact-us"
+msgstr ""
+"Benötigen Sie ein vollständiges manuelles Audit, Korrekturen oder eine "
+"Erklärung zur Barrierefreiheit? iWorks Ireland kann helfen: "
+"https://cokama.com/contact-us"
+
+#: src/Support/RuleGuide.php:37
+msgid ""
+"Open the technical guidance link below for the exact requirement. If the "
+"element comes from a plugin or theme, ask its developer to fix it."
+msgstr ""
+"Öffnen Sie den unten stehenden Link für die genaue Anforderung. Wenn das "
+"Element aus einem Plugin oder einem Theme stammt, bitten Sie den Entwickler,"
+" es zu beheben."
+
+#: src/Support/RuleGuide.php:48
+msgid ""
+"In the block editor select the image and fill in \"Alternative text\" in the"
+" block settings, or edit the image in Media Library. Describe what the image"
+" shows or does. If it is purely decorative, leave the alt text empty on "
+"purpose (in code: alt=\"\")."
+msgstr ""
+"Wählen Sie im Blockeditor das Bild aus und füllen Sie \"Alternativer Text\" "
+"in den Blockeinstellungen aus oder bearbeiten Sie das Bild in der "
+"Medienbibliothek. Beschreiben Sie, was das Bild zeigt oder tut. Wenn es rein"
+" dekorativ ist, lassen Sie den alt-Text absichtlich leer (in Code: "
+"alt=\"\")."
+
+#: src/Support/RuleGuide.php:49
+msgid ""
+"Screen readers announce this control with no name, so people who cannot see "
+"it do not know what it does."
+msgstr ""
+"Screenreader kündigen diese Steuerung ohne Namen an, so dass Leute, die sie "
+"nicht sehen können, nicht wissen, was sie tut."
+
+#: src/Support/RuleGuide.php:53
+msgid "Images are missing alternative text"
+msgstr "Bilder fehlen alternativer Text"
+
+#: src/Support/RuleGuide.php:54
+msgid ""
+"Blind and low-vision visitors use screen readers that read alt text aloud. "
+"Without it they hear the file name or nothing at all."
+msgstr ""
+"Blinde und sehbehinderte Besucher verwenden Bildschirmleser, die Alt-Text "
+"laut lesen. Ohne sie hören sie den Dateinamen oder gar nichts."
+
+#: src/Support/RuleGuide.php:58
+msgid "Image buttons have no text alternative"
+msgstr "Image Buttons haben keine Textalternative"
+
+#: src/Support/RuleGuide.php:60
+msgid ""
+"Add an alt attribute to the image button that says what it does, for example"
+" alt=\"Search\". This usually lives in a theme or plugin template."
+msgstr ""
+"Fügen Sie ein alt-Attribut zum Bild-Button hinzu, das sagt, was es tut, zum "
+"Beispiel alt=\"Search\". Dies lebt normalerweise in einem Theme oder einer "
+"Plugin-Vorlage."
+
+#: src/Support/RuleGuide.php:63
+msgid "Elements shown as images have no text alternative"
+msgstr "Elemente, die als Bilder gezeigt werden, haben keine Textalternative"
+
+#: src/Support/RuleGuide.php:64
+msgid ""
+"The element is marked as an image (role=\"img\") but has no text describing "
+"it, so screen reader users miss its meaning."
+msgstr ""
+"Das Element ist als Bild markiert (role=\"img\"), hat aber keinen Text, der "
+"es beschreibt, so dass Benutzer des Bildschirmlesers seine Bedeutung "
+"vermissen."
+
+#: src/Support/RuleGuide.php:65
+msgid ""
+"Add an aria-label describing the image, or aria-hidden=\"true\" if it is "
+"decorative. Icon fonts and CSS background images often cause this."
+msgstr ""
+"Fügen Sie ein Aria-Label hinzu, das das Bild beschreibt, oder aria-"
+"hidden=\"true\", wenn es dekorativ ist. Icon-Schriftarten und CSS-"
+"Hintergrundbilder verursachen dies oft."
+
+#: src/Support/RuleGuide.php:68
+msgid "SVG images have no text alternative"
+msgstr "SVG-Bilder haben keine Textalternative"
+
+#: src/Support/RuleGuide.php:69
+msgid ""
+"Screen readers cannot describe an SVG graphic that has no title or label."
+msgstr ""
+"Screenreader können eine SVG-Grafik nicht beschreiben, die keinen Titel oder"
+" Label hat."
+
+#: src/Support/RuleGuide.php:70
+msgid ""
+"Add a <title> inside the SVG or an aria-label on it. If the SVG is "
+"decorative (for example an icon next to text), add aria-hidden=\"true\" "
+"instead."
+msgstr ""
+"Fügen Sie ein <title> in das SVG oder ein Aria-Label hinzu. Wenn das SVG "
+"dekorativ ist (z. B. ein Symbol neben Text), fügen Sie stattdessen aria-"
+"hidden=\"true\" hinzu."
+
+#: src/Support/RuleGuide.php:73
+msgid "Image map areas have no text alternative"
+msgstr "Bildkartenbereiche haben keine Textalternative"
+
+#: src/Support/RuleGuide.php:74
+msgid ""
+"Each clickable area of an image map is a link. Without alt text, screen "
+"reader users cannot tell where it goes."
+msgstr ""
+"Jeder anklickbare Bereich einer Bildkarte ist ein Link. Ohne Alt-Text können"
+" Screenreader-Benutzer nicht sagen, wohin es geht."
+
+#: src/Support/RuleGuide.php:75
+msgid ""
+"Give every <area> element an alt attribute naming its destination, or "
+"replace the image map with normal links."
+msgstr ""
+"Geben Sie jedem <area>-Element ein alt-Attribut, in dem sein Ziel benannt "
+"wird, oder ersetzen Sie die Bildkarte durch normale Links."
+
+#: src/Support/RuleGuide.php:78
+msgid "Embedded objects have no text alternative"
+msgstr "Eingebettete Objekte haben keine Textalternative"
+
+#: src/Support/RuleGuide.php:79
+msgid ""
+"Content embedded with <object> is invisible to screen readers unless it has "
+"a text alternative."
+msgstr ""
+"Inhalte, die mit <object> eingebettet sind, sind für Bildschirmleser "
+"unsichtbar, es sei denn, es gibt eine Textalternative."
+
+#: src/Support/RuleGuide.php:80
+msgid ""
+"Add an aria-label or title to the <object>, or provide the same content as "
+"text or a link next to it."
+msgstr ""
+"Fügen Sie ein Aria-Label oder einen Titel zum <object> hinzu oder stellen "
+"Sie den gleichen Inhalt wie Text oder einen Link daneben bereit."
+
+#: src/Support/RuleGuide.php:83
+msgid "Alt text repeats the text next to the image"
+msgstr "Alttext wiederholt den Text neben dem Bild"
+
+#: src/Support/RuleGuide.php:84
+msgid ""
+"Screen reader users hear the same words twice, which is tiring and "
+"confusing."
+msgstr ""
+"Screenreader-Benutzer hören die gleichen Wörter zweimal, was ermüdend und "
+"verwirrend ist."
+
+#: src/Support/RuleGuide.php:85
+msgid ""
+"Change the image alt text so it adds information, or leave it empty if the "
+"caption or link text already says everything."
+msgstr ""
+"Ändern Sie den Bild-Alttext, damit er Informationen hinzufügt, oder lassen "
+"Sie ihn leer, wenn der Beschriftungs- oder Linktext bereits alles sagt."
+
+#: src/Support/RuleGuide.php:88
+msgid "Text does not have enough colour contrast"
+msgstr "Text hat nicht genug Farbkontrast"
+
+#: src/Support/RuleGuide.php:89
+msgid ""
+"Low-contrast text is hard or impossible to read for people with low vision "
+"or colour blindness, and for everyone on a phone in sunlight. WCAG AA needs "
+"4.5:1 for normal text and 3:1 for large text."
+msgstr ""
+"Kontrastarmer Text ist für Menschen mit Sehschwäche oder Farbenblindheit und"
+" für jeden am Telefon im Sonnenlicht schwer oder unmöglich zu lesen. WCAG AA"
+" benötigt 4,5:1 für normalen Text und 3:1 für großen Text."
+
+#: src/Support/RuleGuide.php:90
+msgid ""
+"Make the text darker or the background lighter (or the other way round). In "
+"the block editor use the block's Color settings, which warn about low "
+"contrast. For theme-wide colours, change them in Appearance → Editor → "
+"Styles or the Customizer."
+msgstr ""
+"Machen Sie den Text dunkler oder den Hintergrund heller (oder umgekehrt). "
+"Verwenden Sie im Block-Editor die Farbeinstellungen des Blocks, die vor "
+"einem niedrigen Kontrast warnen. Für themenweite Farben ändern Sie diese in "
+"Appearance → Editor → Styles oder im Customizer."
+
+#: src/Support/RuleGuide.php:93
+msgid "Links have no text"
+msgstr "Links haben keinen Text"
+
+#: src/Support/RuleGuide.php:94
+msgid ""
+"A link with no readable text is announced as just \"link\", so keyboard and "
+"screen reader users cannot tell where it goes. This often happens with icon-"
+"only social links or linked images with no alt text."
+msgstr ""
+"Ein Link ohne lesbaren Text wird nur als \"Link\" angekündigt, so dass "
+"Tastatur- und Bildschirmleser-Benutzer nicht sagen können, wohin er geht. "
+"Dies geschieht oft mit Icon-only sozialen Links oder verknüpften Bildern "
+"ohne Alt-Text."
+
+#: src/Support/RuleGuide.php:95
+msgid ""
+"Add visible link text, or alt text on the linked image, or an aria-label on "
+"the link (for example aria-label=\"iWorks Ireland on LinkedIn\"). For Social"
+" Icons blocks, fill in each icon's label."
+msgstr ""
+"Fügen Sie sichtbaren Linktext oder Alttext auf dem verlinkten Bild oder ein "
+"Aria-Label auf dem Link hinzu (z. B. aria-label=\"iWorks Ireland auf "
+"LinkedIn\"). Bei Social Icons-Blöcken füllen Sie das Label jedes Icons aus."
+
+#: src/Support/RuleGuide.php:98
+msgid "Links inside text can only be spotted by colour"
+msgstr "Links im Text können nur durch Farbe erkannt werden"
+
+#: src/Support/RuleGuide.php:99
+msgid ""
+"People who cannot tell colours apart will not notice a link that differs "
+"from the surrounding text only by colour."
+msgstr ""
+"Menschen, die Farben nicht voneinander unterscheiden können, werden keinen "
+"Link bemerken, der sich nur durch Farbe vom umgebenden Text unterscheidet."
+
+#: src/Support/RuleGuide.php:100
+msgid ""
+"Underline links inside paragraphs (most themes allow this in Styles → "
+"Elements → Links), or make sure the link colour has 3:1 contrast with the "
+"text and changes on hover and focus."
+msgstr ""
+"Unterstreichen Sie Links innerhalb von Absätzen (die meisten Themen erlauben"
+" dies in Styles → Elements → Links), oder stellen Sie sicher, dass die "
+"Linkfarbe einen Kontrast von 3:1 zum Text hat und sich auf Schwebe- und "
+"Fokuseinstellung ändert."
+
+#: src/Support/RuleGuide.php:103
+msgid "Buttons have no accessible name"
+msgstr "Buttons haben keinen zugänglichen Namen"
+
+#: src/Support/RuleGuide.php:105
+msgid ""
+"Give the button visible text, or an aria-label describing what it does (for "
+"example aria-label=\"Open menu\"). Icon-only buttons in headers, sliders and"
+" pop-ups are the usual culprits."
+msgstr ""
+"Geben Sie dem Button sichtbaren Text oder ein Aria-Label, das beschreibt, "
+"was es tut (z. B. aria-label=\"Öffnetes Menü\"). Icon-only-Buttons in "
+"Headern, Slidern und Pop-ups sind die üblichen Schuldigen."
+
+#: src/Support/RuleGuide.php:108
+msgid "Input buttons have no text"
+msgstr "Eingabetasten haben keinen Text"
+
+#: src/Support/RuleGuide.php:110
+msgid ""
+"Add a value attribute (the button text) to the <input "
+"type=\"submit|button|reset\">, or an aria-label."
+msgstr ""
+"Fügen Sie ein Wertattribut (den Buttontext) zum <input "
+"type=\"submit|button|reset\"> oder ein Aria-Label hinzu."
+
+#: src/Support/RuleGuide.php:113
+msgid "Form fields have no label"
+msgstr "Formularfelder haben kein Label"
+
+#: src/Support/RuleGuide.php:114
+msgid ""
+"Without a label, screen reader users do not know what to type into the "
+"field. Placeholder text is not a label: it disappears once typing starts."
+msgstr ""
+"Ohne ein Label wissen Screenreader-Benutzer nicht, was sie in das Feld "
+"eingeben sollen. Platzhaltertext ist kein Label: er verschwindet, sobald das"
+" Tippen beginnt."
+
+#: src/Support/RuleGuide.php:115
+msgid ""
+"In your form plugin, make sure every field has a label (you can visually "
+"hide it if the design needs that, but do not delete it). In code, connect a "
+"<label for=\"…\"> to the field's id."
+msgstr ""
+"Stellen Sie in Ihrem Formular-Plugin sicher, dass jedes Feld ein Label hat "
+"(Sie können es visuell ausblenden, wenn das Design dies benötigt, aber "
+"löschen Sie es nicht). Verbinden Sie im Code einen <label for=\"…\"> mit der"
+" Feld-ID."
+
+#: src/Support/RuleGuide.php:118
+msgid "Drop-down lists have no label"
+msgstr "Dropdown-Listen haben kein Label"
+
+#: src/Support/RuleGuide.php:119
+msgid ""
+"Screen reader users hear \"combo box\" with no idea what they are choosing."
+msgstr "Screenreader-Benutzer hören \"Combo-Box\" ohne Ahnung, was sie wählen."
+
+#: src/Support/RuleGuide.php:120
+msgid ""
+"Add a label to the drop-down in your form plugin or template, or an aria-"
+"label if a visible label is not possible."
+msgstr ""
+"Fügen Sie ein Label zum Dropdown in Ihrem Formular-Plugin oder Ihrer Vorlage"
+" hinzu, oder ein Aria-Label, wenn ein sichtbares Label nicht möglich ist."
+
+#: src/Support/RuleGuide.php:123
+msgid "Form fields have more than one label"
+msgstr "Formularfelder haben mehr als ein Label"
+
+#: src/Support/RuleGuide.php:124
+msgid ""
+"Assistive technology may read only one of the labels, or read them in a "
+"confusing order."
+msgstr ""
+"Assistive Technologie kann nur eines der Etiketten lesen oder sie in einer "
+"verwirrenden Reihenfolge lesen."
+
+#: src/Support/RuleGuide.php:125
+msgid ""
+"Keep one <label> per field. Put extra hints in a description linked with "
+"aria-describedby."
+msgstr ""
+"Halten Sie ein <label> pro Feld. Setzen Sie zusätzliche Hinweise in eine "
+"Beschreibung, die mit Aria- describedby verknüpft ist."
+
+#: src/Support/RuleGuide.php:128
+msgid "Form autocomplete values are invalid"
+msgstr "Form autocomplete Werte sind ungültig"
+
+#: src/Support/RuleGuide.php:129
+msgid ""
+"Correct autocomplete values let browsers fill in name, email and address "
+"fields, which helps people with motor and memory difficulties."
+msgstr ""
+"Korrekte Autovervollständigungswerte ermöglichen es Browsern, Namens-, "
+"E-Mail- und Adressfelder auszufüllen, was Menschen mit Motor- und "
+"Gedächtnisschwierigkeiten hilft."
+
+#: src/Support/RuleGuide.php:130
+msgid ""
+"Use a standard value such as autocomplete=\"email\", \"name\" or \"postal-"
+"code\". Many form plugins have an autocomplete setting per field."
+msgstr ""
+"Verwenden Sie einen Standardwert wie autocomplete=\"email\", \"name\" oder "
+"\"postal-code\". Viele Formular-Plugins haben eine Autocomplete-Einstellung "
+"pro Feld."
+
+#: src/Support/RuleGuide.php:133
+msgid "The page has no title"
+msgstr "Die Seite hat keinen Titel"
+
+#: src/Support/RuleGuide.php:134
+msgid ""
+"The page title is the first thing a screen reader announces and the label on"
+" the browser tab. Without it people cannot tell pages apart."
+msgstr ""
+"Der Seitentitel ist das erste, was ein Bildschirmleser ankündigt, und das "
+"Etikett auf der Browser-Registerkarte. Ohne sie können die Menschen die "
+"Seiten nicht voneinander unterscheiden."
+
+#: src/Support/RuleGuide.php:135
+msgid ""
+"Make sure the theme supports \"title-tag\" (add_theme_support( 'title-tag' "
+")) or outputs a <title>. SEO plugins also set it."
+msgstr ""
+"Stellen Sie sicher, dass das Theme \"title-tag\" (add_theme_support( 'title-"
+"tag' )) unterstützt oder ein <title> ausgibt. SEO Plugins setzen es auch "
+"ein."
+
+#: src/Support/RuleGuide.php:138
+msgid "The page language is not set"
+msgstr "Die Sprache der Seite ist nicht festgelegt"
+
+#: src/Support/RuleGuide.php:139
+msgid ""
+"Screen readers use the page language to choose the right voice and "
+"pronunciation. Without it, English text may be read with the wrong accent, "
+"or the other way round."
+msgstr ""
+"Screenreader verwenden die Seitensprache, um die richtige Stimme und "
+"Aussprache auszuwählen. Ohne sie kann der englische Text mit dem falschen "
+"Akzent gelesen werden, oder umgekehrt."
+
+#: src/Support/RuleGuide.php:140
+msgid ""
+"The theme's header should output <html <?php language_attributes(); ?>>. "
+"Check Settings → General → Site Language too."
+msgstr ""
+"Der Header des Themes sollte <html <?php language_attributes(); ?>> "
+"ausgeben. Überprüfen Sie Einstellungen → Allgemein → Site Language auch."
+
+#: src/Support/RuleGuide.php:143
+msgid "The page language code is not valid"
+msgstr "Der Sprachcode der Seite ist nicht gültig"
+
+#: src/Support/RuleGuide.php:144
+msgid ""
+"An unrecognised language code is as bad as none: screen readers fall back to"
+" a default voice."
+msgstr ""
+"Ein unerkannter Sprachcode ist so schlecht wie keiner: Bildschirmleser "
+"greifen auf eine Standard-Stimme zurück."
+
+#: src/Support/RuleGuide.php:145
+msgid ""
+"Use a valid code such as en, en-IE or ga. Check Settings → General → Site "
+"Language and any multilingual plugin settings."
+msgstr ""
+"Verwenden Sie einen gültigen Code wie en, en-IE oder ga. Überprüfen Sie "
+"Einstellungen → Allgemein → Site Language und alle mehrsprachigen Plugin-"
+"Einstellungen."
+
+#: src/Support/RuleGuide.php:148
+msgid "The page has two different language settings"
+msgstr "Die Seite hat zwei verschiedene Spracheinstellungen"
+
+#: src/Support/RuleGuide.php:149
+msgid ""
+"When lang and xml:lang disagree, assistive technology may pick the wrong "
+"language."
+msgstr ""
+"Wenn lang und xml:lang nicht übereinstimmen, kann die unterstützende "
+"Technologie die falsche Sprache wählen."
+
+#: src/Support/RuleGuide.php:150
+msgid "Remove xml:lang from the <html> element, or make it match lang."
+msgstr ""
+"Entfernen Sie xml:lang aus dem <html>-Element oder lassen Sie es lang "
+"übereinstimmen."
+
+#: src/Support/RuleGuide.php:153
+msgid "A language code inside the page is not valid"
+msgstr "Ein Sprachcode innerhalb der Seite ist nicht gültig"
+
+#: src/Support/RuleGuide.php:154
+msgid ""
+"Sections in another language should be marked so they are pronounced "
+"correctly. An invalid code breaks this."
+msgstr ""
+"Abschnitte in einer anderen Sprache sollten markiert werden, damit sie "
+"richtig ausgesprochen werden. Ein ungültiger Code bricht dies."
+
+#: src/Support/RuleGuide.php:155
+msgid ""
+"Correct the lang attribute on the element shown, for example lang=\"ga\" for"
+" Irish or lang=\"fr\" for French."
+msgstr ""
+"Korrigieren Sie das lang-Attribut auf dem gezeigten Element, z. B. "
+"lang=\"ga\" für Irisch oder lang=\"fr\" für Französisch."
+
+#: src/Support/RuleGuide.php:158
+msgid "Heading levels skip a step"
+msgstr "Heading Levels überspringen einen Schritt"
+
+#: src/Support/RuleGuide.php:159
+msgid ""
+"Screen reader users jump between headings to scan a page, like a table of "
+"contents. Skipping levels (H2 straight to H4) makes the structure confusing."
+msgstr ""
+"Screenreader-Benutzer springen zwischen Überschriften, um eine Seite wie ein"
+" Inhaltsverzeichnis zu scannen. Das Überspringen von Ebenen (H2 direkt zu "
+"H4) macht die Struktur verwirrend."
+
+#: src/Support/RuleGuide.php:160
+msgid ""
+"Choose heading levels by structure, not by size: H2 for sections, H3 inside "
+"them. Change the look with the block's typography settings instead of "
+"picking a smaller heading level."
+msgstr ""
+"Wählen Sie die Überschrift Ebenen nach Struktur, nicht nach Größe: H2 für "
+"Abschnitte, H3 in ihnen. Ändern Sie den Look mit den Typografieeinstellungen"
+" des Blocks, anstatt eine kleinere Überschrift zu wählen."
+
+#: src/Support/RuleGuide.php:163
+msgid "Headings are empty"
+msgstr "Rubriken sind leer"
+
+#: src/Support/RuleGuide.php:164
+msgid ""
+"Screen readers announce an empty heading, which is confusing and wastes "
+"time."
+msgstr ""
+"Screenreader kündigen eine leere Überschrift an, die verwirrend ist und Zeit"
+" verschwendet."
+
+#: src/Support/RuleGuide.php:165
+msgid ""
+"Delete empty Heading blocks, or add text. Some page builders leave empty "
+"headings behind when a widget is hidden."
+msgstr ""
+"Löschen Sie leere Überschriftsblöcke oder fügen Sie Text hinzu. Einige Page "
+"Builder hinterlassen leere Überschriften, wenn ein Widget versteckt ist."
+
+#: src/Support/RuleGuide.php:168
+msgid "The page has no main heading (H1)"
+msgstr "Die Seite hat keine Hauptüberschrift (H1)"
+
+#: src/Support/RuleGuide.php:169
+msgid ""
+"The H1 tells visitors what the page is about. Screen reader users often jump"
+" to it first."
+msgstr ""
+"Die H1 sagt den Besuchern, worum es auf der Seite geht. Screenreader-"
+"Benutzer springen oft zuerst dazu."
+
+#: src/Support/RuleGuide.php:170
+msgid ""
+"Make sure the page title is shown as an H1 (most themes do this), or add one"
+" Heading block set to H1 at the top."
+msgstr ""
+"Stellen Sie sicher, dass der Seitentitel als H1 angezeigt wird (die meisten "
+"Themen tun dies), oder fügen Sie oben einen Überschriftsblock hinzu, der auf"
+" H1 gesetzt ist."
+
+#: src/Support/RuleGuide.php:173
+msgid "The page has no main content area"
+msgstr "Die Seite hat keinen Hauptinhaltsbereich"
+
+#: src/Support/RuleGuide.php:174
+msgid ""
+"A <main> landmark lets keyboard and screen reader users skip straight past "
+"the header and menu to the content."
+msgstr ""
+"Mit einem <main>-Landmark können Tastatur- und Bildschirmleserbenutzer "
+"direkt an der Kopfzeile und dem Menü zum Inhalt vorbeispringen."
+
+#: src/Support/RuleGuide.php:175
+msgid ""
+"The theme should wrap the content in <main>. In block themes, set the "
+"content Group block's HTML element to <main> under Advanced."
+msgstr ""
+"Das Thema sollte den Inhalt in <main> einschließen. Setzen Sie in "
+"Blockthemen das HTML-Element des Inhaltsgruppenblocks auf <main> unter "
+"Erweitert."
+
+#: src/Support/RuleGuide.php:178
+msgid "Some content is outside any page region"
+msgstr "Einige Inhalte befinden sich außerhalb einer beliebigen Seitenregion"
+
+#: src/Support/RuleGuide.php:179
+msgid ""
+"Screen reader users navigate by regions (header, navigation, main, footer). "
+"Content outside them is easy to miss."
+msgstr ""
+"Screenreader-Benutzer navigieren nach Regionen (Header, Navigation, Main, "
+"Footer). Inhalte außerhalb von ihnen sind leicht zu übersehen."
+
+#: src/Support/RuleGuide.php:180
+msgid ""
+"Make sure everything sits inside <header>, <nav>, <main>, <aside> or "
+"<footer>. Cookie banners and chat widgets often cause this; ask their "
+"developer, or use the HTML element setting on Group blocks."
+msgstr ""
+"Stellen Sie sicher, dass sich alles in <header>, <nav>, <main>, <aside> oder"
+" <footer> befindet. Cookie-Banner und Chat-Widgets verursachen dies oft; "
+"fragen Sie ihren Entwickler oder verwenden Sie die HTML-Elementeinstellung "
+"für Gruppenblöcke."
+
+#: src/Support/RuleGuide.php:183
+msgid "There is no way to skip to the main content"
+msgstr "Es gibt keine Möglichkeit, zum Hauptinhalt zu springen"
+
+#: src/Support/RuleGuide.php:184
+msgid ""
+"Keyboard users must tab through the whole menu on every page unless there is"
+" a skip link or landmarks."
+msgstr ""
+"Tastaturbenutzer müssen das gesamte Menü auf jeder Seite durchsuchen, es sei"
+" denn, es gibt einen Skip-Link oder Landmarken."
+
+#: src/Support/RuleGuide.php:185
+msgid ""
+"Add a \"Skip to content\" link as the first focusable element and a <main> "
+"landmark. Most modern themes include both; older themes may not."
+msgstr ""
+"Fügen Sie einen Link \"Skip to Content\" als erstes fokussierbares Element "
+"und ein <main>-Landmark hinzu. Die meisten modernen themen umfassen beide; "
+"ältere themen können nicht."
+
+#: src/Support/RuleGuide.php:188
+msgid "The skip link points nowhere"
+msgstr "Die Skip-Link-Punkte nirgendwo"
+
+#: src/Support/RuleGuide.php:189
+msgid ""
+"A \"Skip to content\" link whose target does not exist leaves keyboard users"
+" stuck at the top."
+msgstr ""
+"Ein \"Skip to Content\"-Link, dessen Ziel nicht existiert, lässt die "
+"Tastaturbenutzer oben stecken."
+
+#: src/Support/RuleGuide.php:190
+msgid ""
+"Make the skip link's href (for example #content) match the id of the main "
+"content element."
+msgstr ""
+"Lassen Sie die href des Skip-Links (z. B. #content) mit der ID des "
+"Hauptinhaltselements übereinstimmen."
+
+#: src/Support/RuleGuide.php:193
+msgid "Lists are built incorrectly"
+msgstr "Listen sind falsch aufgebaut"
+
+#: src/Support/RuleGuide.php:194
+msgid ""
+"Screen readers announce how many items a list has. Lists with other elements"
+" directly inside them break this."
+msgstr ""
+"Screenreader geben bekannt, wie viele Elemente eine Liste hat. Listen mit "
+"anderen Elementen direkt in ihnen brechen dies."
+
+#: src/Support/RuleGuide.php:195
+msgid ""
+"<ul> and <ol> may only contain <li> items (and script/template tags). "
+"Usually a theme or plugin template needs fixing."
+msgstr ""
+"<ul> und <ol> dürfen nur <li>-Elemente (und Skript- / Template-Tags) "
+"enthalten. Normalerweise muss eine Theme- oder Plugin-Vorlage repariert "
+"werden."
+
+#: src/Support/RuleGuide.php:198
+msgid "List items are outside a list"
+msgstr "Listenelemente befinden sich außerhalb einer Liste"
+
+#: src/Support/RuleGuide.php:199
+msgid "A list item with no list around it is not announced as part of a list."
+msgstr ""
+"Ein Listenelement ohne Liste wird nicht als Teil einer Liste angekündigt."
+
+#: src/Support/RuleGuide.php:200
+msgid "Wrap <li> elements in a <ul> or <ol>."
+msgstr "<li>-Elemente in einem <ul> oder <ol> einwickeln."
+
+#: src/Support/RuleGuide.php:203
+msgid "Definition lists are built incorrectly"
+msgstr "Definitionslisten werden falsch erstellt"
+
+#: src/Support/RuleGuide.php:204
+msgid ""
+"Screen readers rely on correct structure to pair terms with their "
+"definitions."
+msgstr ""
+"Bildschirmleser verlassen sich auf die korrekte Struktur, um Begriffe mit "
+"ihren Definitionen zu koppeln."
+
+#: src/Support/RuleGuide.php:205
+msgid ""
+"<dl> may only contain <dt> and <dd> groups (optionally wrapped in <div>)."
+msgstr ""
+"<dl> darf nur <dt>- und <dd>-Gruppen enthalten (optional in <div> "
+"eingewickelt)."
+
+#: src/Support/RuleGuide.php:208
+msgid "Definition terms are outside a definition list"
+msgstr "Definitionsbegriffe befinden sich außerhalb einer Definitionsliste"
+
+#: src/Support/RuleGuide.php:209
+msgid "Terms and definitions outside a <dl> lose their relationship."
+msgstr ""
+"Begriffe und Definitionen außerhalb eines <dl> verlieren ihre Beziehung."
+
+#: src/Support/RuleGuide.php:210
+msgid "Wrap <dt> and <dd> elements in a <dl>."
+msgstr "<dt>- und <dd>-Elemente in ein <dl> einwickeln."
+
+#: src/Support/RuleGuide.php:213
+msgid "IDs used by labels are duplicated"
+msgstr "Die von den Etiketten verwendeten IDs werden dupliziert"
+
+#: src/Support/RuleGuide.php:214
+msgid ""
+"When two elements share an id that a label or ARIA attribute points to, "
+"assistive technology may announce the wrong one."
+msgstr ""
+"Wenn zwei Elemente eine ID teilen, auf die ein Label oder ARIA-Attribut "
+"hinweist, kann die assistierende Technologie die falsche ankündigen."
+
+#: src/Support/RuleGuide.php:215
+msgid ""
+"Make every id unique on the page. Repeated widgets or forms shown twice (for"
+" example in a header and a footer) are the usual cause."
+msgstr ""
+"Machen Sie jede ID einzigartig auf der Seite. Wiederholte Widgets oder "
+"Formulare, die zweimal angezeigt werden (z. B. in einer Kopfzeile und einer "
+"Fußzeile), sind die übliche Ursache."
+
+#: src/Support/RuleGuide.php:218
+msgid "Embedded frames have no title"
+msgstr "Eingebettete Frames haben keinen Titel"
+
+#: src/Support/RuleGuide.php:219
+msgid ""
+"Screen reader users hear \"frame\" with no idea whether it is a video, a map"
+" or a form."
+msgstr ""
+"Screenreader-Benutzer hören \"Frame\" ohne Ahnung, ob es sich um ein Video, "
+"eine Karte oder ein Formular handelt."
+
+#: src/Support/RuleGuide.php:220
+msgid ""
+"Add a title attribute to the <iframe>, for example title=\"Map of our "
+"office\". Many embed blocks and plugins have a title setting."
+msgstr ""
+"Fügen Sie dem <iframe> ein Titelattribut hinzu, zum Beispiel title=\"Map of "
+"our office\". Viele Einbettungsblöcke und Plugins haben eine "
+"Titeleinstellung."
+
+#: src/Support/RuleGuide.php:223
+msgid "Embedded frames share the same title"
+msgstr "Embedded Frames teilen den gleichen Titel"
+
+#: src/Support/RuleGuide.php:224
+msgid "Identical titles make it impossible to tell embedded frames apart."
+msgstr ""
+"Identische Titel machen es unmöglich, eingebettete Frames voneinander zu "
+"unterscheiden."
+
+#: src/Support/RuleGuide.php:225
+msgid "Give each <iframe> a title that describes its own content."
+msgstr ""
+"Geben Sie jedem <iframe> einen Titel, der seinen eigenen Inhalt beschreibt."
+
+#: src/Support/RuleGuide.php:228
+msgid "Frames with interactive content cannot be reached by keyboard"
+msgstr ""
+"Frames mit interaktiven Inhalten können per Tastatur nicht erreicht werden"
+
+#: src/Support/RuleGuide.php:229
+msgid "Keyboard users cannot reach links or buttons inside the frame."
+msgstr ""
+"Tastaturbenutzer können Links oder Schaltflächen im Rahmen nicht erreichen."
+
+#: src/Support/RuleGuide.php:230
+msgid ""
+"Remove tabindex=\"-1\" from the <iframe> when it contains links, buttons or "
+"form fields."
+msgstr ""
+"Entfernen Sie tabindex=\"-1\" aus dem <iframe>, wenn es Links, Schaltflächen"
+" oder Formularfelder enthält."
+
+#: src/Support/RuleGuide.php:233
+msgid "Zooming is disabled"
+msgstr "Zooming ist deaktiviert"
+
+#: src/Support/RuleGuide.php:234
+msgid ""
+"People with low vision pinch to zoom on phones. Blocking zoom makes the site"
+" unreadable for them."
+msgstr ""
+"Menschen mit geringer Sehkraft, um auf Telefonen zu zoomen. Das Blockieren "
+"des Zooms macht die Website für sie unlesbar."
+
+#: src/Support/RuleGuide.php:235
+msgid ""
+"Remove user-scalable=no and any maximum-scale below 2 from the viewport meta"
+" tag, usually in the theme's header.php or a plugin setting."
+msgstr ""
+"Entfernen Sie user-scalable=no und jede maximale Skala unter 2 aus dem "
+"Viewport-Meta-Tag, normalerweise in der header.php- oder einer Plugin-"
+"Einstellung des Themes."
+
+#: src/Support/RuleGuide.php:238
+msgid "The page refreshes or redirects on a timer"
+msgstr "Die Seite aktualisiert oder leitet auf einem Timer um"
+
+#: src/Support/RuleGuide.php:239
+msgid ""
+"An automatic refresh can move people away before they finish reading, and "
+"screen readers start again from the top."
+msgstr ""
+"Eine automatische Aktualisierung kann Personen wegbewegen, bevor sie mit dem"
+" Lesen fertig sind, und Bildschirmleser beginnen von oben wieder."
+
+#: src/Support/RuleGuide.php:240
+msgid ""
+"Remove the meta refresh tag. Use a proper server redirect instead (for "
+"example with a redirection plugin)."
+msgstr ""
+"Entfernen Sie das Meta Refresh-Tag. Verwenden Sie stattdessen eine richtige "
+"Server-Umleitung (z. B. mit einem Umleitungs-Plugin)."
+
+#: src/Support/RuleGuide.php:243
+msgid "Clickable targets are too small or too close together"
+msgstr "Klickbare Ziele sind zu klein oder zu nahe beieinander"
+
+#: src/Support/RuleGuide.php:244
+msgid ""
+"Small targets are hard to tap for people with tremors, large fingers or on a"
+" moving bus. WCAG 2.2 asks for at least 24 by 24 pixels or enough space "
+"around them."
+msgstr ""
+"Kleine Ziele sind für Menschen mit Zittern, großen Fingern oder in einem "
+"fahrenden Bus schwer zu erschließen. WCAG 2.2 fordert mindestens 24 mal 24 "
+"Pixel oder genügend Platz um sie herum."
+
+#: src/Support/RuleGuide.php:245
+msgid ""
+"Increase padding on small links and buttons (pagination, social icons, "
+"carousel dots), or add space between them."
+msgstr ""
+"Erhöhen Sie die Polsterung auf kleinen Links und Schaltflächen (Paginierung,"
+" soziale Icons, Karussellpunkte) oder fügen Sie Platz zwischen ihnen hinzu."
+
+#: src/Support/RuleGuide.php:248
+msgid "Scrollable areas cannot be scrolled with the keyboard"
+msgstr "Scrollbare Bereiche können mit der Tastatur nicht gescrollt werden"
+
+#: src/Support/RuleGuide.php:249
+msgid ""
+"If a box scrolls but cannot receive keyboard focus, keyboard users cannot "
+"read what is hidden inside it."
+msgstr ""
+"Wenn eine Box scrollt, aber keinen Tastaturfokus erhalten kann, können "
+"Tastaturbenutzer nicht lesen, was darin verborgen ist."
+
+#: src/Support/RuleGuide.php:250
+msgid ""
+"Add tabindex=\"0\" and an accessible name (aria-label) to the scrolling "
+"element, or make sure it contains a focusable element."
+msgstr ""
+"Fügen Sie tabindex=\"0\" und einen zugänglichen Namen (aria-label) zum "
+"Scrolling-Element hinzu oder stellen Sie sicher, dass es ein fokussierbares "
+"Element enthält."
+
+#: src/Support/RuleGuide.php:253
+msgid "Interactive controls are nested inside each other"
+msgstr "Interaktive Steuerungen sind ineinander verschachtelt"
+
+#: src/Support/RuleGuide.php:254
+msgid ""
+"A button inside a link (or similar) confuses screen readers and keyboard "
+"focus: one of them is often unreachable."
+msgstr ""
+"Eine Schaltfläche in einem Link (oder ähnlich) verwirrt Bildschirmleser und "
+"Tastaturfokus: Einer von ihnen ist oft nicht erreichbar."
+
+#: src/Support/RuleGuide.php:255
+msgid ""
+"Restructure so links and buttons sit side by side, not inside each other. "
+"Card designs in page builders are a common cause."
+msgstr ""
+"Restrukturieren Sie, so dass Links und Schaltflächen nebeneinander sitzen, "
+"nicht ineinander. Kartendesigns in Page Buildern sind eine häufige Ursache."
+
+#: src/Support/RuleGuide.php:258
+msgid "Hidden elements can still receive keyboard focus"
+msgstr "Versteckte Elemente können immer noch den Tastaturfokus erhalten"
+
+#: src/Support/RuleGuide.php:259
+msgid ""
+"Keyboard users land on links or buttons that screen readers say do not "
+"exist, which is very disorienting."
+msgstr ""
+"Tastaturbenutzer landen auf Links oder Schaltflächen, von denen die "
+"Bildschirmleser sagen, dass sie nicht existieren, was sehr desorientierend "
+"ist."
+
+#: src/Support/RuleGuide.php:260
+msgid ""
+"Either remove aria-hidden=\"true\", or make the focusable elements inside it"
+" unfocusable (tabindex=\"-1\") or hidden with display:none. Off-canvas menus"
+" and sliders often cause this."
+msgstr ""
+"Entfernen Sie entweder aria-hidden=\"true\" oder machen Sie die "
+"fokussierbaren Elemente darin unfokussierbar (tabindex=\"-1\") oder "
+"verstecken Sie sie mit display:none. Off-Canvas-Menüs und Slider verursachen"
+" dies oft."
+
+#: src/Support/RuleGuide.php:263
+msgid "The whole page is hidden from screen readers"
+msgstr "Die ganze Seite ist vor Bildschirmlesern verborgen"
+
+#: src/Support/RuleGuide.php:264
+msgid "aria-hidden on <body> hides the entire site from assistive technology."
+msgstr ""
+"aria-hidden auf <body> verbirgt die gesamte Site vor assistierender "
+"Technologie."
+
+#: src/Support/RuleGuide.php:265
+msgid ""
+"Remove aria-hidden=\"true\" from the <body> element. A pop-up or modal "
+"plugin usually adds it."
+msgstr ""
+"Entfernen Sie aria-hidden=\"true\" aus dem <body> Element. Ein Pop-up- oder "
+"Modal-Plugin fügt es normalerweise hinzu."
+
+#: src/Support/RuleGuide.php:268
+msgid "ARIA attributes are used on the wrong elements"
+msgstr "ARIA-Attribute werden für die falschen Elemente verwendet"
+
+#: src/Support/RuleGuide.php:269
+msgid ""
+"ARIA attributes that do not belong to an element's role are ignored or "
+"misread by assistive technology."
+msgstr ""
+"ARIA-Attribute, die nicht zur Rolle eines Elements gehören, werden von "
+"assistierender Technologie ignoriert oder falsch gelesen."
+
+#: src/Support/RuleGuide.php:270
+msgid ""
+"Remove the attribute or change the element's role. This is almost always in "
+"theme or plugin code; report it to the developer."
+msgstr ""
+"Entfernen Sie das Attribut oder ändern Sie die Rolle des Elements. Dies ist "
+"fast immer im Theme- oder Plugin-Code; Melden Sie es dem Entwickler."
+
+#: src/Support/RuleGuide.php:273
+msgid "ARIA roles are missing required attributes"
+msgstr "ARIA-Rollen fehlen erforderliche Attribute"
+
+#: src/Support/RuleGuide.php:274
+msgid ""
+"Some roles need extra information (for example a checkbox needs aria-"
+"checked) or screen readers cannot report their state."
+msgstr ""
+"Einige Rollen benötigen zusätzliche Informationen (z. B. ein "
+"Kontrollkästchen muss aria-gecheckt sein) oder Bildschirmleser können ihren "
+"Status nicht melden."
+
+#: src/Support/RuleGuide.php:275
+msgid ""
+"Add the missing attribute named in the details, or use a native HTML element"
+" (<button>, <input type=\"checkbox\">) which provides it automatically."
+msgstr ""
+"Fügen Sie das fehlende Attribut hinzu, das in den Details benannt ist, oder "
+"verwenden Sie ein natives HTML-Element (<button>, <input "
+"type=\"checkbox\">), das es automatisch bereitstellt."
+
+#: src/Support/RuleGuide.php:278
+msgid "ARIA widgets are missing required child elements"
+msgstr "ARIA-Widgets fehlen erforderliche Child-Elemente"
+
+#: src/Support/RuleGuide.php:279
+msgid ""
+"Roles like list, menu or tablist must contain the right child roles or "
+"screen readers cannot navigate them."
+msgstr ""
+"Rollen wie liste, menü oder tabliste müssen die richtigen kinderrollen "
+"enthalten oder bildschirmleser können nicht navigieren."
+
+#: src/Support/RuleGuide.php:280
+msgid ""
+"Add the required child roles (for example role=\"tab\" inside "
+"role=\"tablist\"), or remove the parent role."
+msgstr ""
+"Fügen Sie die erforderlichen Child-Rollen hinzu (z. B. role=\"tab\" in "
+"role=\"tablist\"), oder entfernen Sie die übergeordnete Rolle."
+
+#: src/Support/RuleGuide.php:283
+msgid "ARIA elements are missing their required parent"
+msgstr "ARIA-Elemente vermissen ihre erforderlichen Eltern"
+
+#: src/Support/RuleGuide.php:284
+msgid ""
+"Roles like tab or menuitem only make sense inside their container role."
+msgstr ""
+"Rollen wie tab oder menuitem machen nur innerhalb ihrer containerrolle sinn."
+
+#: src/Support/RuleGuide.php:285
+msgid ""
+"Wrap the elements in the required parent role, or remove their role "
+"attribute."
+msgstr ""
+"Wickeln Sie die Elemente in die erforderliche übergeordnete Rolle ein oder "
+"entfernen Sie deren Rollenattribut."
+
+#: src/Support/RuleGuide.php:288
+msgid "ARIA attributes are misspelled or do not exist"
+msgstr "ARIA Attribute sind falsch geschrieben oder existieren nicht"
+
+#: src/Support/RuleGuide.php:289
+msgid ""
+"Unknown ARIA attributes are ignored, so the information they were meant to "
+"give is lost."
+msgstr ""
+"Unbekannte ARIA-Attribute werden ignoriert, so dass die Informationen, die "
+"sie geben sollten, verloren gehen."
+
+#: src/Support/RuleGuide.php:290
+msgid ""
+"Correct the attribute name (for example aria-labelledby, not aria-"
+"labeledby)."
+msgstr ""
+"Korrigieren Sie den Attributnamen (z. B. aria-labelledby, nicht aria-"
+"labeledby)."
+
+#: src/Support/RuleGuide.php:293
+msgid "ARIA attributes have invalid values"
+msgstr "ARIA-Attribute haben ungültige Werte"
+
+#: src/Support/RuleGuide.php:294
+msgid ""
+"An invalid value (for example aria-expanded=\"yes\" or a reference to an id "
+"that does not exist) is ignored or misreported."
+msgstr ""
+"Ein ungültiger Wert (z. B. aria-expanded=\"yes\" oder ein Verweis auf eine "
+"nicht vorhandene ID) wird ignoriert oder falsch gemeldet."
+
+#: src/Support/RuleGuide.php:295
+msgid ""
+"Use a valid value: true/false for states, and ids that exist on the page for"
+" references."
+msgstr ""
+"Verwenden Sie einen gültigen Wert: true/false für Zustände und IDs, die auf "
+"der Seite für Referenzen vorhanden sind."
+
+#: src/Support/RuleGuide.php:298
+msgid "Elements use ARIA roles that do not exist"
+msgstr "Elemente verwenden ARIA-Rollen, die nicht existieren"
+
+#: src/Support/RuleGuide.php:299
+msgid "An invalid role is ignored, so the element is announced incorrectly."
+msgstr ""
+"Eine ungültige Rolle wird ignoriert, so dass das Element falsch angekündigt "
+"wird."
+
+#: src/Support/RuleGuide.php:300
+msgid "Correct or remove the role attribute."
+msgstr "Korrigieren oder entfernen Sie das Rollenattribut."
+
+#: src/Support/RuleGuide.php:303
+msgid "ARIA buttons, links or menu items have no name"
+msgstr "ARIA Buttons, Links oder Menüelemente haben keinen Namen"
+
+#: src/Support/RuleGuide.php:305
+msgid "Add text inside the element or an aria-label."
+msgstr "Fügen Sie Text innerhalb des Elements oder eines Aria-Labels hinzu."
+
+#: src/Support/RuleGuide.php:308
+msgid "ARIA input fields have no name"
+msgstr "ARIA-Eingabefelder haben keinen Namen"
+
+#: src/Support/RuleGuide.php:309
+msgid "Screen reader users do not know what to enter in the field."
+msgstr ""
+"Screenreader-Benutzer wissen nicht, was sie in das Feld eingeben sollen."
+
+#: src/Support/RuleGuide.php:310
+msgid "Add an aria-label or aria-labelledby pointing to visible label text."
+msgstr ""
+"Fügen Sie ein Aria-Label oder ein Aria-Label hinzu, indem Sie auf den "
+"sichtbaren Etikettentext verweisen."
+
+#: src/Support/RuleGuide.php:313
+msgid "ARIA toggles have no name"
+msgstr "ARIA Toggles haben keinen Namen"
+
+#: src/Support/RuleGuide.php:314
+msgid ""
+"Screen reader users hear \"switch\" or \"checkbox\" without knowing what it "
+"controls."
+msgstr ""
+"Screenreader-Benutzer hören \"Switch\" oder \"Checkbox\", ohne zu wissen, "
+"was sie steuert."
+
+#: src/Support/RuleGuide.php:315
+msgid "Add visible text or an aria-label to the toggle."
+msgstr "Fügen Sie sichtbaren Text oder ein Aria-Label zum Umschalter hinzu."
+
+#: src/Support/RuleGuide.php:318
+msgid "ARIA labels are used where they are not allowed"
+msgstr "ARIA-Etiketten werden dort verwendet, wo sie nicht erlaubt sind"
+
+#: src/Support/RuleGuide.php:319
+msgid ""
+"Some elements (like a plain <div> or <span>) cannot be named with aria-"
+"label, so the label is never announced."
+msgstr ""
+"Einige Elemente (wie ein einfaches <div> oder <span>) können nicht mit Aria-"
+"Label benannt werden, so dass das Label nie angekündigt wird."
+
+#: src/Support/RuleGuide.php:320
+msgid ""
+"Move the label onto an element that supports it, give the element a suitable"
+" role, or use visible text instead."
+msgstr ""
+"Verschieben Sie das Etikett auf ein Element, das es unterstützt, geben Sie "
+"dem Element eine geeignete Rolle oder verwenden Sie stattdessen sichtbaren "
+"Text."
+
+#: src/Support/RuleGuide.php:323
+msgid "Elements force a custom keyboard order"
+msgstr "Elemente erzwingen eine benutzerdefinierte Tastaturbestellung"
+
+#: src/Support/RuleGuide.php:324
+msgid ""
+"A tabindex above 0 makes focus jump around the page in an unexpected order."
+msgstr ""
+"Ein Tabindex über 0 lässt den Fokus in einer unerwarteten Reihenfolge um die"
+" Seite springen."
+
+#: src/Support/RuleGuide.php:325
+msgid ""
+"Remove positive tabindex values (use 0 or -1 only) and order the HTML the "
+"way it should be read."
+msgstr ""
+"Entfernen Sie positive Tabindex-Werte (nur 0 oder -1 verwenden) und ordnen "
+"Sie den HTML so an, wie er gelesen werden soll."
+
+#: src/Support/RuleGuide.php:328
+msgid "Table cells point to headers that do not exist"
+msgstr "Tabellenzellen zeigen auf Header, die nicht vorhanden sind"
+
+#: src/Support/RuleGuide.php:329
+msgid ""
+"Screen readers announce the column and row headers for each cell. Broken "
+"references remove that context."
+msgstr ""
+"Screenreader geben die Spalten- und Zeilenüberschriften für jede Zelle "
+"bekannt. Gebrochene Referenzen entfernen diesen Kontext."
+
+#: src/Support/RuleGuide.php:330
+msgid ""
+"Make the headers attribute point to the ids of header cells in the same "
+"table, or remove it and use <th scope>."
+msgstr ""
+"Machen Sie das Header-Attribut auf die IDs von Header-Zellen in derselben "
+"Tabelle oder entfernen Sie es und verwenden Sie <th scope>."
+
+#: src/Support/RuleGuide.php:333
+msgid "Table headers have no data cells"
+msgstr "Tabellenüberschriften haben keine Datenzellen"
+
+#: src/Support/RuleGuide.php:334
+msgid ""
+"A header that describes nothing suggests the table is used for layout or "
+"built incorrectly."
+msgstr ""
+"Ein Header, der nichts beschreibt, deutet darauf hin, dass die Tabelle für "
+"das Layout verwendet oder falsch gebaut wurde."
+
+#: src/Support/RuleGuide.php:335
+msgid ""
+"Remove empty header cells, or use the Table block with a header section only"
+" when the table holds data."
+msgstr ""
+"Entfernen Sie leere Header-Zellen oder verwenden Sie den Tabellenblock mit "
+"einem Header-Abschnitt nur, wenn die Tabelle Daten enthält."
+
+#: src/Support/RuleGuide.php:338
+msgid "Table headers are empty"
+msgstr "Tisch-Header sind leer"
+
+#: src/Support/RuleGuide.php:339
+msgid ""
+"Screen readers announce header text for every cell. An empty header gives no"
+" context."
+msgstr ""
+"Screenreader kündigen Header-Text für jede Zelle an. Ein leerer Header gibt "
+"keinen Kontext."
+
+#: src/Support/RuleGuide.php:340
+msgid ""
+"Add text to each header cell, or use a normal <td> for empty corner cells."
+msgstr ""
+"Fügen Sie Text zu jeder Kopfzelle hinzu oder verwenden Sie einen normalen "
+"<td> für leere Eckzellen."
+
+#: src/Support/RuleGuide.php:343
+msgid "Videos have no captions"
+msgstr "Videos haben keine Bildunterschriften"
+
+#: src/Support/RuleGuide.php:344
+msgid ""
+"Deaf and hard-of-hearing visitors, and anyone watching with the sound off, "
+"miss what is said."
+msgstr ""
+"Taub und schwerhörig Besucher, und jeder, der mit dem Ton aus, verpassen, "
+"was gesagt wird."
+
+#: src/Support/RuleGuide.php:345
+msgid ""
+"Add a captions track: in the Video block use \"Text tracks\" to upload a "
+".vtt file. For YouTube and Vimeo, add captions on those platforms."
+msgstr ""
+"Fügen Sie einen Untertitel-Track hinzu: Verwenden Sie im Video-Block \"Text-"
+"Tracks\", um eine .vtt-Datei hochzuladen. Fügen Sie für YouTube und Vimeo "
+"Bildunterschriften auf diesen Plattformen hinzu."
+
+#: src/Support/RuleGuide.php:348
+msgid "Audio plays automatically"
+msgstr "Audio spielt automatisch ab"
+
+#: src/Support/RuleGuide.php:349
+msgid ""
+"Sound that starts on its own drowns out screen readers and is distressing "
+"for many people."
+msgstr ""
+"Sound, der von selbst beginnt, ertränkt die Bildschirmleser und ist für "
+"viele Menschen belastend."
+
+#: src/Support/RuleGuide.php:350
+msgid ""
+"Turn off autoplay on audio and video, or make it muted and provide a pause "
+"control."
+msgstr ""
+"Schalten Sie die automatische Wiedergabe auf Audio und Video aus oder lassen"
+" Sie sie stummschalten und sorgen Sie für eine Pausensteuerung."
+
+#: src/Support/RuleGuide.php:353
+msgid "Text blinks"
+msgstr "Text blinkt"
+
+#: src/Support/RuleGuide.php:354
+msgid ""
+"Blinking content is distracting and can be hard to read for people with "
+"attention or vision difficulties."
+msgstr ""
+"Blinkende Inhalte sind ablenkend und können für Menschen mit "
+"Aufmerksamkeits- oder Sehschwierigkeiten schwer zu lesen sein."
+
+#: src/Support/RuleGuide.php:355
+msgid "Remove the <blink> element."
+msgstr "Entfernen Sie das Element <blink>."
+
+#: src/Support/RuleGuide.php:358
+msgid "Text scrolls automatically"
+msgstr "Text scrollt automatisch"
+
+#: src/Support/RuleGuide.php:359
+msgid "Moving text is hard to read and cannot be paused by everyone."
+msgstr ""
+"Sich bewegender Text ist schwer zu lesen und kann nicht von allen angehalten"
+" werden."
+
+#: src/Support/RuleGuide.php:360
+msgid "Remove the <marquee> element, or replace it with static text."
+msgstr ""
+"Entfernen Sie das <marquee>-Element oder ersetzen Sie es durch statischen "
+"Text."
+
+#: src/Support/RuleGuide.php:363
+msgid "Inline styles stop people adjusting text spacing"
+msgstr "Inline-Styles verhindern, dass Menschen den Textabstand anpassen"
+
+#: src/Support/RuleGuide.php:364
+msgid ""
+"People with dyslexia or low vision often increase line and letter spacing "
+"with a browser tool. !important inline styles block that."
+msgstr ""
+"Menschen mit Legasthenie oder Sehschwäche erhöhen oft den Zeilen- und "
+"Buchstabenabstand mit einem Browser-Tool. !wichtige Inline-Stile blockieren "
+"das."
+
+#: src/Support/RuleGuide.php:365
+msgid ""
+"Remove !important from inline line-height, letter-spacing and word-spacing "
+"styles."
+msgstr ""
+"Entfernen Sie !wichtig von Inline-Linienhöhe, Buchstabenabstand und "
+"Wortabstand Stile."
+
+#: src/Support/RuleGuide.php:368
+msgid "The accessible name does not match the visible text"
+msgstr "Der zugängliche Name entspricht nicht dem sichtbaren Text"
+
+#: src/Support/RuleGuide.php:369
+msgid ""
+"Voice control users say the words they can see. If the hidden label is "
+"different, the command does not work."
+msgstr ""
+"Sprachsteuerung Benutzer sagen die Wörter, die sie sehen können. Wenn das "
+"versteckte Label anders ist, funktioniert der Befehl nicht."
+
+#: src/Support/RuleGuide.php:370
+msgid ""
+"Make the aria-label start with (or contain) the visible text of the control."
+msgstr ""
+"Lassen Sie das Aria-Label mit dem sichtbaren Text des Steuerelements "
+"beginnen (oder enthalten)."
+
+#: src/Support/RuleGuide.php:373
+msgid "Form fields are labelled only with a tooltip"
+msgstr "Formularfelder werden nur mit einem Tooltip gekennzeichnet"
+
+#: src/Support/RuleGuide.php:374
+msgid ""
+"Title tooltips are not shown on touch screens or to keyboard users, and not "
+"reliably read by screen readers."
+msgstr ""
+"Titel-Tooltips werden nicht auf Touchscreens oder für Tastaturbenutzer "
+"angezeigt und von Bildschirmlesern nicht zuverlässig gelesen."
+
+#: src/Support/RuleGuide.php:375
+msgid "Add a proper visible <label> for the field."
+msgstr "Fügen Sie eine richtige sichtbare <label> für das Feld hinzu."
+
+#: src/Support/RuleGuide.php:378
+msgid "Page regions of the same type have the same name"
+msgstr "Seitenbereiche des gleichen Typs haben den gleichen Namen"
+
+#: src/Support/RuleGuide.php:379
+msgid ""
+"Two navigation menus both announced as \"navigation\" are impossible to tell"
+" apart."
+msgstr ""
+"Zwei Navigationsmenüs, die beide als \"Navigation\" angekündigt wurden, sind"
+" unmöglich voneinander zu unterscheiden."
+
+#: src/Support/RuleGuide.php:380
+msgid ""
+"Give each repeated region a distinct aria-label, for example \"Main menu\" "
+"and \"Footer menu\". The Navigation block has this under Advanced."
+msgstr ""
+"Geben Sie jeder wiederholten Region ein eindeutiges Aria-Label, z. B. "
+"\"Hauptmenü\" und \"Fußermenü\". Der Navigationsblock hat dies unter "
+"Erweitert."
+
+#: src/Support/RuleGuide.php:383
+msgid "Decorative elements can still be focused or are labelled"
+msgstr "Dekorative Elemente können noch fokussiert oder gekennzeichnet werden"
+
+#: src/Support/RuleGuide.php:384
+msgid ""
+"An element marked as decorative but focusable or labelled is announced "
+"inconsistently."
+msgstr ""
+"Ein Element, das als dekorativ, aber fokussierbar oder gekennzeichnet ist, "
+"wird inkonsequent angekündigt."
+
+#: src/Support/RuleGuide.php:385
+msgid ""
+"Remove role=\"presentation\"/\"none\", or remove the tabindex and ARIA "
+"attributes from it."
+msgstr ""
+"Entfernen Sie role=\"presentation\"/\"none\" oder entfernen Sie die "
+"Tabindex- und ARIA-Attribute daraus."
+
+#: src/Support/RuleGuide.php:388
+msgid "Server-side image maps are used"
+msgstr "Serverseitige Image Maps werden verwendet"
+
+#: src/Support/RuleGuide.php:389
+msgid "Server-side image maps only work with a mouse."
+msgstr "Serverseitige Imagemaps funktionieren nur mit einer Maus."
+
+#: src/Support/RuleGuide.php:390
+msgid ""
+"Replace them with normal links or a client-side image map with alt text."
+msgstr ""
+"Ersetzen Sie sie durch normale Links oder eine clientseitige Bildkarte mit "
+"Alt-Text."
+
+#: src/Support/RuleGuide.php:393
+msgid "Expandable sections have no name"
+msgstr "Erweiterbare Abschnitte haben keinen Namen"
+
+#: src/Support/RuleGuide.php:394
+msgid ""
+"Screen reader users hear \"collapsed\" with no idea what the section "
+"contains."
+msgstr ""
+"Screenreader-Benutzer hören \"zusammengebrochen\", ohne zu wissen, was der "
+"Abschnitt enthält."
+
+#: src/Support/RuleGuide.php:395
+msgid "Give the Details block's summary (the clickable line) some text."
+msgstr ""
+"Geben Sie der Zusammenfassung des Blocks Details (die anklickbare Zeile) "
+"etwas Text."
+
+#: src/Support/Wcag.php:207
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Kritisch"
+
+#: src/Support/Wcag.php:209
+msgid "Serious"
+msgstr "Ernsthaft"
+
+#: src/Support/Wcag.php:211
+msgid "Moderate"
+msgstr "Moderat"
+
+#: src/Support/Wcag.php:213
+msgid "Minor"
+msgstr "Klein"
+
+#: src/Support/Wcag.php:215
+msgid "Unknown"
+msgstr "Unbekannt"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Datum"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Öffnen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Weitere kostenlose Cokama Plugins von iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Dieses Plugin bewerten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Gut"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Empfohlen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Kopieren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Kopiert"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Bericht kopieren"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Bericht herunterladen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Prüfungen ausführen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "Läuft…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Überprüfung von {current} von {total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Starten"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Fertig"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "Check fehlgeschlagen: {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Es sind noch keine Cokama Tools Plugins aktiv."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Verzeichnis konnte nicht gelesen werden"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"Sieht aus wie ein Backup-Ordner, der möglicherweise nicht in die Produktion "
+"gehört."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache-Verzeichnis, das normalerweise neu aufgebaut werden kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Versionskontrollmetadaten, die nicht in die Produktion geliefert werden "
+"sollten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"Node.js Abhängigkeiten Ordner, in der Regel nicht in der Produktion "
+"benötigt."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"Protokolldatei, die groß werden kann und sensible Daten enthalten kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr ""
+"Archivierungsdatei, die von einer Migration oder einem Backup übrig bleiben "
+"kann."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Ein großer SQL-Dump, der nicht im Web-Root leben sollte."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Fortschritt"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Prüfungsergebnisse"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Gesundheitsübersicht"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Installierte Cokama Tools Plugins"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Scan wird gestartet…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Wird gescannt…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Scan abgeschlossen"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scan komplett, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "und {count} mehr"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Ungültige Nonce."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Keine Berichtsdaten."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Cokama Tools-Stile konnten nicht geladen werden; bitte installieren Sie das "
+"Plugin neu"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Starten Sie Ihre erste Gesundheitsprüfung"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Dauert etwa 10 Sekunden und ändert nichts auf Ihrer Website."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Beendete Schecks ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Kritisch ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Empfohlen ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Info ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr ""
+"Ein früherer Scan wurde unterbrochen. Gehen Sie dort weiter, wo es aufgehört"
+" hat?"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "Anfrage fehlgeschlagen"

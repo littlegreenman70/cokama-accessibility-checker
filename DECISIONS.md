@@ -47,3 +47,11 @@ Choices made while building v1.0.0 without asking (Cormac asked for best judgeme
 | 2026-12-01 | Rename to Cokama Accessibility Checker 1.2.21 (`cokama-accessibility-checker`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Pass `site_page_url` and `service_line` into tools-core 1.2.0 footer. | Links each plugin screen to its live iworks.ie /wp-tools/ page with UTM. |
 | 2026-11-30 | Stay on 1.2.19 after phpcs array-arrow fix | Whitespace only; Plugin Check already clean; no functional change. |
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Shipped draft translations for de_DE, fr_FR, es_ES, it_IT and nl_NL; Irish (ga_IE) excluded for v1. Every .po header carries `X-Generator: Cokama draft` and a translator comment asking for a native speaker review.
+- Core text domain is the literal `cokama-tools-core` in `cokama-tools-core` source; the build/Strauss post-step rewrites it to the plugin slug in bundled `vendor-prefixed`, so the plugin POT includes core strings and core strings translate under the plugin domain.
+- Free wordpress.org plugins do not call `load_plugin_textdomain()`; `Domain Path: /languages` is kept. JavaScript uses `wp.i18n`, `wp_set_script_translations()` and `wp i18n make-json --no-purge`.
+- `bin/check-i18n.sh` skips `build/` artifacts so prebuilt bundles are not scanned as source.
+- Version stays 1.2.21, Stable tag unchanged. No zip built or replaced, no SVN commit and no wordpress.org submission in this prompt.

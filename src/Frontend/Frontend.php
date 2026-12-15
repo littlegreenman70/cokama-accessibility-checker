@@ -112,7 +112,8 @@ final class Frontend {
 		}
 
 		wp_enqueue_style( 'cokama-ac-highlight', COKAMA_AC_URL . 'assets/css/highlight.css', array(), COKAMA_AC_VERSION );
-		wp_enqueue_script( 'cokama-ac-highlight', COKAMA_AC_URL . 'assets/js/highlight.js', array(), COKAMA_AC_VERSION, true );
+		wp_enqueue_script( 'cokama-ac-highlight', COKAMA_AC_URL . 'assets/js/highlight.js', array( 'wp-i18n' ), COKAMA_AC_VERSION, true );
+		wp_set_script_translations( 'cokama-ac-highlight', 'cokama-accessibility-checker', COKAMA_AC_PATH . 'languages' );
 		wp_localize_script(
 			'cokama-ac-highlight',
 			'cokama_acHighlight',

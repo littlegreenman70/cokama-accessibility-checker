@@ -12,6 +12,10 @@
 		return;
 	}
 	var S = cfg.strings || {};
+
+	function __(text, domain) {
+		return window.wp && window.wp.i18n ? window.wp.i18n.__(text, domain) : text;
+	}
 	var running = false;
 	var stopRequested = false;
 
@@ -382,7 +386,7 @@
 			}
 			if (index >= total) {
 				setRunning(false);
-				var doneMsg = plural(S.doneSingular || 'Finished. %d page checked.', S.donePlural || 'Finished. %d pages checked.', total);
+				var doneMsg = plural(S.doneSingular || __('Finished. %d page checked.', 'cokama-accessibility-checker'), S.donePlural || __('Finished. %d pages checked.', 'cokama-accessibility-checker'), total);
 				setProgress(total, total, doneMsg);
 				announce(doneMsg);
 				var resume = document.querySelector('[data-cokama-ac-resume]');
